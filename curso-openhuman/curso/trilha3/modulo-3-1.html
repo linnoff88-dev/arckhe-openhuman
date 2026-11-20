@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 3.1 - Conectar canais | OpenHuman Mastery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+    code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    html:not(.dark) .text-purple-400 { color: #7c3aed; }
+    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124, 58, 237, 0.12); }
+    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124, 58, 237, 0.08); }
+    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124, 58, 237, 0.25); }
+    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124, 58, 237, 0.18); }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
+
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
+    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
+    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
+    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
+    html:not(.dark) .hover\:text-rose-400:hover { color: #9f1239; }
+    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(225, 29, 72, 0.08); }
+    html:not(.dark) .text-red-400 { color: #b91c1c; }
+    html:not(.dark) .bg-red-900\/20 { background-color: rgba(220, 38, 38, 0.06); }
+    html:not(.dark) .border-red-500\/30 { border-color: rgba(220, 38, 38, 0.25); }
+    html:not(.dark) .text-emerald-400 { color: #059669; }
+    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5, 150, 105, 0.06); }
+    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37, 99, 235, 0.06); }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
+
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
+    html:not(.dark) .border-primary\/30 { border-color: rgba(161, 98, 7, 0.25); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
+
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+  </style>
+</head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen">
+
+  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-14">
+        <div class="flex items-center space-x-4">
+          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
+            <span class="text-2xl">🤖</span>
+            <span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span>
+          </a>
+          <span class="text-neutral-600">|</span>
+          <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">INEMA.CLUB</a>
+        </div>
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
+          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
+          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Dev</span></a>
+          <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshooting</span></a>
+          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
+            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex items-center space-x-2 text-sm text-neutral-400">
+      <a href="../../index.html" class="hover:text-purple-400">Início</a>
+      <span>/</span>
+      <a href="index.html" class="hover:text-purple-400">Trilha 3</a>
+      <span>/</span>
+      <span class="text-purple-400">Módulo 3.1</span>
+    </div>
+  </nav>
+
+  <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.1</span>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4">📡 Conectar canais</h1>
+      <p class="text-lg text-neutral-400 max-w-3xl">Como o OpenHuman aparece dentro do Slack, do WhatsApp, do Gmail e companhia — sem token, sem servidor intermediário, e (nos provedores migrados) sem injetar uma única linha de JavaScript na página de terceiro.</p>
+      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">50</div><div class="text-xs text-neutral-400">Minutos</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Intermed.</div><div class="text-xs text-neutral-400">Nível</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- TOPICO 1 -->
+    <section id="topico-1" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
+        <h2 class="text-2xl font-bold">🌐 Canais suportados</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        O OpenHuman fala com pessoas onde elas já estão. Em vez de inventar um chat próprio, ele
+        <strong class="text-purple-400">embarca o cliente web oficial</strong> de cada provedor dentro de
+        uma janela CEF — e o agente lê e escreve a partir dali. Hoje há dois grupos: os <strong>migrados</strong>
+        (lidos via CDP, sem JS injetado) e os <strong>legacy</strong> (ainda com <code>runtime.js</code>).
+      </p>
+
+      <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">📋</span> Catálogo atual</h3>
+        <ul class="space-y-2 text-neutral-300">
+          <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Migrados (zero injection):</strong> WhatsApp, Telegram, Slack, Discord, browserscan</span></li>
+          <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Legacy (com runtime.js):</strong> Gmail, LinkedIn, Google Meet</span></li>
+          <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Mensagens nativas:</strong> iMessage e Google Messages (via scanners dedicados)</span></li>
+          <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Voz/vídeo:</strong> Meet (audio, call, video) via módulos próprios no Tauri shell</span></li>
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+          <h4 class="font-bold text-emerald-400 mb-4">✓ Vantagens dessa abordagem</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Funciona com provedores sem API pública (WhatsApp Web, Telegram Web)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Reutiliza autenticação do cliente oficial — 2FA, SSO, biometria</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Nada sai da sua máquina sem você decidir</span></li>
+          </ul>
+        </div>
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+          <h4 class="font-bold text-red-400 mb-4">✗ Limites a aceitar</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quando o provedor muda o HTML, o scanner pode quebrar</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Headless puro não é opção — precisa de janela CEF rodando</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Não há "modo servidor 24/7" — é desktop por design</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Webview account</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Migrado vs legacy</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">CEF embarcado</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Desktop-only</div></div>
+      </div>
+    </section>
+
+    <!-- TOPICO 2 -->
+    <section id="topico-2" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
+        <h2 class="text-2xl font-bold">🔐 Pareamento via webview</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Pareamento é simplesmente <strong class="text-purple-400">login dentro da janela embarcada</strong>.
+        Você escaneia o QR do WhatsApp, faz OAuth do Gmail, digita seu Slack — exatamente como faria no
+        navegador. A sessão fica em um <em>perfil CEF</em> persistente, isolada por conta.
+      </p>
+
+      <div class="space-y-6 mb-6">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold mb-2">Você abre Channels e escolhe um provedor</h4>
+            <p class="text-sm text-neutral-400">A UI cria uma <code>acct_&lt;id&gt;</code> e abre a janela do cliente oficial naquele perfil.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold mb-2">Você faz login normalmente</h4>
+            <p class="text-sm text-neutral-400">QR Code, e-mail+senha, OAuth — o que o provedor pedir. O OpenHuman só hospeda a janela.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold mb-2">Cookies e storage persistem</h4>
+            <p class="text-sm text-neutral-400">Na próxima abertura o cliente entra direto. Sessão expira só quando o provedor decide expirar.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">4</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold mb-2">Scanner começa a observar</h4>
+            <p class="text-sm text-neutral-400">CDP conecta no perfil, lê requests/responses e emite eventos para o domínio <code>channels</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
+        <p class="text-neutral-300 text-sm">Uma conta = um perfil CEF. Quer rodar dois Slacks (pessoal + trabalho)? Crie duas <code>acct_*</code>. Não tente compartilhar perfil — cookies se misturam e a sessão quebra.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">CEF profile</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Isolamento por conta</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Persistência de cookies</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Re-login sob demanda</div></div>
+      </div>
+    </section>
+
+    <!-- TOPICO 3 -->
+    <section id="topico-3" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
+        <h2 class="text-2xl font-bold">🛰️ Scanners CDP nativos</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Aqui está o pulo do gato. Os provedores migrados — <strong class="text-purple-400">WhatsApp, Telegram, Slack, Discord</strong> — carregam com <strong>zero JavaScript injetado</strong>. Toda observação acontece via <em>Chrome DevTools Protocol</em>, falando direto com o motor do navegador a partir do Rust.
+      </p>
+
+      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> O que o CDP cobre</h3>
+        <ul class="space-y-2 text-neutral-300 text-sm">
+          <li><code>Network.*</code> — capturar requests e responses (mensagens chegando via WS, REST)</li>
+          <li><code>Page.*</code> — navegação, recarga, eventos de carregamento</li>
+          <li><code>Emulation.*</code> — viewport, user agent, condições de rede</li>
+          <li><code>Input.*</code> — sintetizar clique/digitação quando precisar mandar mensagem</li>
+        </ul>
+      </div>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-sm font-semibold text-purple-400 mb-3">Estrutura no código</h3>
+<pre class="font-mono text-sm text-neutral-300 leading-relaxed bg-dark-900 rounded-lg p-4 overflow-x-auto">app/src-tauri/src/
+├── whatsapp_scanner/   ← CDP, zero JS
+├── telegram_scanner/   ← CDP, zero JS
+├── slack_scanner/      ← CDP, zero JS
+├── discord_scanner/    ← CDP, zero JS
+├── gmessages_scanner/  ← mensagens nativas
+└── imessage_scanner/   ← mensagens nativas</pre>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+          <h4 class="font-bold text-emerald-400 mb-4">✓ Por que CDP em vez de injetar JS</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Nada do nosso código roda dentro de origem de terceiro</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Provedor não consegue detectar/bloquear injeção</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Lógica fica em Rust, com testes e tipagem</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Atualização do provedor quebra menos coisa</span></li>
+          </ul>
+        </div>
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+          <h4 class="font-bold text-red-400 mb-4">✗ O que NÃO fazer</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Adicionar novos <code>.js</code> em <code>webview_accounts/</code></span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Usar <code>Page.addScriptToEvaluateOnNewDocument</code> em provedor migrado</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Anexar handlers em <code>build_init_script</code></span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Só uma linha de JS para resolver" — rejeitado em review</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">CDP &gt; injeção</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Scanner por provedor</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Lógica em Rust</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Zero injection</div></div>
+      </div>
+    </section>
+
+    <!-- TOPICO 4 -->
+    <section id="topico-4" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
+        <h2 class="text-2xl font-bold">🧱 Provedores legacy (Gmail, LinkedIn, Meet)</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Antes da migração, alguns provedores usavam um <strong class="text-purple-400">runtime.js</strong> injetado para observar a página. Esses estão <em>grandfathered</em>: continuam funcionando, mas a regra é clara — <strong>devem encolher, não crescer</strong>.
+      </p>
+
+      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção em PRs</h3>
+        <p class="text-neutral-300 text-sm mb-3">Qualquer PR que adicione novos blocos de JS injetado em provedores migrados será rejeitado. Para legacy, novo comportamento só entra se justificar — caso contrário, migre o provedor para CDP.</p>
+        <p class="text-neutral-300 text-sm">Olho também em plugins Tauri que injetam JS por default (<code>tauri-plugin-opener</code> ships <code>init-iife.js</code>). Configure com <code>.open_js_links_on_click(false)</code> ou opt-out equivalente.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+          <h3 class="text-purple-400 font-semibold mb-3">Onde o legacy mora</h3>
+          <ul class="space-y-2 text-sm text-neutral-300">
+            <li>• <code>webview_accounts/</code> — recipe files de Gmail, LinkedIn</li>
+            <li>• <code>runtime.js</code> — bridge que entra na página</li>
+            <li>• <code>build_init_script</code> — composição dos blocos</li>
+          </ul>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
+          <h3 class="text-purple-400 font-semibold mb-3">Caminho de migração</h3>
+          <ul class="space-y-2 text-sm text-neutral-300">
+            <li>• Replicar observação via CDP</li>
+            <li>• Mover scraping para <code>*_scanner/</code></li>
+            <li>• Remover script da página de origem</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
+        <p class="text-neutral-300 text-sm">Se você "precisa" injetar JS para resolver algo (ex.: interceptar um click cujo <code>preventDefault</code> roda no JS da própria página), o caminho correto é <strong>documentar a limitação</strong>, não burlar a regra.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Shrink, not grow</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Recipe files</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Plugin audit</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Migrar &gt; remendar</div></div>
+      </div>
+    </section>
+
+    <!-- TOPICO 5 -->
+    <section id="topico-5" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
+        <h2 class="text-2xl font-bold">📬 Fluxo de mensagens</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Mensagem chegou no Slack. Como ela vira "o agente respondeu"? A jornada passa pelo <strong class="text-purple-400">event bus tipado</strong> e por um subscriber específico do domínio.
+      </p>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-sm font-semibold text-purple-400 mb-3">Pipeline</h3>
+<pre class="font-mono text-sm text-neutral-300 leading-relaxed bg-dark-900 rounded-lg p-4 overflow-x-auto">[scanner CDP]
+     ↓ raw event
+[channels domain]
+     ↓ DomainEvent::Channel(...)
+[event bus]  ──── publish_global ────►
+     ↓
+[ChannelInboundSubscriber]
+     ↓
+[memory]  +  [agent runtime]  +  [regras / cron]</pre>
+      </div>
+
+      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Pontos de log úteis</h3>
+        <ul class="space-y-2 text-neutral-300 text-sm">
+          <li><code>[scanner]</code> — chegou no nível de protocolo</li>
+          <li><code>[channels]</code> — virou modelo de domínio</li>
+          <li><code>[bus]</code> — foi publicado para subscribers</li>
+          <li><code>[memory]</code> — entrou no pipeline de ingest</li>
+          <li><code>[agent]</code> — agente decidiu o que fazer</li>
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+          <h4 class="font-bold text-emerald-400 mb-4">✓ Vantagens do event bus</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Vários subscribers sem acoplamento</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tipado — <code>DomainEvent</code> é enum</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Substituível em teste (re-registrar handler)</span></li>
+          </ul>
+        </div>
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+          <h4 class="font-bold text-red-400 mb-4">✗ Onde costuma "sumir"</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Scanner não conectou (perfil errado)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Subscriber registrou tarde demais</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Domínio não publicou o evento</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Event bus tipado</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Fan-out</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Subscriber por domínio</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Logs grep-friendly</div></div>
+      </div>
+    </section>
+
+    <!-- TOPICO 6 -->
+    <section id="topico-6" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
+        <h2 class="text-2xl font-bold">🛠️ Troubleshooting de pareamento</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        "O agente não responde no Slack." Quase sempre é pareamento, não bug no agente. Esta é a sequência de checagem rápida.
+      </p>
+
+      <div class="space-y-6 mb-6">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold mb-2">A janela do provedor está logada?</h4>
+            <p class="text-sm text-neutral-400">Abra Channels, clique na conta. Se o cliente pedir login/QR, o scanner não está vendo nada.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold mb-2">Status no painel de Channels</h4>
+            <p class="text-sm text-neutral-400">Cada conta mostra "conectado", "expirado" ou "erro". Expirado = re-login. Erro = log do scanner.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold mb-2">Logs do scanner</h4>
+            <p class="text-sm text-neutral-400">Procure por <code>[scanner]</code> + nome do provedor. CDP desconectado? Origem mudou? Página em outro idioma?</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">4</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold mb-2">Reset do perfil CEF</h4>
+            <p class="text-sm text-neutral-400">Último recurso: remova o perfil da conta e refaça login. Cookies corrompidos somem.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
+        <p class="text-neutral-300 text-sm">Antes de "reportar bug", reproduza com a janela do provedor visível. 80% das vezes o problema fica óbvio: notificação de 2FA pendente, sessão suspensa, captcha.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Status do canal</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Log do scanner</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Re-login</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Reset de perfil</div></div>
+      </div>
+    </section>
+
+    <!-- RESUMO -->
+    <section class="mb-12">
+      <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
+        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📡</span> Resumo do módulo</h2>
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Webview por conta</strong><span class="text-neutral-400"> — cada provedor roda em um perfil CEF isolado, com login feito pelo usuário.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">CDP &gt; injeção</strong><span class="text-neutral-400"> — provedores migrados não recebem JS nosso. Tudo é observado a partir do Rust.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Legacy não cresce</strong><span class="text-neutral-400"> — Gmail, LinkedIn, Meet ainda usam runtime.js, mas só para encolher.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Event bus distribui</strong><span class="text-neutral-400"> — mensagem chega no scanner, vira <code>DomainEvent</code>, vai para memória/agente/regras.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Problema = pareamento</strong><span class="text-neutral-400"> — comece pela janela do provedor antes de culpar o agente.</span></div></div>
+        </div>
+        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
+          <h3 class="font-semibold text-purple-400 mb-2">Próximo módulo:</h3>
+          <p class="text-neutral-300">3.2 — 🧠 Memória e contexto</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a>
+          <a href="modulo-3-2.html" class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors">Próximo Módulo →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-dark-600 py-8 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+      <p>OpenHuman Mastery · 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const dIcon = document.getElementById('theme-toggle-dark-icon');
+    const lIcon = document.getElementById('theme-toggle-light-icon');
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'light') { dIcon.classList.remove('hidden'); html.classList.remove('dark'); }
+    else { lIcon.classList.remove('hidden'); }
+    themeToggle.addEventListener('click', () => {
+      dIcon.classList.toggle('hidden'); lIcon.classList.toggle('hidden'); html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

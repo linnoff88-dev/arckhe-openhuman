@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4.3 Cliente iOS | OpenHuman Mastery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+    html:not(.dark) .text-amber-400 { color: #92400e; }
+    html:not(.dark) .bg-amber-500\/20 { background-color: rgba(217,119,6,0.12); }
+    html:not(.dark) .bg-amber-500\/10 { background-color: rgba(217,119,6,0.08); }
+    html:not(.dark) .border-amber-500\/30 { border-color: rgba(217,119,6,0.25); }
+    html:not(.dark) .hover\:bg-amber-500\/30:hover { background-color: rgba(217,119,6,0.18); }
+    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
+    html:not(.dark) .bg-amber-600 { background-color: #b45309; }
+    html:not(.dark) .hover\:bg-amber-500:hover { background-color: #d97706; }
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
+    .dark .border-dark-600 { border-color: #374151; }
+  </style>
+</head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen">
+
+  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-14">
+        <div class="flex items-center space-x-4">
+          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
+            <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span>
+          </a>
+          <span class="text-neutral-600">|</span>
+          <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">INEMA.CLUB</a>
+        </div>
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a>
+          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Domínios</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicas Avançadas</span></a>
+          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Operação</span></a>
+          <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Maestria</span></a>
+          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
+            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex items-center space-x-2 text-sm text-neutral-400">
+      <a href="../../index.html" class="hover:text-amber-400">Início</a><span>/</span>
+      <a href="index.html" class="hover:text-amber-400">Trilha 4</a><span>/</span>
+      <span class="text-amber-400">Módulo 4.3</span>
+    </div>
+  </nav>
+
+  <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.3</span>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4">📱 Cliente iOS (experimental)</h1>
+      <p class="text-lg text-neutral-400 max-w-3xl">iPhone não roda core Rust on-device. Conecta ao desktop por três transportes diferentes, com criptografia E2E, PTT nativo e pareamento por QR. Status: <strong class="text-red-400">não-shipping</strong>, em construção.</p>
+      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">45</div><div class="text-xs text-neutral-400">Minutos</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Experimental</div><div class="text-xs text-neutral-400">Status</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- TÓPICO 1 -->
+    <section id="topico-1" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span>
+        <h2 class="text-2xl font-bold">⚠️ Status experimental</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Primeira coisa que precisa ficar absolutamente clara: o target iOS <strong class="text-red-400">existe no repo, mas NÃO é produto shipável</strong>. É work-in-progress. PRs que assumem o contrário causam estrago.</p>
+
+      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🛑</span> O que NÃO existe no iOS</h3>
+        <ul class="space-y-2 text-neutral-300">
+          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Core Rust on-device</strong>. Nada de domínios, RPC local, persistência. iOS é puro cliente.</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>CEF</strong>. Sem Chromium embedded. Sem CDP. Sem scanners.</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Webview accounts</strong>. Não há provider integration on-device.</span></li>
+          <li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span><strong>Build na App Store</strong>. Sem TestFlight público no momento.</span></li>
+        </ul>
+      </div>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-lg font-semibold mb-3 text-neutral-100">O que existe</h3>
+        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-amber-400">app/src/pages/ios/</span>          <span class="text-neutral-500">// telas iOS-only (React)</span>
+<span class="text-amber-400">app/src/components/ios/</span>     <span class="text-neutral-500">// componentes nativos do app iOS</span>
+<span class="text-amber-400">app/src/services/transport/</span> <span class="text-neutral-500">// LanHttp | Tunnel | CloudHttp</span>
+<span class="text-amber-400">app/src/lib/tunnel/</span>         <span class="text-neutral-500">// crypto XChaCha20-Poly1305 + X25519</span>
+<span class="text-amber-400">packages/tauri-plugin-ptt/</span>  <span class="text-neutral-500">// Swift + Rust, iOS only</span>
+<span class="text-amber-400">src/openhuman/devices/</span>      <span class="text-neutral-500">// domain devices no core desktop</span>
+<span class="text-amber-400">docs/ios/SETUP.md</span>           <span class="text-neutral-500">// guia de build</span></pre>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🔗</span> Dependência crítica</h3>
+        <p class="text-neutral-300">Pareamento end-to-end <strong>requer</strong> o backend PR <a href="https://github.com/tinyhumansai/backend/pull/709" class="text-amber-400 underline">tinyhumansai/backend#709</a> mergeado e deployed. Sem isso, tunnel socket.io não fecha contrato e o iOS fica preso.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Não-shipping</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Cliente puro, sem core local</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Depende backend #709</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">3 transports selecionáveis</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 2 -->
+    <section id="topico-2" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span>
+        <h2 class="text-2xl font-bold">🚀 LanHttpTransport</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O caminho feliz. Quando iPhone e Mac estão na <strong class="text-amber-400">mesma rede WiFi</strong>, o app vai direto: HTTP ao core desktop na porta que ele anunciou. Latência mínima, zero servidor no meio.</p>
+
+      <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">📡</span> Fluxo</h3>
+        <ol class="space-y-2 text-neutral-300 text-sm list-decimal list-inside">
+          <li>Desktop anuncia <code>{ip, port, token}</code> durante pareamento (codificado no QR).</li>
+          <li>iOS guarda em <code>ConnectionProfile</code> local (Keychain).</li>
+          <li>Toda chamada: <code>POST http://{ip}:{port}/rpc</code> com <code>Authorization: Bearer {token}</code>.</li>
+          <li>Falhou? Bumpa para o próximo transport (Tunnel).</li>
+        </ol>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+          <h4 class="font-bold text-emerald-400 mb-4">✓ Vantagens</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Latência sub-10ms tipicamente</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Zero dependência de backend</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Funciona offline (sem internet)</span></li>
+          </ul>
+        </div>
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+          <h4 class="font-bold text-red-400 mb-4">✗ Limitações</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>iPhone tem que estar na mesma LAN</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>IP pode mudar (DHCP renovou)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Rede corporativa bloqueia client isolation</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">ConnectionProfile</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Caminho feliz</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Fallback automático</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Bearer token persistido</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 3 -->
+    <section id="topico-3" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span>
+        <h2 class="text-2xl font-bold">🔐 TunnelTransport — E2E XChaCha20</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Quando a LAN falha (corporate, CGNAT, longe de casa), o iOS abre um <strong class="text-amber-400">tunnel via socket.io</strong> no backend. O backend é só relay: o conteúdo passa criptografado <strong class="text-amber-400">end-to-end</strong> com XChaCha20-Poly1305 sobre key agreement X25519. Backend é carteiro cego.</p>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Por que XChaCha20-Poly1305 + X25519</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <p class="text-amber-400 font-semibold mb-1">X25519</p>
+            <p class="text-sm text-neutral-300">ECDH em curva Curve25519. Constant-time, sem parâmetros frágeis. Cada lado tem keypair, derivam shared secret sem nunca expor chaves privadas.</p>
+          </div>
+          <div>
+            <p class="text-amber-400 font-semibold mb-1">XChaCha20-Poly1305</p>
+            <p class="text-sm text-neutral-300">AEAD com nonce de 192 bits — basicamente impossível colidir mesmo com nonces aleatórios. Mais rápido que AES em ARM sem AES-NI (iPhone).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Anatomia de uma mensagem</h3>
+        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">{
+  <span class="text-amber-400">"channelId"</span>: <span class="text-emerald-400">"ch_abc123"</span>,        <span class="text-neutral-500">// roteamento (claro)</span>
+  <span class="text-amber-400">"nonce"</span>:     <span class="text-emerald-400">"&lt;24 bytes b64&gt;"</span>,    <span class="text-neutral-500">// aleatório por msg</span>
+  <span class="text-amber-400">"ct"</span>:        <span class="text-emerald-400">"&lt;ciphertext + tag&gt;"</span>, <span class="text-neutral-500">// payload + auth tag</span>
+}
+<span class="text-neutral-500">// Backend lê só channelId. ct é opaco.</span></pre>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🔒</span> O que o backend NÃO vê</h3>
+        <ul class="space-y-2 text-neutral-300 text-sm">
+          <li>→ Conteúdo de mensagem, voz, contexto, prompts.</li>
+          <li>→ Qual RPC method está sendo chamado.</li>
+          <li>→ Qual domain do core está sendo acessado.</li>
+          <li>→ Resposta do core para o iOS.</li>
+        </ul>
+        <p class="text-neutral-300 mt-3 text-sm">Backend vê: <code>channelId</code> (necessário para rotear), timestamps, tamanhos de payload. Metadata mínimo.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Backend = carteiro cego</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">XChaCha20 nonce 192-bit</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">X25519 ECDH ephemeral</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">app/src/lib/tunnel/</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 4 -->
+    <section id="topico-4" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span>
+        <h2 class="text-2xl font-bold">☁️ CloudHttpTransport — último recurso</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">LAN morreu E tunnel está fora do ar. Antes de desistir, o iOS tenta <strong class="text-amber-400">HTTP direto ao backend cloud</strong>. Features limitadas, mas o app não fica preto.</p>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Ordem de fallback</h3>
+        <div class="flex items-center justify-between space-x-2 mb-4">
+          <div class="flex-1 bg-emerald-900/20 border border-emerald-500/30 rounded-lg p-4 text-center">
+            <div class="text-emerald-400 font-bold mb-1">1. LanHttp</div>
+            <p class="text-xs text-neutral-400">tenta primeiro</p>
+          </div>
+          <span class="text-amber-400 text-xl">→</span>
+          <div class="flex-1 bg-amber-900/20 border border-amber-500/30 rounded-lg p-4 text-center">
+            <div class="text-amber-400 font-bold mb-1">2. Tunnel</div>
+            <p class="text-xs text-neutral-400">se LAN falhar</p>
+          </div>
+          <span class="text-amber-400 text-xl">→</span>
+          <div class="flex-1 bg-red-900/20 border border-red-500/30 rounded-lg p-4 text-center">
+            <div class="text-red-400 font-bold mb-1">3. Cloud</div>
+            <p class="text-xs text-neutral-400">último recurso</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Trade-offs do Cloud</h3>
+        <ul class="space-y-2 text-neutral-300 text-sm">
+          <li>→ Latência alta (passa por servidor).</li>
+          <li>→ Features que precisam de core desktop (RPC pesado, agente em loop) ficam <strong>limitadas</strong>.</li>
+          <li>→ Conteúdo sensível pode passar pelo backend conforme implementação — não tem garantia E2E como o Tunnel.</li>
+          <li>→ É <strong>graceful degradation</strong>, não substituto.</li>
+        </ul>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Como o app escolhe</h3>
+        <p class="text-neutral-300 text-sm">A <code>ConnectionProfile</code> persiste qual transport funcionou por último e tenta na ordem. Health check periódico em background promove de volta para LanHttp/Tunnel quando ficam saudáveis — usuário não precisa fazer nada.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Graceful degradation</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Health check automático</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">sessionToken auth</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Features reduzidas no Cloud</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 5 -->
+    <section id="topico-5" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">5</span>
+        <h2 class="text-2xl font-bold">🎙️ PTT plugin — Swift + Rust</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Push-to-talk no iOS <strong class="text-amber-400">não é só pedir microfone</strong>. Apple tem framework dedicado (PushToTalk.framework) que exige entitlement, ciclo de vida próprio e UI nativa de canal. Por isso o <code>packages/tauri-plugin-ptt/</code>.</p>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Arquitetura do plugin</h3>
+        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-amber-400">packages/tauri-plugin-ptt/</span>
+├── src/                  <span class="text-neutral-500">// Rust — invoke surface, eventos</span>
+│   └── commands.rs       <span class="text-neutral-500">// #[tauri::command] expostos ao JS</span>
+├── ios/                  <span class="text-neutral-500">// Swift bridge</span>
+│   ├── PTTPlugin.swift   <span class="text-neutral-500">// PTChannelManager + delegate</span>
+│   └── AudioSession.swift
+└── permissions/</pre>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+          <h4 class="font-bold text-emerald-400 mb-4">O que o plugin entrega</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Captura áudio com tela bloqueada</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>UI nativa de canal (Lock Screen + Control Center)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Audio routing automático (Bluetooth, fones)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Background audio sem app aberto</span></li>
+          </ul>
+        </div>
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+          <h4 class="font-bold text-red-400 mb-4">O que ELE exige</h4>
+          <ul class="space-y-3 text-neutral-300 text-sm">
+            <li class="flex items-start space-x-2"><span class="text-red-400">!</span><span>Entitlement <code>com.apple.developer.push-to-talk</code> (Apple aprova caso a caso)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">!</span><span><code>NSMicrophoneUsageDescription</code> em Info.plist</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">!</span><span>APNs setup para wake-up via push</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">!</span><span>iOS 16+</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">⚠️</span> Por que não usa só AVAudioSession</h3>
+        <p class="text-neutral-300 text-sm">Antes do PushToTalk.framework, apps tipo walkie-talkie tinham que rodar VoIP em background — bateria horrível e Apple começou a banir. O framework dedicado resolve: kernel scheduler trata como prioritário, mas só ativa quando você "abre o canal".</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">PushToTalk.framework</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Entitlement especial</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">PTChannelManager</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Swift bridge → invoke</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 6 -->
+    <section id="topico-6" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span>
+        <h2 class="text-2xl font-bold">📷 Pareamento por QR</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">É o <strong class="text-amber-400">único momento</strong> em que desktop e iPhone trocam chaves. Errar aqui = sessão sem E2E. Fluxo é o seguinte:</p>
+
+      <div class="space-y-6 mb-6">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">1</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold text-white mb-1">Desktop pede pairing ao backend</h4>
+            <p class="text-sm text-neutral-400 mb-2">Settings &gt; Devices &gt; "Pair"</p>
+            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">openhuman.devices_create_pairing
+→ backend emite { channelId, pairingToken, sessionToken }</pre>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">2</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold text-white mb-1">Desktop renderiza QR</h4>
+            <p class="text-sm text-neutral-400 mb-2">Payload do QR contém:</p>
+            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">{ cid: channelId, pt: pairingToken, cpk: corePublicKey, rpc?: lanUrl }</pre>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">3</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold text-white mb-1">iOS escaneia (precisa NSCameraUsageDescription)</h4>
+            <p class="text-sm text-neutral-400">Decodifica payload, gera próprio keypair X25519, calcula shared secret com <code>cpk</code>.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">4</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold text-white mb-1">iOS conecta ao backend tunnel</h4>
+            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">socket.emit('tunnel:connect', {
+  role: 'client',
+  channelId: cid,
+  pairingToken: pt,
+  clientPublicKey: ipk,
+})</pre>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">5</span></div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
+            <h4 class="font-semibold text-white mb-1">Backend amarra os dois lados ao mesmo channelId</h4>
+            <p class="text-sm text-neutral-400">Daqui pra frente é só relay. Toda mensagem criptografada com o shared secret.</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">✓</span></div>
+          <div class="flex-1 bg-emerald-900/20 rounded-xl p-5 border border-emerald-500/30">
+            <h4 class="font-semibold text-emerald-400 mb-1">Sessão E2E ativa</h4>
+            <p class="text-sm text-neutral-300">iOS persiste <code>ConnectionProfile</code> com chaves, IP da LAN (se veio no QR), sessionToken. Próximas conexões começam direto, sem QR.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Falhas comuns</h3>
+        <ul class="space-y-2 text-neutral-300 text-sm">
+          <li>→ Esqueceu de copiar <code>NSCameraUsageDescription</code> para Info.plist gerado por <code>tauri ios init</code> — câmera bloqueia silenciosamente.</li>
+          <li>→ Backend #709 não está deployed — <code>tunnel:connect</code> retorna erro genérico.</li>
+          <li>→ <code>pairingToken</code> expira (TTL curto). Gere QR novo.</li>
+          <li>→ Relógio do iPhone desincronizado &gt; 5min — token JWT vira inválido.</li>
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">devices_create_pairing RPC</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">cid + pt + cpk no QR</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Shared secret single use</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">role: 'client' vs 'host'</div></div>
+      </div>
+    </section>
+
+    <!-- RESUMO -->
+    <section class="mb-12">
+      <div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8">
+        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2>
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Status experimental</strong><span class="text-neutral-400"> — cliente puro, sem core local, depende backend #709.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">LanHttpTransport</strong><span class="text-neutral-400"> — caminho feliz, mesma LAN, latência mínima.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">TunnelTransport</strong><span class="text-neutral-400"> — XChaCha20-Poly1305 + X25519, backend cego.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">CloudHttpTransport</strong><span class="text-neutral-400"> — graceful degradation, features limitadas.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">PTT plugin</strong><span class="text-neutral-400"> — Swift + Rust, exige entitlement Apple, PTChannelManager.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Pareamento QR</strong><span class="text-neutral-400"> — único momento de troca de chaves, errar = sem E2E.</span></div></div>
+        </div>
+        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
+          <h3 class="font-semibold text-amber-400 mb-2">Próxima trilha:</h3>
+          <p class="text-neutral-300">Trilha 5 — Operação</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="modulo-4-2.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo anterior</a>
+          <a href="../trilha5/index.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Próxima Trilha →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-dark-600 py-8 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>OpenHuman Mastery — 2026</p></div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const dIcon = document.getElementById('theme-toggle-dark-icon');
+    const lIcon = document.getElementById('theme-toggle-light-icon');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !htmlEl.classList.contains('dark'))) {
+      dIcon.classList.remove('hidden'); htmlEl.classList.remove('dark');
+    } else { lIcon.classList.remove('hidden'); }
+    themeToggle.addEventListener('click', () => {
+      dIcon.classList.toggle('hidden'); lIcon.classList.toggle('hidden');
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

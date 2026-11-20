@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 6.2 · Debug logging | OpenHuman Mastery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: {
+        primary: '#FACC15',
+        dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
+      } } }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+    html:not(.dark) .text-rose-400 { color: #9f1239; }
+    html:not(.dark) .bg-rose-500\/20 { background-color: rgba(225, 29, 72, 0.12); }
+    html:not(.dark) .bg-rose-500\/10 { background-color: rgba(225, 29, 72, 0.08); }
+    html:not(.dark) .border-rose-500\/30 { border-color: rgba(225, 29, 72, 0.25); }
+    html:not(.dark) .hover\:bg-rose-500\/30:hover { background-color: rgba(225, 29, 72, 0.18); }
+    html:not(.dark) .hover\:text-rose-400:hover { color: #9f1239; }
+    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(225, 29, 72, 0.08); }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
+    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
+    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
+    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
+    html:not(.dark) .border-primary\/30 { border-color: rgba(161, 98, 7, 0.2); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
+    html:not(.dark) .text-red-400 { color: #b91c1c; }
+    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185, 28, 28, 0.08); }
+    html:not(.dark) .border-red-500\/30 { border-color: rgba(185, 28, 28, 0.25); }
+    html:not(.dark) .text-emerald-400 { color: #059669; }
+    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5, 150, 105, 0.08); }
+    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37, 99, 235, 0.08); }
+    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
+  </style>
+</head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen">
+
+  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-14">
+        <div class="flex items-center space-x-4">
+          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
+            <span class="text-2xl">🤖</span>
+            <span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span>
+          </a>
+          <span class="text-neutral-600">|</span>
+          <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">INEMA.CLUB</a>
+        </div>
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
+          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
+          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuição</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshooting</span></a>
+          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
+            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex items-center space-x-2 text-sm text-neutral-400">
+      <a href="../../index.html" class="hover:text-rose-400">Início</a>
+      <span>/</span>
+      <a href="index.html" class="hover:text-rose-400">Trilha 6</a>
+      <span>/</span>
+      <span class="text-rose-400">Módulo 6.2</span>
+    </div>
+  </nav>
+
+  <header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">MÓDULO 6.2</span>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4">📜 Debug logging</h1>
+      <p class="text-lg text-neutral-400 max-w-3xl">
+        "Diagnose first, optimize later." A filosofia de logging do OpenHuman: <strong class="text-rose-400">verbose por padrão</strong>,
+        prefixos grep-friendly, correlation IDs, runners com tee, mock admin endpoints e tracing do event bus.
+      </p>
+      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-rose-400">7</div><div class="text-xs text-neutral-400">Tópicos</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-rose-400">40</div><div class="text-xs text-neutral-400">Minutos</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-rose-400">Forense</div><div class="text-xs text-neutral-400">Nível</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-rose-400">Prática</div><div class="text-xs text-neutral-400">Tipo</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- TÓPICO 1 - Filosofia -->
+    <section id="topico-1" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">1</span>
+        <h2 class="text-2xl font-bold">🎙️ Filosofia: verbose por padrão</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Não é exagero. O <code>CLAUDE.md</code> formaliza: <strong class="text-rose-400">"Changes lacking diagnosis logging are incomplete."</strong>
+        Logging não é cosmético — é parte do contrato de manutenção do PR.
+      </p>
+
+      <div class="bg-gradient-to-br from-rose-900/30 to-dark-800 rounded-xl border border-rose-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-rose-400 mb-4 flex items-center"><span class="mr-2">📐</span> O que sempre logar</h3>
+        <ul class="space-y-2 text-neutral-300">
+          <li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>Entry/exit</strong> de funções importantes de domínio</span></li>
+          <li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>Branches</strong> de lógica (qual caminho foi tomado e por quê)</span></li>
+          <li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>External calls</strong> — request enviada, status de resposta</span></li>
+          <li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>Retries e timeouts</strong> — contagem, delay, fim</span></li>
+          <li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>State transitions</strong> — estado anterior → novo</span></li>
+          <li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>Errors</strong> com contexto suficiente para reproduzir</span></li>
+        </ul>
+      </div>
+
+      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> NUNCA logar</h3>
+        <ul class="space-y-2 text-neutral-300 text-sm">
+          <li>• Secrets (tokens, JWTs, API keys, passwords)</li>
+          <li>• Full PII (emails, telefones, conteúdo de mensagens privadas)</li>
+          <li>• Bodies HTTP completos com dados sensíveis</li>
+          <li>• Memória completa do usuário (apenas IDs e tamanhos)</li>
+        </ul>
+        <p class="text-neutral-300 text-sm mt-3"><strong>Redact</strong> antes de logar. Se não pode redact, não loga.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Regra</div><div class="text-neutral-400 text-xs">Verbose por padrão</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Foco</div><div class="text-neutral-400 text-xs">Flows novos/alterados</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Limite</div><div class="text-neutral-400 text-xs">Sem secrets / PII</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Status</div><div class="text-neutral-400 text-xs">PR sem log = incompleto</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 2 - Prefixos -->
+    <section id="topico-2" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">2</span>
+        <h2 class="text-2xl font-bold">🏷️ Prefixos grep-friendly e correlation</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Log sem prefixo é palha. Padronize o início da mensagem com tags estáveis e adicione correlation IDs.
+        Em 6 meses, você (ou outro humano) vai precisar reconstruir um fluxo a partir de um arquivo gigantesco.
+      </p>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-rose-400 mb-4">🔧 Prefixos canônicos</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">[domain]    — código de domínio (ex.: [memory], [skills])
+[rpc]       — chamadas JSON-RPC entrando/saindo
+[ui-flow]   — flows multi-step de UI
+[bus]       — event bus publish/subscribe
+[transport] — socket.io, tunnel, HTTP local</pre>
+      </div>
+
+      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔬</span> Exemplo com correlation</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">[rpc] req_id=a1b2 method=openhuman.memory_list status=start
+[memory] req_id=a1b2 entity=user:42 fetching limit=50
+[memory] req_id=a1b2 entity=user:42 result_count=37 elapsed=42ms
+[rpc] req_id=a1b2 method=openhuman.memory_list status=ok elapsed=44ms</pre>
+        <p class="text-neutral-400 text-sm mt-3">
+          <code>grep "req_id=a1b2"</code> reconstrói o fluxo inteiro — RPC → domain → resposta — em ordem temporal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+          <h4 class="font-bold text-emerald-400 mb-4">✓ Bom log</h4>
+          <pre class="text-xs font-mono text-neutral-300 bg-dark-900 p-3 rounded overflow-x-auto">[skills] op=install slug=foo
+  req_id=a1b2 version=1.2.0
+  source=manifest result=ok
+  elapsed=120ms</pre>
+        </div>
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+          <h4 class="font-bold text-red-400 mb-4">✗ Log inútil</h4>
+          <pre class="text-xs font-mono text-neutral-300 bg-dark-900 p-3 rounded overflow-x-auto">installed
+ok
+done
+finished
+something happened</pre>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Tag</div><div class="text-neutral-400 text-xs">[domain] no início</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">ID</div><div class="text-neutral-400 text-xs">req_id correlation</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Campos</div><div class="text-neutral-400 text-xs">key=value pareados</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Reconstrução</div><div class="text-neutral-400 text-xs">grep + sort = trace</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 3 - Rust tracing -->
+    <section id="topico-3" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">3</span>
+        <h2 class="text-2xl font-bold">🦀 Rust: tracing & log</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        No core, prefira <code>tracing</code> sobre <code>log</code> — ele dá spans correlacionados e fields estruturados.
+        Nível <code>debug</code> para flows normais, <code>trace</code> para detalhe muito fino.
+      </p>
+
+      <div class="bg-gradient-to-br from-rose-900/30 to-dark-800 rounded-xl border border-rose-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-rose-400 mb-4">📋 Receita básica</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">use tracing::{debug, info, instrument};
+
+#[instrument(skip(store), fields(entity_id = %entity.id))]
+pub async fn fetch_memory(store: &Store, entity: &Entity, limit: u32) -&gt; Result&lt;Vec&lt;Memory&gt;&gt; {
+    debug!(limit, "[memory] start fetch");
+    let items = store.list(entity, limit).await?;
+    debug!(count = items.len(), "[memory] fetched");
+    Ok(items)
+}</pre>
+        <p class="text-neutral-400 text-sm mt-3">
+          <code>#[instrument]</code> abre um span automaticamente — todos os logs internos herdam <code>entity_id</code>.
+        </p>
+      </div>
+
+      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">⚙️</span> Controle por env</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300"># Tudo openhuman no nível debug
+RUST_LOG=openhuman=debug pnpm dev:app
+
+# Só o domínio memory + trace
+RUST_LOG=openhuman::memory=trace,openhuman=info pnpm dev:app
+
+# Silenciar dependências ruidosas
+RUST_LOG=openhuman=debug,hyper=warn,sqlx=warn pnpm dev:app</pre>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Macete</h3>
+        <p class="text-neutral-300 text-sm">
+          Use <code>%</code> para Display e <code>?</code> para Debug nos fields. Ex.: <code>fields(id = %user.id, opts = ?config)</code>.
+          Sem isso o tracing serializa com Debug por padrão — verboso demais.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Crate</div><div class="text-neutral-400 text-xs">tracing &gt; log</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Macro</div><div class="text-neutral-400 text-xs">#[instrument]</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Env</div><div class="text-neutral-400 text-xs">RUST_LOG=openhuman=debug</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Nível</div><div class="text-neutral-400 text-xs">debug → trace</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 4 - JS debug -->
+    <section id="topico-4" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">4</span>
+        <h2 class="text-2xl font-bold">🌐 JS: debug namespaced</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        No app, evite <code>console.log()</code> direto. Use a lib <code>debug</code> com namespaces —
+        ativável seletivamente em runtime via <code>localStorage</code>, invisível em produção.
+      </p>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-rose-400 mb-4">📋 Setup</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">// app/src/services/chatService.ts
+import debug from 'debug';
+const log = debug('openhuman:chat');
+
+export async function sendMessage(text: string) {
+  log('[ui-flow] sending msg len=%d', text.length);
+  // ...
+  log('[ui-flow] msg ok id=%s', result.id);
+}</pre>
+      </div>
+
+      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎛️</span> Ativando no DevTools</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">// Console do navegador:
+localStorage.debug = 'openhuman:*'      // tudo
+localStorage.debug = 'openhuman:chat'   // só chat
+localStorage.debug = 'openhuman:*,-openhuman:noise'  // exceto noise
+// Recarregue a página</pre>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
+          <h4 class="font-bold text-emerald-400 mb-4">✓ Fazer</h4>
+          <ul class="space-y-2 text-sm text-neutral-300">
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Namespaces por módulo</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Detalhe rico em <code>%o</code> objects</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Cores automáticas por namespace</span></li>
+          </ul>
+        </div>
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
+          <h4 class="font-bold text-red-400 mb-4">✗ Evitar</h4>
+          <ul class="space-y-2 text-sm text-neutral-300">
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>console.log</code> nu em prod</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Logging sem namespace</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Logar tokens / payloads sensíveis</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Lib</div><div class="text-neutral-400 text-xs">debug com namespaces</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Storage</div><div class="text-neutral-400 text-xs">localStorage.debug</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Wildcard</div><div class="text-neutral-400 text-xs">openhuman:*</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Banido</div><div class="text-neutral-400 text-xs">console.log em prod</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 5 - scripts/debug -->
+    <section id="topico-5" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">5</span>
+        <h2 class="text-2xl font-bold">📦 scripts/debug — bounded output + tee</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        Wrappers prontos sobre Vitest, WDIO e cargo. Stdout vira <strong class="text-rose-400">summary</strong>
+        (cabe na janela do agente), enquanto o log completo é teed para <code>target/debug-logs/</code>.
+      </p>
+
+      <div class="bg-gradient-to-br from-rose-900/30 to-dark-800 rounded-xl border border-rose-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-rose-400 mb-4">📋 Comandos essenciais</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300"># Vitest
+pnpm debug unit                                # full suite
+pnpm debug unit src/components/Foo.test.tsx    # arquivo específico
+pnpm debug unit Foo -t "renders empty"         # filtro
+pnpm debug unit Foo --verbose                  # stream raw também
+
+# WDIO
+pnpm debug e2e test/e2e/specs/smoke.spec.ts smoke
+
+# cargo
+pnpm debug rust json_rpc_e2e
+
+# Inspecionar logs salvos
+pnpm debug logs                # listar 50 mais recentes
+pnpm debug logs last           # último (400 linhas)
+pnpm debug logs unit           # último com prefix unit
+pnpm debug logs last --tail 100</pre>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por que isso importa</h3>
+        <p class="text-neutral-300 text-sm">
+          Sem bounded output, um <code>vitest --reporter verbose</code> pode despejar 50k linhas e estourar contexto
+          de um agente. Com <code>pnpm debug</code>, você vê o resumo e busca detalhes só quando precisa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Entry</div><div class="text-neutral-400 text-xs">pnpm debug</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Modos</div><div class="text-neutral-400 text-xs">unit / e2e / rust</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Logs</div><div class="text-neutral-400 text-xs">target/debug-logs/</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Stream raw</div><div class="text-neutral-400 text-xs">--verbose</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 6 - mock admin -->
+    <section id="topico-6" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">6</span>
+        <h2 class="text-2xl font-bold">🔍 Mock API admin — inspeção sem print</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        O mock backend (<code>scripts/mock-api-server.mjs</code>) expõe endpoints administrativos para
+        inspecionar requests recebidas, resetar estado e injetar comportamentos. <strong class="text-rose-400">Substitui prints</strong>
+        durante testes — você lê direto o que o app mandou.
+      </p>
+
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-rose-400 mb-4">🔧 Endpoints</h3>
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-dark-600 text-left text-neutral-400">
+              <th class="py-2">Endpoint</th>
+              <th class="py-2">Uso</th>
+            </tr>
+          </thead>
+          <tbody class="text-neutral-300">
+            <tr class="border-b border-dark-700"><td class="py-2 font-mono text-rose-400">GET /__admin/health</td><td class="py-2">Mock está vivo</td></tr>
+            <tr class="border-b border-dark-700"><td class="py-2 font-mono text-rose-400">GET /__admin/requests</td><td class="py-2">Lista todas as requests recebidas</td></tr>
+            <tr class="border-b border-dark-700"><td class="py-2 font-mono text-rose-400">POST /__admin/reset</td><td class="py-2">Limpa estado entre testes</td></tr>
+            <tr><td class="py-2 font-mono text-rose-400">POST /__admin/behavior</td><td class="py-2">Injeta resposta custom (4xx, delay, etc.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🧪</span> Uso típico no teste</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">// beforeEach
+await fetch('http://localhost:4567/__admin/reset', { method: 'POST' });
+
+// ... ação do teste ...
+
+// Verificar o que o app mandou
+const res = await fetch('http://localhost:4567/__admin/requests');
+const requests = await res.json();
+expect(requests).toContainEqual(expect.objectContaining({
+  method: 'POST',
+  path: '/v1/messages'
+}));</pre>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Script</div><div class="text-neutral-400 text-xs">pnpm mock:api</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Inspect</div><div class="text-neutral-400 text-xs">/__admin/requests</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Reset</div><div class="text-neutral-400 text-xs">/__admin/reset</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Inject</div><div class="text-neutral-400 text-xs">/__admin/behavior</div></div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 7 - event bus -->
+    <section id="topico-7" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">7</span>
+        <h2 class="text-2xl font-bold">📡 Event bus tracing subscriber</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">
+        O <code>EventBus</code> do core vem com um <code>TracingSubscriber</code> embutido — basta
+        registrar e <strong class="text-rose-400">todos os <code>DomainEvent</code> publicados aparecem no log</strong>
+        com domain + payload resumido. Você não precisa instrumentar manualmente.
+      </p>
+
+      <div class="bg-gradient-to-br from-rose-900/30 to-dark-800 rounded-xl border border-rose-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-rose-400 mb-4">📋 Como ligar</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">use crate::core::event_bus::{init_global, subscribe_global, TracingSubscriber};
+
+// No bootstrap do core:
+init_global(1024);
+subscribe_global(Box::new(TracingSubscriber::default()));
+
+// Agora todo publish_global(event) loga:
+// [bus] domain=memory event=MemoryUpserted entity_id=42
+// [bus] domain=cron event=CronFired job_id=daily-digest
+// [bus] domain=channel event=MessageReceived channel=slack</pre>
+      </div>
+
+      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Subscriber customizado</h3>
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">struct MyDebugSub;
+
+#[async_trait]
+impl EventHandler for MyDebugSub {
+    fn name(&self) -&gt; &str { "debug::my-flow" }
+    fn domains(&self) -&gt; Option&lt;&[&str]&gt; { Some(&["memory", "skills"]) }
+
+    async fn handle(&self, event: DomainEvent) {
+        tracing::debug!(?event, "[my-flow] got event");
+    }
+}</pre>
+        <p class="text-neutral-400 text-sm mt-3">
+          <code>domains()</code> filtra — só recebe events das categorias listadas. <code>name()</code> aparece no log
+          do próprio subscriber para identificar.
+        </p>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Quando usar</h3>
+        <ul class="space-y-2 text-neutral-300 text-sm">
+          <li>• Debugar ordem de eventos cross-domain (ex.: cron disparou antes do channel processar?)</li>
+          <li>• Validar que um novo subscriber está mesmo recebendo o event esperado</li>
+          <li>• Profiling de quem publica demais (subscriber barato que conta por domain)</li>
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Built-in</div><div class="text-neutral-400 text-xs">TracingSubscriber</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">API</div><div class="text-neutral-400 text-xs">subscribe_global</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Filtro</div><div class="text-neutral-400 text-xs">domains() opcional</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">RAII</div><div class="text-neutral-400 text-xs">SubscriptionHandle</div></div>
+      </div>
+    </section>
+
+    <!-- RESUMO -->
+    <section class="mb-12">
+      <div class="bg-gradient-to-br from-rose-900/40 via-dark-800 to-dark-800 rounded-xl border border-rose-500/30 p-8">
+        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🧰</span> Resumo do Módulo</h2>
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">Verbose por padrão</strong><span class="text-neutral-400"> — sem log de diagnose, PR é incompleto.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">Prefixos + correlation IDs</strong><span class="text-neutral-400"> — log que dá grep e reconstrói flows.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">Rust tracing</strong><span class="text-neutral-400"> — <code>#[instrument]</code> + fields estruturados + RUST_LOG.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">JS debug namespaced</strong><span class="text-neutral-400"> — <code>localStorage.debug = 'openhuman:*'</code>.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">scripts/debug</strong><span class="text-neutral-400"> — output truncado + tee para <code>target/debug-logs/</code>.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">Mock API admin</strong><span class="text-neutral-400"> — <code>/__admin/requests</code> substitui prints.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">Event bus tracing</strong><span class="text-neutral-400"> — <code>TracingSubscriber</code> revela ordem de events.</span></div></div>
+        </div>
+        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
+          <h3 class="font-semibold text-rose-400 mb-2">Próximo Módulo:</h3>
+          <p class="text-neutral-300">6.3 — 💎 Dicas avançadas: i18n strict, sem dynamic imports, controllers, webview zero-injection.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="modulo-6-1.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo anterior</a>
+          <a href="modulo-6-3.html" class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors">Próximo Módulo →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-dark-600 py-8 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+      <p>OpenHuman Mastery · 2026 · feito com 💛 no formato INEMA.CLUB</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('theme') === 'light') { htmlEl.classList.remove('dark'); themeToggleDarkIcon.classList.remove('hidden'); }
+    else { themeToggleLightIcon.classList.remove('hidden'); }
+    themeToggle.addEventListener('click', () => {
+      themeToggleDarkIcon.classList.toggle('hidden');
+      themeToggleLightIcon.classList.toggle('hidden');
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
