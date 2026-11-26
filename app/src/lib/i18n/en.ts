@@ -604,8 +604,8 @@ const en: TranslationMap = {
   'settings.search.description':
     'Pick the search engine the agent uses. Managed uses OpenHuman’s backend (no setup). Parallel and Brave run direct from your machine using your API key.',
   'settings.search.engineAria': 'Search engine',
-  'settings.search.engineManagedLabel': 'OpenHuman Managed',
-  'settings.search.engineManagedDesc':
+  'settings.search.engARCKHÉnagedLabel': 'OpenHuman Managed',
+  'settings.search.engARCKHÉnagedDesc':
     'Default. Routed through the OpenHuman backend — no API key required.',
   'settings.search.localManagedUnavailable':
     'OpenHuman Managed search is not available for local users. Add your own Parallel or Brave API key to enable web search.',

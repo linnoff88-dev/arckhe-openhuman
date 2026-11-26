@@ -42,8 +42,8 @@ const SearchPanel = ({ embedded = false }: { embedded?: boolean }) => {
   const ENGINES: EngineOption[] = [
     {
       id: 'managed',
-      label: t('settings.search.engineManagedLabel'),
-      description: t('settings.search.engineManagedDesc'),
+      label: t('settings.search.engARCKHÉnagedLabel'),
+      description: t('settings.search.engARCKHÉnagedDesc'),
       requiresKey: false,
     },
     {

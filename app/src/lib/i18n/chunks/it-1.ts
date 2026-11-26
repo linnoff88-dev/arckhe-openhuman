@@ -482,8 +482,8 @@ const it1: TranslationMap = {
   'settings.search.description':
     'Pick the search engine the agent uses. Managed uses OpenHuman’s backend (no setup). Parallel and Brave run direct from your machine using your API key.',
   'settings.search.engineAria': 'Motore di ricerca',
-  'settings.search.engineManagedLabel': 'OpenHuman Gestito',
-  'settings.search.engineManagedDesc':
+  'settings.search.engARCKHÉnagedLabel': 'OpenHuman Gestito',
+  'settings.search.engARCKHÉnagedDesc':
     'Default. Routed through the OpenHuman backend — no API key required.',
   'settings.search.engineParallelLabel': 'Parallel',
   'settings.search.engineParallelDesc':
