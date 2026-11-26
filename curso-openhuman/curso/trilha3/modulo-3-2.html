@@ -79,7 +79,7 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
           <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Dev</span></a>
@@ -124,21 +124,21 @@
         <h2 class="text-2xl font-bold">🗺️ Arquitetura da memória</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        A memória do OpenHuman não é um banco — é uma <strong class="text-purple-400">cadeia de domínios Rust</strong> que cooperam. Cada etapa tem uma responsabilidade nítida e pode ser depurada em isolamento.
+        A memória do OpenHuman nêo é um banco — é uma <strong class="text-purple-400">cadeia de domínios Rust</strong> que cooperam. Cada etapa tem uma responsabilidade nítida e pode ser depurada em isolamento.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
         <h3 class="text-sm font-semibold text-purple-400 mb-3">Domínios envolvidos</h3>
-<pre class="font-mono text-sm text-neutral-300 leading-relaxed bg-dark-900 rounded-lg p-4 overflow-x-auto">memory          ← coordenação
+<pre class="font-mono text-sm text-neutral-300 leading-relaxed bg-dark-900 rounded-lg p-4 overflow-x-auto">memory          ← coordenaçêo
 memory_queue    ← fila de ingest
 memory_tree     ← chunks + summaries hierárquicos
 memory_store    ← persistência
-memory_entities ← canonização (pessoa, projeto, etc.)
+memory_entities ← canonizaçêo (pessoa, projeto, etc.)
 memory_graph    ← relações entre entidades
-memory_sync     ← reconciliação
+memory_sync     ← reconciliaçêo
 memory_archivist← housekeeping
 embeddings      ← vetores
-tokenjuice      ← compressão pré-LLM</pre>
+tokenjuice      ← compressêo pré-LLM</pre>
       </div>
 
       <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
@@ -169,46 +169,46 @@ tokenjuice      ← compressão pré-LLM</pre>
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
             <h4 class="font-semibold mb-2">Heartbeat dispara</h4>
-            <p class="text-sm text-neutral-400">Timer roda; se o tick anterior ainda está em execução, o novo assume e cancela o antigo. Ticks nunca empilham.</p>
+            <p class="text-sm text-neutral-400">Timer roda; se o tick anterior ainda está em execuçêo, o novo assume e cancela o antigo. Ticks nunca empilham.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold mb-2">Engine monta situação</h4>
+            <h4 class="font-semibold mb-2">Engine monta situaçêo</h4>
             <p class="text-sm text-neutral-400">Combina memória + estado do workspace dentro do <em>context budget</em> e passa para o modelo local avaliar.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold mb-2">Decisão por tarefa</h4>
-            <p class="text-sm text-neutral-400">Skip = log "nada novo". Act = executa (local ou cloud). Escalate = handoff para agente cloud (com gate de aprovação se write inesperado).</p>
+            <h4 class="font-semibold mb-2">Decisêo por tarefa</h4>
+            <p class="text-sm text-neutral-400">Skip = log "nada novo". Act = executa (local ou cloud). Escalate = handoff para agente cloud (com gate de aprovaçêo se write inesperado).</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">4</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
             <h4 class="font-semibold mb-2">Activity log registra</h4>
-            <p class="text-sm text-neutral-400">Cada avaliação aparece em <em>Intelligence → Subconscious</em> com cor (azul, verde, cinza, âmbar, coral) e status.</p>
+            <p class="text-sm text-neutral-400">Cada avaliaçêo aparece em <em>Intelligence → Subconscious</em> com cor (azul, verde, cinza, âmbar, coral) e status.</p>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Quando aprovação NÃO é precisa</h4>
+          <h4 class="font-bold text-emerald-400 mb-4">✓ Quando aprovaçêo NêO é precisa</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefa <strong>write-intent</strong> ("envie digest no Slack") — você já pediu</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefa <strong>read-only</strong> que só lê e reporta</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Skip — não faz nada</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Skip — nêo faz nada</span></li>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Quando aprovação É precisa</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ Quando aprovaçêo É precisa</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Tarefa read-only descobre algo e <strong>quer escrever</strong> sem você pedir</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Escalation para cloud com write não solicitado</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Escalation para cloud com write nêo solicitado</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Caso vire card amber em "Approval Needed"</span></li>
           </ul>
         </div>
@@ -216,7 +216,7 @@ tokenjuice      ← compressão pré-LLM</pre>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300 text-sm">Estenda as system tasks listando uma por linha em <code>HEARTBEAT.md</code> no workspace. Não precisa redeploy.</p>
+        <p class="text-neutral-300 text-sm">Estenda as system tasks listando uma por linha em <code>HEARTBEAT.md</code> no workspace. Nêo precisa redeploy.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -234,7 +234,7 @@ tokenjuice      ← compressão pré-LLM</pre>
         <h2 class="text-2xl font-bold">🌳 Tree summarizer</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        O <strong class="text-purple-400">memory tree</strong> resolve um problema clássico: como recuperar contexto sem despejar tudo no prompt. A solução é uma <em>árvore</em> de resumos — folhas com chunks brutos, nós intermediários com resumos, raiz com visão global.
+        O <strong class="text-purple-400">memory tree</strong> resolve um problema clássico: como recuperar contexto sem despejar tudo no prompt. A soluçêo é uma <em>árvore</em> de resumos — folhas com chunks brutos, nós intermediários com resumos, raiz com visêo global.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -256,12 +256,12 @@ tokenjuice      ← compressão pré-LLM</pre>
       </div>
 
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Por que árvore (e não lista plana)</h3>
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Por que árvore (e nêo lista plana)</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
           <li><strong>Granularidade adaptativa:</strong> o agente puxa só o galho necessário</li>
           <li><strong>Recall top-down:</strong> resume → desce → resume → desce</li>
-          <li><strong>Custo controlado:</strong> não embed-a o universo inteiro toda hora</li>
-          <li><strong>Atualização local:</strong> mensagem nova invalida só o ramo dela</li>
+          <li><strong>Custo controlado:</strong> nêo embed-a o universo inteiro toda hora</li>
+          <li><strong>Atualizaçêo local:</strong> mensagem nova invalida só o ramo dela</li>
         </ul>
       </div>
 
@@ -269,7 +269,7 @@ tokenjuice      ← compressão pré-LLM</pre>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Chunks folha</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Summary nodes</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Top-down recall</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Invalidação local</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Invalidaçêo local</div></div>
       </div>
     </section>
 
@@ -303,11 +303,11 @@ tree.list_sources   → fontes ingeridas + contagens</pre>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Recall NÃO é mágica</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ Recall NêO é mágica</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>ID, número de pedido, código exato → use search</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Filtro temporal duro → use browse com <code>since_ms</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Top-k grande não compensa qualidade ruim</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Top-k grande nêo compensa qualidade ruim</span></li>
           </ul>
         </div>
       </div>
@@ -327,7 +327,7 @@ tree.list_sources   → fontes ingeridas + contagens</pre>
         <h2 class="text-2xl font-bold">💬 Threads vs conversations</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Pós-unificação <code>/chat</code>, a unidade canônica de diálogo é <strong class="text-purple-400">thread</strong>. Conversations legadas, agentes separados, accounts em rotas próprias — tudo foi absorvido em uma única superfície.
+        Pós-unificaçêo <code>/chat</code>, a unidade canônica de diálogo é <strong class="text-purple-400">thread</strong>. Conversations legadas, agentes separados, accounts em rotas próprias — tudo foi absorvido em uma única superfície.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -342,7 +342,7 @@ tree.list_sources   → fontes ingeridas + contagens</pre>
           </ul>
         </div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-          <h3 class="text-purple-400 font-semibold mb-3">O que NÃO existe mais</h3>
+          <h3 class="text-purple-400 font-semibold mb-3">O que NêO existe mais</h3>
           <ul class="space-y-2 text-sm text-neutral-300">
             <li>• Rota <code>/conversations</code></li>
             <li>• Rota <code>/accounts</code> (virou parte de <code>/chat</code>)</li>
@@ -372,7 +372,7 @@ tree.list_sources   → fontes ingeridas + contagens</pre>
         <h2 class="text-2xl font-bold">🧃 Token compression (TokenJuice)</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        <strong class="text-purple-400">TokenJuice</strong> é o que torna economicamente viável processar <em>6 meses de e-mail</em>. Roda no caminho de execução de tools, comprime a saída <em>antes</em> de entrar no LLM, e usa regras JSON sobrepostas em 3 camadas.
+        <strong class="text-purple-400">TokenJuice</strong> é o que torna economicamente viável processar <em>6 meses de e-mail</em>. Roda no caminho de execuçêo de tools, comprime a saída <em>antes</em> de entrar no LLM, e usa regras JSON sobrepostas em 3 camadas.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -383,7 +383,7 @@ tree.list_sources   → fontes ingeridas + contagens</pre>
       </div>
 
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Estratégias de redução</h3>
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Estratégias de reduçêo</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
           <li><strong>truncate</strong> — cortar após N linhas / N tokens</li>
           <li><strong>dedup lines</strong> — eliminar repetições</li>
@@ -422,7 +422,7 @@ tree.list_sources   → fontes ingeridas + contagens</pre>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Subconscious pensa por você</strong><span class="text-neutral-400"> — loop de fundo decide skip/act/escalate a cada tick.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Árvore de resumos</strong><span class="text-neutral-400"> — chunks folha + summaries hierárquicos permitem recall barato.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Recall vs search</strong><span class="text-neutral-400"> — semântico para conceito difuso, keyword para ID/exato.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Thread é a unidade</strong><span class="text-neutral-400"> — pós-unificação <code>/chat</code>, esqueça <code>/conversations</code>.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Thread é a unidade</strong><span class="text-neutral-400"> — pós-unificaçêo <code>/chat</code>, esqueça <code>/conversations</code>.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">TokenJuice = $$ economizado</strong><span class="text-neutral-400"> — 3 camadas de regras JSON cortam ruído antes do LLM.</span></div></div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">

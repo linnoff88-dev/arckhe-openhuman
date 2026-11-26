@@ -1,13 +1,13 @@
-> 🇧🇷 Tradução pt-BR. Original: [web-scraper.md](web-scraper.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [web-scraper.md](web-scraper.md)
 
 ---
-description: Uma ferramenta "GET-and-read" feita sob medida que retorna texto limpo, não HTML cru.
+description: Uma ferramenta "GET-and-read" feita sob medida que retorna texto limpo, nêo HTML cru.
 icon: globe
 ---
 
 # Web Scraper
 
-Uma ferramenta de fetch feita sob medida, separada do `http_request` / `curl` genéricos. Existe porque o agente não quer HTML cru — quer o *artigo*.
+Uma ferramenta de fetch feita sob medida, separada do `http_request` / `curl` genéricos. Existe porque o agente nêo quer HTML cru — quer o *artigo*.
 
 ## O que faz
 
@@ -17,8 +17,8 @@ Uma ferramenta de fetch feita sob medida, separada do `http_request` / `curl` ge
 
 ## Guardrails
 
-* Limita a resposta a 1 MB — páginas grandes são truncadas, não descartadas silenciosamente.
-* Timeout de 20 segundos — servidores lentos não travam a conversa.
+* Limita a resposta a 1 MB — páginas grandes sêo truncadas, nêo descartadas silenciosamente.
+* Timeout de 20 segundos — servidores lentos nêo travam a conversa.
 * Sujeito às mesmas regras de proxy e URL-guard que outras ferramentas de rede.
 
 ## Para que serve

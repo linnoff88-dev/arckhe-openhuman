@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [building-rust-core.md](building-rust-core.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [building-rust-core.md](building-rust-core.md)
 
 ---
 description: Build do Rust core do zero em máquina fresh.
@@ -15,7 +15,7 @@ Cobre **apenas a crate da raiz do repo**:
 - Binário: `openhuman-core`
 - Library: `openhuman_core`
 
-Se você quer o app desktop completo (`pnpm dev`, Tauri, CEF, tooling de frontend), use [Getting Set Up](getting-set-up.md). Esse path tem requisitos extras de JavaScript, submodule e desktop-runtime que **não** são necessários para um workflow `cargo` core-only.
+Se você quer o app desktop completo (`pnpm dev`, Tauri, CEF, tooling de frontend), use [Getting Set Up](getting-set-up.md). Esse path tem requisitos extras de JavaScript, submodule e desktop-runtime que **nêo** sêo necessários para um workflow `cargo` core-only.
 
 ## 1. Instale a toolchain Rust pinada
 
@@ -46,7 +46,7 @@ Isso basta para a crate root.
 
 Trabalho desktop/Tauri é diferente:
 
-- Submodules `app/src-tauri/vendor/` só são necessários ao buildar o desktop shell ou tooling Tauri CEF-aware.
+- Submodules `app/src-tauri/vendor/` só sêo necessários ao buildar o desktop shell ou tooling Tauri CEF-aware.
 - Para esse fluxo, siga [Getting Set Up](getting-set-up.md) e rode `git submodule update --init --recursive`.
 
 ## 3. Comandos de build
@@ -82,7 +82,7 @@ Instale:
 Por quê:
 
 - `whisper-rs` compila código nativo durante o build.
-- No macOS esta crate é buildada com a feature `metal` habilitada em [`Cargo.toml`](../../Cargo.toml), então toolchains Apple e SDK headers precisam estar presentes.
+- No macOS esta crate é buildada com a feature `metal` habilitada em [`Cargo.toml`](../../Cargo.toml), entêo toolchains Apple e SDK headers precisam estar presentes.
 
 Depois do Xcode CLT instalado, o core deve buildar com os comandos cargo acima.
 
@@ -109,12 +109,12 @@ sudo pacman -S --needed base-devel cmake pkgconf clang openssl \
   alsa-lib libxi libxtst xdotool libevdev
 ```
 
-> Em Arch, `clang` inclui `libclang` e `base-devel` inclui `gcc` (provendo `libstdc++`), então pacotes `-dev` separados não são necessários.
+> Em Arch, `clang` inclui `libclang` e `base-devel` inclui `gcc` (provendo `libstdc++`), entêo pacotes `-dev` separados nêo sêo necessários.
 
 Por que importam:
 
 - `build-essential` / `base-devel`, `cmake`, `pkg-config` / `pkgconf`: builds nativos usados por dependências Rust transitivas.
-- `clang`, `libclang-dev`: paths de bindgen / compilação C e C++ usados por crates nativas.
+- `clang`, `libclang-dev`: paths de bindgen / compilaçêo C e C++ usados por crates nativas.
 - `libssl-dev` / `openssl`: headers OpenSSL necessários por algumas dependências de networking.
 - `libasound2-dev` / `alsa-lib`, `libxi-dev` / `libxi`, `libxtst-dev` / `libxtst`, `libxdo-dev` / `xdotool`, `libudev-dev` (incluído em `systemd-libs` no Arch), `libevdev`: exigidos por crates de audio/input/device puxados pelo build do core.
 
@@ -128,14 +128,14 @@ fatal error: 'array' file not found
 
 É por isso que as docs apontam `libstdc++-14-dev`: `clang` pode pegar headers GCC 14 C++ em runners Ubuntu.
 
-Se o layout do seu distro ainda deixa `libstdc++.so` não-resolvido para o build, use o mesmo workaround documentado em [`AGENTS.md`](../../AGENTS.md):
+Se o layout do seu distro ainda deixa `libstdc++.so` nêo-resolvido para o build, use o mesmo workaround documentado em [`AGENTS.md`](../../AGENTS.md):
 
 ```bash
-# Ubuntu/Debian — ajuste a versão GCC conforme necessário
+# Ubuntu/Debian — ajuste a versêo GCC conforme necessário
 sudo ln -sf /usr/lib/gcc/x86_64-linux-gnu/13/libstdc++.so /usr/lib/x86_64-linux-gnu/libstdc++.so
 ```
 
-Arch Linux tipicamente não precisa deste workaround porque `gcc-libs` coloca `libstdc++.so` no library search path default.
+Arch Linux tipicamente nêo precisa deste workaround porque `gcc-libs` coloca `libstdc++.so` no library search path default.
 
 ### Pacote desktop/Tauri Linux
 
@@ -183,7 +183,7 @@ cargo build --manifest-path Cargo.toml --bin openhuman-core
 
 Nota Windows:
 
-- O repo patcha `whisper-rs-sys` para forçar o MSVC CRT estático e evitar o mismatch `LNK2038` / `LNK1169` apontado em [`Cargo.toml`](../../Cargo.toml). Use a toolchain MSVC, não MinGW.
+- O repo patcha `whisper-rs-sys` para forçar o MSVC CRT estático e evitar o mismatch `LNK2038` / `LNK1169` apontado em [`Cargo.toml`](../../Cargo.toml). Use a toolchain MSVC, nêo MinGW.
 
 ## 7. Paths relacionados
 

@@ -76,7 +76,7 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
           <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuir</span></a>
@@ -122,7 +122,7 @@
         <h2 class="text-2xl font-bold">🧩 As três camadas</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Olhar a árvore de pastas dá o mapa imediato: <code class="text-emerald-400">src/</code> (core Rust), <code class="text-emerald-400">app/src-tauri/</code> (shell Tauri) e <code class="text-emerald-400">app/src/</code> (React). Cada uma tem regra própria de o que pode ou não morar lá.
+        Olhar a árvore de pastas dá o mapa imediato: <code class="text-emerald-400">src/</code> (core Rust), <code class="text-emerald-400">app/src-tauri/</code> (shell Tauri) e <code class="text-emerald-400">app/src/</code> (React). Cada uma tem regra própria de o que pode ou nêo morar lá.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -141,7 +141,7 @@ openhuman/
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Mnemônico</h3>
-        <p class="text-neutral-300"><strong>Core decide, shell entrega, app apresenta.</strong> Se você está mexendo em regra de negócio no shell ou tomando decisão de produto no React, parou no andar errado.</p>
+        <p class="text-neutral-300"><strong>Core decide, shell entrega, app apresenta.</strong> Se você está mexendo em regra de negócio no shell ou tomando decisêo de produto no React, parou no andar errado.</p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -167,7 +167,7 @@ openhuman/
           <h4 class="font-bold text-red-400 mb-4">✗ Antes (sidecar)</h4>
           <ul class="space-y-3 text-neutral-300">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Binário <code>openhuman-core</code> spawned como child</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sobrevivia a crashes do shell — processo órfão</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sobrevivia a crashes do shell — processo órfêo</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Stage step extra no build (<code>pnpm core:stage</code>)</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>IPC stdio frágil entre processos</span></li>
           </ul>
@@ -206,7 +206,7 @@ OPENHUMAN_CORE_REUSE_EXISTING=1 pnpm dev:app
         <h2 class="text-2xl font-bold">🔌 Transporte JSON-RPC</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Frontend e core conversam por <strong class="text-emerald-400">JSON-RPC 2.0 sobre HTTP localhost</strong>. Autenticação é por <strong class="text-emerald-400">bearer token efêmero</strong> gerado a cada launch (variável <code>OPENHUMAN_CORE_TOKEN</code>).
+        Frontend e core conversam por <strong class="text-emerald-400">JSON-RPC 2.0 sobre HTTP localhost</strong>. Autenticaçêo é por <strong class="text-emerald-400">bearer token efêmero</strong> gerado a cada launch (variável <code>OPENHUMAN_CORE_TOKEN</code>).
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -225,13 +225,13 @@ await invoke('core_rpc_relay', {
       </div>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> NÃO use fetch() direto</h3>
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> NêO use fetch() direto</h3>
         <p class="text-neutral-300">Chamar <code>fetch('http://127.0.0.1:.../rpc')</code> do React dispara <strong>CORS preflight</strong> e quebra. Sempre passe pelo <code>core_rpc_relay</code> (IPC Tauri) — ele é trampolim que evita o preflight e injeta o token.</p>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Convenção de naming</h3>
-        <p class="text-neutral-300">Métodos seguem <code>openhuman.&lt;dominio&gt;_&lt;funcao&gt;</code>. Ex: <code>openhuman.threads_list</code>, <code>openhuman.memory_search</code>, <code>openhuman.cron_create</code>. Esse padrão é gerado a partir do controller registry — não improvise.</p>
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Convençêo de naming</h3>
+        <p class="text-neutral-300">Métodos seguem <code>openhuman.&lt;dominio&gt;_&lt;funcao&gt;</code>. Ex: <code>openhuman.threads_list</code>, <code>openhuman.memory_search</code>, <code>openhuman.cron_create</code>. Esse padrêo é gerado a partir do controller registry — nêo improvise.</p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -249,7 +249,7 @@ await invoke('core_rpc_relay', {
         <h2 class="text-2xl font-bold">🎨 CEF vs WebKit</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Tauri padrão usa o WebView nativo do sistema (WebKit no macOS, WebView2 no Windows). OpenHuman trocou por <strong class="text-emerald-400">CEF — Chromium Embedded Framework</strong>. Por quê? Para ter <strong class="text-emerald-400">controle consistente</strong> sobre webviews de terceiros (Slack, WhatsApp, Telegram embarcados como contas).
+        Tauri padrêo usa o WebView nativo do sistema (WebKit no macOS, WebView2 no Windows). OpenHuman trocou por <strong class="text-emerald-400">CEF — Chromium Embedded Framework</strong>. Por quê? Para ter <strong class="text-emerald-400">controle consistente</strong> sobre webviews de terceiros (Slack, WhatsApp, Telegram embarcados como contas).
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -257,7 +257,7 @@ await invoke('core_rpc_relay', {
           <h4 class="font-bold text-emerald-400 mb-4">✓ Por que CEF</h4>
           <ul class="space-y-3 text-neutral-300">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mesmo runtime nas 3 plataformas</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>CDP nativo para automação/scraping</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>CDP nativo para automaçêo/scraping</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Suporte completo a APIs modernas web</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Compatível com origens estritas (Slack, etc.)</span></li>
           </ul>
@@ -274,7 +274,7 @@ await invoke('core_rpc_relay', {
       </div>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção: tauri-cli vendored</h3>
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atençêo: tauri-cli vendored</h3>
         <p class="text-neutral-300 mb-3">Se você instalar o <code>@tauri-apps/cli</code> stock por engano, o bundle vai panicar com <code>cef::library_loader::LibraryLoader::new</code>. Restaure com:</p>
         <div class="font-mono text-sm bg-dark-900 rounded-lg p-3 text-neutral-300 border border-dark-600">
 cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli
@@ -283,7 +283,7 @@ cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🛡️</span> Regra de ouro dos webviews de terceiros</h3>
-        <p class="text-neutral-300">NÃO injetar JavaScript em webviews que carregam Slack/Telegram/WhatsApp/LinkedIn. Use CEF handlers e CDP a partir do scanner Rust. JS injetado em origem de terceiro é superfície de ataque e fricção com o site.</p>
+        <p class="text-neutral-300">NêO injetar JavaScript em webviews que carregam Slack/Telegram/WhatsApp/LinkedIn. Use CEF handlers e CDP a partir do scanner Rust. JS injetado em origem de terceiro é superfície de ataque e fricçêo com o site.</p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -316,7 +316,7 @@ cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold text-sm">2</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-4 border border-dark-600">
             <h4 class="font-semibold mb-1">Redux Provider + PersistGate</h4>
-            <p class="text-neutral-400 text-sm">Estado global. Tokens de auth NÃO ficam aqui — vivem no core.</p>
+            <p class="text-neutral-400 text-sm">Estado global. Tokens de auth NêO ficam aqui — vivem no core.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -373,24 +373,24 @@ cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli
           <ul class="space-y-3 text-neutral-300">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Regras de domínio (cron, threads, channels…)</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Persistência e migrações</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tomada de decisão do agente</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tomada de decisêo do agente</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Crypto, auth, encryption</span></li>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ NÃO mora no React</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ NêO mora no React</h4>
           <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Decisão de quando enviar webhook</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Decisêo de quando enviar webhook</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Cálculo de cota / billing</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Lógica de roteamento de mensagem</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Validação autoritativa de inputs</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Validaçêo autoritativa de inputs</span></li>
           </ul>
         </div>
       </div>
 
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🌐</span> i18n é regra do app</h3>
-        <p class="text-neutral-300">Toda string visível na UI passa por <code>useT()</code> do <code>I18nContext</code>. Hardcoded em JSX/label/placeholder não passa no CI (<code>pnpm i18n:check</code>). Chaves vão em <code>en.ts</code> + chunk files de TODAS as locales.</p>
+        <p class="text-neutral-300">Toda string visível na UI passa por <code>useT()</code> do <code>I18nContext</code>. Hardcoded em JSX/label/placeholder nêo passa no CI (<code>pnpm i18n:check</code>). Chaves vêo em <code>en.ts</code> + chunk files de TODAS as locales.</p>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">

@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [frontend.md](frontend.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [frontend.md](frontend.md)
 
 ---
 description: >-
@@ -9,13 +9,13 @@ icon: browsers
 
 # Frontend (app/src/)
 
-A UI desktop do OpenHuman: uma árvore Vite + React 19 sob `app/src/` (Yarn workspace `openhuman-app`). Usa Redux Toolkit com persistência para session state, fala com o backend via REST + Socket.io, e chama o Rust core sidecar via JSON-RPC (`coreRpcClient` / Tauri `core_rpc_relay`). Lógica pesada mora no core, não aqui.
+A UI desktop do OpenHuman: uma árvore Vite + React 19 sob `app/src/` (Yarn workspace `openhuman-app`). Usa Redux Toolkit com persistência para session state, fala com o backend via REST + Socket.io, e chama o Rust core sidecar via JSON-RPC (`coreRpcClient` / Tauri `core_rpc_relay`). Lógica pesada mora no core, nêo aqui.
 
 Esta é uma referência consolidada única. Use o table of contents acima (ou o outline do seu reader) para pular entre seções.
 
 ## Quick reference
 
-| Seção                                                | Cobre                                          |
+| Seçêo                                                | Cobre                                          |
 | ---------------------------------------------------- | ---------------------------------------------- |
 | [Architecture](frontend.md#architecture-overview)    | Provider chain, build, layout, convenções     |
 | [State Management](frontend.md#state-management)     | Redux Toolkit slices, selectors, persistence  |
@@ -60,7 +60,7 @@ A UI desktop do OpenHuman é um app **React 19** (`app/src/`) que:
 * Conecta ao backend com **REST** (`apiClient`) e **Socket.io** (`socketService`)
 * Chama o processo **Rust core** via HTTP via **`coreRpcClient`** / Tauri **`core_rpc_relay`** (métodos JSON-RPC implementados em `src/openhuman/` na raiz do repo, expostos via `core_server`)
 * Carrega **AI prompts** de `src/openhuman/agent/prompts` bundled (raiz do repo) e de Tauri **`ai_get_config`** quando empacotado
-* Usa uma camada helper **MCP-style minimal** sob `lib/mcp/` (transport, validation) — não um in-repo Telegram MCP tool bundle grande
+* Usa uma camada helper **MCP-style minimal** sob `lib/mcp/` (transport, validation) — nêo um in-repo Telegram MCP tool bundle grande
 
 ### Entry points
 
@@ -89,7 +89,7 @@ Redux Provider
 2. `PersistGate` rehidrata slices persistidas antes de children assumirem auth estável.
 3. `SocketProvider` usa o auth token para Socket.io.
 4. `AIProvider` / `SkillProvider` envolvem features que dependem de socket e store state.
-5. `HashRouter` fornece navegação para todas as routes.
+5. `HashRouter` fornece navegaçêo para todas as routes.
 
 ### Module relationships (simplificado)
 
@@ -98,12 +98,12 @@ App.tsx
   ├─ Redux store + persistor
   ├─ UserProvider — user profile / workspace context
   ├─ SocketProvider — conecta socketService quando token presente
-  ├─ AIProvider — coordenação de AI session / memory client
+  ├─ AIProvider — coordenaçêo de AI session / memory client
   ├─ SkillProvider — catálogo e sync de skills
   └─ AppRoutes
        ├─ PublicRoute — ex.: Welcome em `/`
        ├─ ProtectedRoute — onboarding, home, skills, settings, …
-       └─ DefaultRedirect — usuários não autenticados
+       └─ DefaultRedirect — usuários nêo autenticados
 ```
 
 ### Services layer (conceitual)
@@ -118,16 +118,16 @@ services/
 
 #### Precedência de runtime config
 
-O app desktop não baka a core RPC URL nem o API host no bundle como requisito hard. Em runtime o app resolve nesta ordem (highest primeiro):
+O app desktop nêo baka a core RPC URL nem o API host no bundle como requisito hard. Em runtime o app resolve nesta ordem (highest primeiro):
 
-1. **Field RPC URL da login screen**, salvo via `utils/configPersistence` e restaurado no próximo launch. End users configuram o endereço do sidecar aqui, não editando à mão `config.toml` ou arquivos `.env`.
+1. **Field RPC URL da login screen**, salvo via `utils/configPersistence` e restaurado no próximo launch. End users configuram o endereço do sidecar aqui, nêo editando à mêo `config.toml` ou arquivos `.env`.
 2. **Tauri command `core_rpc_url`** — a porta em que o sidecar bundled está escutando para este processo.
 3. **`VITE_OPENHUMAN_CORE_RPC_URL`** — fallback build-time para development.
 4. O default hardcoded `http://127.0.0.1:7788/rpc`.
 
 Uma vez que o RPC handshake succeed, `services/backendUrl` chama `openhuman.config_resolve_api_url` para puxar `api_url` (e outros safe client fields) do `Config` core carregado. `VITE_BACKEND_URL` só é usado como fallback web quando o app roda fora do Tauri.
 
-Componentes que precisam do backend URL devem chamar `useBackendUrl()` (ou `getBackendUrl()` de código non-React) — não devem importar a constante estática `BACKEND_URL` de `utils/config`, que representa o valor build-time apenas.
+Componentes que precisam do backend URL devem chamar `useBackendUrl()` (ou `getBackendUrl()` de código non-React) — nêo devem importar a constante estática `BACKEND_URL` de `utils/config`, que representa o valor build-time apenas.
 
 ### Docs relacionadas
 
@@ -136,7 +136,7 @@ Componentes que precisam do backend URL devem chamar `useBackendUrl()` (ou `getB
 
 ## State Management
 
-A aplicação usa Redux Toolkit com Redux-Persist para state management robusto.
+A aplicaçêo usa Redux Toolkit com Redux-Persist para state management robusto.
 
 ### Store Configuration
 
@@ -268,7 +268,7 @@ telegram.byUser[telegramUserId] = {
   connectionStatus: "disconnected" | "connecting" | "connected" | "error",
   authStatus: "not_authenticated" | "authenticating" | "authenticated" | "error",
   currentUser: TelegramUser | null,
-  sessionString: string | null,              // Armazenado aqui, NÃO localStorage
+  sessionString: string | null,              // Armazenado aqui, NêO localStorage
   chats: Record<string, TelegramChat>,
   chatsOrder: string[],
   messages: Record<chatId, Record<msgId, TelegramMessage>>,
@@ -316,11 +316,11 @@ export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
 
 #### O que é persistido
 
-* `auth.token` — JWT para autenticação
+* `auth.token` — JWT para autenticaçêo
 * `auth.isOnboardedByUser` — Per-user onboarding status
 * `telegram.byUser` — Telegram state (sessions, chats etc.)
 
-#### O que NÃO é persistido
+#### O que NêO é persistido
 
 * `socket` — Connection state (reconecta no app start)
 * `user.loading` / `user.error` — UI states transientes
@@ -328,7 +328,7 @@ export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
 
 #### Storage Backend
 
-Redux-Persist usa localStorage adapter por default. Este é o ÚNICO uso aceitável de localStorage na aplicação.
+Redux-Persist usa localStorage adapter por default. Este é o ÚNICO uso aceitável de localStorage na aplicaçêo.
 
 ### Exemplos de uso
 
@@ -383,7 +383,7 @@ function MyComponent({ userId }) {
 
 1. **Sempre use typed hooks** — `useAppDispatch` e `useAppSelector`
 2. **Use selectors para derived state** — Memoized e testável
-3. **Mantenha thunks em arquivos separados** — Organização melhor
+3. **Mantenha thunks em arquivos separados** — Organizaçêo melhor
 4. **Per-user state scoping** — Key state por user ID
 5. **Evite localStorage** — Use Redux-Persist em vez
 
@@ -391,7 +391,7 @@ function MyComponent({ userId }) {
 
 ## Services Layer
 
-A aplicação usa singleton services para comunicação externa. Isto previne connection leaks e fornece acesso consistente à API.
+A aplicaçêo usa singleton services para comunicaçêo externa. Isto previne connection leaks e fornece acesso consistente à API.
 
 ### Service architecture
 
@@ -410,11 +410,11 @@ app/src/services/
 
 ### API Client (`services/apiClient.ts`)
 
-HTTP REST client para comunicação backend.
+HTTP REST client para comunicaçêo backend.
 
 #### Features
 
-* Implementação fetch-based
+* Implementaçêo fetch-based
 * Auto-injeta JWT do Redux store
 * Typed request/response handling
 * Error handling com typed errors
@@ -439,7 +439,7 @@ const data = await apiClient.get<Data>("/endpoint", {
 });
 ```
 
-#### Configuração
+#### Configuraçêo
 
 Lê `VITE_BACKEND_URL` do ambiente ou usa default:
 
@@ -452,7 +452,7 @@ const BACKEND_URL =
 
 #### Auth API (`services/api/authApi.ts`)
 
-Endpoints de autenticação.
+Endpoints de autenticaçêo.
 
 ```typescript
 import { authApi } from "../services/api/authApi";
@@ -486,11 +486,11 @@ const settings = await userApi.getSettings();
 
 ### Socket Service (`services/socketService.ts`)
 
-Socket.io client singleton para comunicação em tempo real.
+Socket.io client singleton para comunicaçêo em tempo real.
 
 #### Features
 
-* Padrão Singleton — uma conexão por app
+* Padrêo Singleton — uma conexêo por app
 * Auth token passado no socket `auth` object
 * Transports: polling primeiro, depois WebSocket upgrade
 * Auto-reconnection handling
@@ -555,7 +555,7 @@ useEffect(() => {
 }, [token]);
 ```
 
-#### Configuração
+#### Configuraçêo
 
 ```typescript
 const socket = io(BACKEND_URL, {
@@ -569,7 +569,7 @@ const socket = io(BACKEND_URL, {
 
 #### Socket event contract (Tauri)
 
-Em Tauri mode, connection e events são bridgeados via **`utils/tauriSocket.ts`** (`setupTauriSocketListeners`, `connectRustSocket` etc.). Veja `providers/SocketProvider.tsx` para o fluxo completo (incluindo daemon lifecycle hooks).
+Em Tauri mode, connection e events sêo bridgeados via **`utils/tauriSocket.ts`** (`setupTauriSocketListeners`, `connectRustSocket` etc.). Veja `providers/SocketProvider.tsx` para o fluxo completo (incluindo daemon lifecycle hooks).
 
 ### Core RPC (`services/coreRpcClient.ts`)
 
@@ -587,25 +587,25 @@ const result = await callCoreRpc<MyType>({
 });
 ```
 
-Implementação: `invoke('core_rpc_relay', { request: { method, params, serviceManaged } })` → `app/src-tauri/src/commands/core_relay.rs` → HTTP client em `app/src-tauri/src/core_rpc.rs`.
+Implementaçêo: `invoke('core_rpc_relay', { request: { method, params, serviceManaged } })` → `app/src-tauri/src/commands/core_relay.rs` → HTTP client em `app/src-tauri/src/core_rpc.rs`.
 
-### Integração de service com providers
+### Integraçêo de service com providers
 
 #### SocketProvider
 
-`app/src/providers/SocketProvider.tsx` conecta quando `auth.token` está presente. Em **Tauri**, prefere o path Rust-backed socket; em **web**, usa o JS Socket.io client. Veja o source para logging e integração `useDaemonLifecycle`.
+`app/src/providers/SocketProvider.tsx` conecta quando `auth.token` está presente. Em **Tauri**, prefere o path Rust-backed socket; em **web**, usa o JS Socket.io client. Veja o source para logging e integraçêo `useDaemonLifecycle`.
 
 #### UserProvider, AIProvider, SkillProvider
 
-Estes envolvem user profile loading, coordenação de AI/memory client e catálogo/sync de skills. Sentam **dentro** do `PersistGate` e **fora** ou ao lado do router como mostrado em `App.tsx`.
+Estes envolvem user profile loading, coordenaçêo de AI/memory client e catálogo/sync de skills. Sentam **dentro** do `PersistGate` e **fora** ou ao lado do router como mostrado em `App.tsx`.
 
 ### Best Practices
 
 1. **Use singletons** — Nunca crie múltiplas service instances
-2. **Armazene sessions em Redux** — Não localStorage
+2. **Armazene sessions em Redux** — Nêo localStorage
 3. **Cleanup no unmount** — Disconnect em useEffect cleanup
 4. **Handle errors gracefully** — Retry para falhas transientes
-5. **Passe auth via canais apropriados** — Socket auth object, não query string
+5. **Passe auth via canais apropriados** — Socket auth object, nêo query string
 
 ***
 
@@ -615,7 +615,7 @@ React context providers gerenciam service lifecycle e fornecem shared state.
 
 ### Provider chain
 
-Os providers envolvem a aplicação numa ordem específica (`app/src/App.tsx`):
+Os providers envolvem a aplicaçêo numa ordem específica (`app/src/App.tsx`):
 
 ```tsx
 <Sentry.ErrorBoundary>
@@ -645,7 +645,7 @@ Os providers envolvem a aplicação numa ordem específica (`app/src/App.tsx`):
 2. `PersistGate` rehidrata slices persistidas antes de children dependerem de auth.
 3. `SocketProvider` usa o JWT do store.
 4. `AIProvider` / `SkillProvider` dependem de features socket e store-backed.
-5. O router fornece navegação para todas as routes.
+5. O router fornece navegaçêo para todas as routes.
 
 ### SocketProvider (`app/src/providers/SocketProvider.tsx`)
 
@@ -657,9 +657,9 @@ Gerencia conectividade realtime: **web** usa o JS Socket.io client; **Tauri** br
 * Em Tauri: instala listeners uma vez, conecta Rust socket, coordena daemon lifecycle (`useDaemonLifecycle`)
 * Atualiza Redux socket slice / connection status
 
-#### Implementação
+#### Implementaçêo
 
-Veja **`app/src/providers/SocketProvider.tsx`**. O arquivo bifurca em **`isTauri()`**: web mode usa `socketService` diretamente; Tauri seta up listeners `tauriSocket` e `connectRustSocket` / `disconnectRustSocket`. Não trate o pseudocódigo abaixo como a implementação live.
+Veja **`app/src/providers/SocketProvider.tsx`**. O arquivo bifurca em **`isTauri()`**: web mode usa `socketService` diretamente; Tauri seta up listeners `tauriSocket` e `connectRustSocket` / `disconnectRustSocket`. Nêo trate o pseudocódigo abaixo como a implementaçêo live.
 
 #### Uso
 
@@ -705,7 +705,7 @@ Provider de user context mínimo (a maioria do user state está em Redux).
 * User context legacy por compatibilidade
 * Pode ser depreciado em favor do Redux
 
-#### Implementação
+#### Implementaçêo
 
 ```typescript
 interface UserContextValue {
@@ -852,7 +852,7 @@ A página Human (`app/src/features/human/HumanPage.tsx`) renderiza o principal
 de `useHumanMascot`, que se inscreve em chat lifecycle events para estados thinking,
 speaking, acknowledgement e error.
 
-Sub-agent delegation é visualizada por `SubMascotLayer`. Não introduz um
+Sub-agent delegation é visualizada por `SubMascotLayer`. Nêo introduz um
 novo socket protocol. Em vez disso, lê os entries `chatRuntime.toolTimelineByThread`
 da thread selecionada ou ativa que `ChatRuntimeProvider` já constrói de
 `subagent_spawned`, `subagent_completed`, `subagent_failed`,
@@ -868,14 +868,14 @@ Mapeamento de lifecycle:
 
 Texto de activity bubble é intencionalmente compacto: current child tool call, child
 iteration, excerpt de delegation prompt ou final status. A thread timeline
-permanece a detailed view autoritativa; sub-mascots são apenas a glanceable
+permanece a detailed view autoritativa; sub-mascots sêo apenas a glanceable
 orchestration layer ao redor do main mascot.
 
 ***
 
 ## Pages & Routing
 
-A aplicação usa HashRouter com protected e public route guards.
+A aplicaçêo usa HashRouter com protected e public route guards.
 
 ### Route structure
 
@@ -883,7 +883,7 @@ Definida em **`app/src/AppRoutes.tsx`** (HashRouter). Mapa aproximado:
 
 ```
 /                  → Welcome (public wrapper)
-/onboarding        → Onboarding (auth, onboarding não completo)
+/onboarding        → Onboarding (auth, onboarding nêo completo)
 /mnemonic          → Mnemonic / encryption setup (auth)
 /home              → Home (auth + onboarding + encryption key)
 /intelligence      → Intelligence (auth)
@@ -895,7 +895,7 @@ Definida em **`app/src/AppRoutes.tsx`** (HashRouter). Mapa aproximado:
 *                  → DefaultRedirect
 ```
 
-**Não há** route top-level `/login` em `AppRoutes`; fluxos de autenticação são handled via welcome/onboarding e backend redirects.
+**Nêo há** route top-level `/login` em `AppRoutes`; fluxos de autenticaçêo sêo handled via welcome/onboarding e backend redirects.
 
 ### Route Configuration (`AppRoutes.tsx`)
 
@@ -910,7 +910,7 @@ export function AppRoutes() {
           <Route path="/login" element={<Login />} />
         </Route>
 
-        {/* Routes protegidas — exigem autenticação */}
+        {/* Routes protegidas — exigem autenticaçêo */}
         <Route element={<ProtectedRoute />}>
           <Route path="/onboarding/*" element={<Onboarding />} />
         </Route>
@@ -955,7 +955,7 @@ export function PublicRoute() {
 
 #### ProtectedRoute (`components/ProtectedRoute.tsx`)
 
-Aplica autenticação e opcionalmente onboarding status.
+Aplica autenticaçêo e opcionalmente onboarding status.
 
 ```typescript
 interface ProtectedRouteProps {
@@ -1007,21 +1007,21 @@ export function DefaultRedirect() {
 
 #### Welcome Page (`pages/Welcome.tsx`)
 
-Landing page para usuários não autenticados.
+Landing page para usuários nêo autenticados.
 
 **Features:**
 
-* Introdução e branding do app
+* Introduçêo e branding do app
 * CTA para login/signup
 * Public route (redireciona se autenticado)
 
 #### Login Page (`pages/Login.tsx`)
 
-Página de autenticação.
+Página de autenticaçêo.
 
 **Features:**
 
-* Botão Telegram OAuth
+* Botêo Telegram OAuth
 * Abre `/auth/telegram?platform=desktop` no browser
 * Lida com callback de deep link
 
@@ -1042,13 +1042,13 @@ export function Login() {
 
 #### Home Page (`pages/Home.tsx`)
 
-Main dashboard após autenticação.
+Main dashboard após autenticaçêo.
 
 **Features:**
 
 * Route protegida (exige auth + onboarded)
 * Connection status indicators
-* Navegação para settings modal
+* Navegaçêo para settings modal
 * Future: Chat list, messages etc.
 
 ```typescript
@@ -1199,7 +1199,7 @@ const isOpen = location.pathname.startsWith("/settings");
 /settings/billing      → BillingPanel (future)
 ```
 
-#### Navegação
+#### Navegaçêo
 
 ```typescript
 import { useSettingsNavigation } from "./hooks/useSettingsNavigation";
@@ -1234,13 +1234,13 @@ import { HashRouter } from "react-router-dom";
 **Por que HashRouter:**
 
 1. Tauri deep links funcionam com URLs hash-based
-2. Sem configuração de server necessária
+2. Sem configuraçêo de server necessária
 3. Funciona com protocolo file://
 4. Previne 404 em direct URL access
 
 ### Deep Link Handling
 
-Deep links são handled antes do routing:
+Deep links sêo handled antes do routing:
 
 ```typescript
 // main.tsx
@@ -1257,7 +1257,7 @@ O listener intercepta `openhuman://auth?token=...` e:
 
 ### Navigation Patterns
 
-#### Navegação Programática
+#### Navegaçêo Programática
 
 ```typescript
 import { useNavigate } from "react-router-dom";
@@ -1337,7 +1337,7 @@ components/
 
 #### ProtectedRoute
 
-Exige autenticação e opcionalmente onboarding.
+Exige autenticaçêo e opcionalmente onboarding.
 
 ```typescript
 interface ProtectedRouteProps {
@@ -1372,8 +1372,8 @@ Fallback que roteia baseado em auth state.
 
 ```typescript
 // Redireciona para:
-// - "/" se não autenticado
-// - "/onboarding" se autenticado mas não onboarded
+// - "/" se nêo autenticado
+// - "/onboarding" se autenticado mas nêo onboarded
 // - "/home" se autenticado e onboarded
 ```
 
@@ -1381,7 +1381,7 @@ Fallback que roteia baseado em auth state.
 
 #### TelegramLoginButton
 
-Botão OAuth login para Telegram.
+Botêo OAuth login para Telegram.
 
 ```typescript
 interface TelegramLoginButtonProps {
@@ -1649,7 +1649,7 @@ export function ConnectionsPanel() {
 
 **useSettingsNavigation**
 
-Navegação URL-based para settings modal.
+Navegaçêo URL-based para settings modal.
 
 ```typescript
 interface UseSettingsNavigationReturn {
@@ -1727,7 +1727,7 @@ interface SettingsMenuItemProps {
 
 **SettingsBackButton**
 
-Botão back navigation.
+Botêo back navigation.
 
 ```typescript
 interface SettingsBackButtonProps {
@@ -1793,7 +1793,7 @@ return createPortal(
 
 #### Controlled vs Uncontrolled
 
-Connection modals são componentes controlled:
+Connection modals sêo componentes controlled:
 
 ```typescript
 // Parent controla open state
@@ -1915,7 +1915,7 @@ function ProfileHeader() {
 
 **useSettingsNavigation (`components/settings/hooks/useSettingsNavigation.ts`)**
 
-Navegação URL-based para settings modal.
+Navegaçêo URL-based para settings modal.
 
 ```typescript
 interface UseSettingsNavigationReturn {
@@ -1996,7 +1996,7 @@ if (DEBUG) {
 }
 ```
 
-> **Não** importe `BACKEND_URL` diretamente para fazer API calls. Resolva a URL em runtime para o `api_url` do core sidecar (set na login screen via `openhuman.config_resolve_api_url`) tomar efeito:
+> **Nêo** importe `BACKEND_URL` diretamente para fazer API calls. Resolva a URL em runtime para o `api_url` do core sidecar (set na login screen via `openhuman.config_resolve_api_url`) tomar efeito:
 >
 > ```typescript
 > // Componentes React
@@ -2062,14 +2062,14 @@ import('./utils/desktopDeepLinkListener').then(m => {
 **Loop prevention:**
 
 ```typescript
-// Set flag antes de navegação para prevenir reprocessing
+// Set flag antes de navegaçêo para prevenir reprocessing
 localStorage.setItem('deepLinkHandled', 'true');
 window.location.replace('/');
 
 // No próximo load, limpa flag
 if (localStorage.getItem('deepLinkHandled') === 'true') {
   localStorage.removeItem('deepLinkHandled');
-  return; // Não processa de novo
+  return; // Nêo processa de novo
 }
 ```
 
@@ -2087,11 +2087,11 @@ async function openUrl(url: string): Promise<void>;
 ```typescript
 import { openUrl } from '../utils/openUrl';
 
-// Abre no browser do sistema (não no in-app WebView)
+// Abre no browser do sistema (nêo no in-app WebView)
 await openUrl('https://telegram.org/auth');
 ```
 
-**Implementação:**
+**Implementaçêo:**
 
 ```typescript
 export async function openUrl(url: string): Promise<void> {
@@ -2110,7 +2110,7 @@ export async function openUrl(url: string): Promise<void> {
 
 Node.js polyfills para ambiente browser.
 
-O pacote npm `telegram` exige Node.js APIs. Estas são polyfilled:
+O pacote npm `telegram` exige Node.js APIs. Estas sêo polyfilled:
 
 ```typescript
 // polyfills.ts
@@ -2180,7 +2180,7 @@ interface User {
 #### Onboarding Types (`types/onboarding.ts`)
 
 ```typescript
-// Definição de onboarding step
+// Definiçêo de onboarding step
 interface OnboardingStep {
   id: string;
   title: string;

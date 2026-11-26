@@ -1,8 +1,8 @@
-> 🇧🇷 Tradução pt-BR. Original: [polymarket.md](polymarket.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [polymarket.md](polymarket.md)
 
 # Polymarket Integration (Read + Trading)
 
-Este documento descreve a integração Polymarket para a issue #1398.
+Este documento descreve a integraçêo Polymarket para a issue #1398.
 
 ## Escopo
 
@@ -30,15 +30,15 @@ Ações de escrita suportadas:
 
 ## Arquitetura
 
-Implementação vive em `src/openhuman/tools/impl/network/polymarket.rs` com módulos helper:
+Implementaçêo vive em `src/openhuman/tools/impl/network/polymarket.rs` com módulos helper:
 
-- `clob_auth.rs`: derivação de credencial L1 + headers HMAC L2
+- `clob_auth.rs`: derivaçêo de credencial L1 + headers HMAC L2
 - `polymarket_orders.rs`: assinatura de typed-data EIP-712 de order
 
 Comportamento-chave de runtime:
 
-- Credenciais Layer-2 da API são derivadas na primeira chamada autenticada e cacheadas.
-- Credenciais derivadas são persistidas em `integrations.polymarket.derived_clob_credentials` (plain config fallback até a migração de secret-store aterrissar).
+- Credenciais Layer-2 da API sêo derivadas na primeira chamada autenticada e cacheadas.
+- Credenciais derivadas sêo persistidas em `integrations.polymarket.derived_clob_credentials` (plain config fallback até a migraçêo de secret-store aterrissar).
 - Order placement busca `GET /nonce?user=<eoa>` antes de assinar para evitar mismatch de replay/nonce.
 - USDC.e allowance é lida via Polygon `eth_call` contra ERC-20 `allowance(owner, spender)`.
 
@@ -52,7 +52,7 @@ Comportamento-chave de runtime:
 
 ### Requisições autenticadas L2
 
-Cada requisição CLOB autenticada assina:
+Cada requisiçêo CLOB autenticada assina:
 
 - `timestamp + method + request_path (+ body para POST)`
 
@@ -76,7 +76,7 @@ Headers:
 
 ## Permissões
 
-Ações de escrita são atualmente protegidas por uma flag de approval explícita stopgap.
+Ações de escrita sêo atualmente protegidas por uma flag de approval explícita stopgap.
 
 - `place_order` e `cancel_order` exigem `approved=true`.
 - Se omitido ou `false`, a tool retorna:
@@ -84,7 +84,7 @@ Ações de escrita são atualmente protegidas por uma flag de approval explícit
 
 Isto é temporário até o approval gate compartilhado da #1339 ser integrado.
 
-## Configuração
+## Configuraçêo
 
 Config path: `integrations.polymarket`.
 
@@ -102,7 +102,7 @@ Campos:
 
 ## Contrato de USDC Allowance
 
-`get_usdc_allowance` reporta apenas estado de approval; não muta estado de chain.
+`get_usdc_allowance` reporta apenas estado de approval; nêo muta estado de chain.
 
 - Token: USDC.e em Polygon (`0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174`)
 - Spender: Polymarket exchange (`0x4bFb41d5B3570DeFd03C39a9A4D8dE6Bd8B8982E`)
@@ -111,8 +111,8 @@ Se allowance é insuficiente, approval deve ser executado separadamente (wallet 
 
 ## Comportamento de Erro e Retry
 
-- Erros 4xx são tratados como client errors e não são retentados.
-- Erros 429 e 5xx são tratados como transientes e retentados até 3 tentativas.
+- Erros 4xx sêo tratados como client errors e nêo sêo retentados.
+- Erros 429 e 5xx sêo tratados como transientes e retentados até 3 tentativas.
 - Backoff é fixo em 500ms entre retries.
 - Timeouts emergem como deadline errors explícitos.
 

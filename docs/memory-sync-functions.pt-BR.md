@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [memory-sync-functions.md](memory-sync-functions.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [memory-sync-functions.md](memory-sync-functions.md)
 
 # Memory Module — Consumer Reference
 
@@ -8,9 +8,9 @@ Como usar a camada de memória a partir de services fora de `src/openhuman/memor
 
 ---
 
-## Qual função usar
+## Qual funçêo usar
 
-### Árvore de decisão
+### Árvore de decisêo
 
 ```text
 Precisa armazenar dados?
@@ -21,10 +21,10 @@ Precisa armazenar dados?
   +-- Documento completo (texto, payload de sync, conteúdo de usuário)?
   |     |
   |     +-- Efêmero / alta frequência (screen captures, ticks)?
-  |     |     -> put_doc_light()    (sem embedding, sem extração de graph)
+  |     |     -> put_doc_light()    (sem embedding, sem extraçêo de graph)
   |     |
   |     +-- Conteúdo importante que precisa ser semanticamente searchable?
-  |     |     -> put_doc()           (embeds + extração de graph em background)
+  |     |     -> put_doc()           (embeds + extraçêo de graph em background)
   |     |
   |     +-- Conteúdo rico precisando de entity/relation extraction AGORA?
   |           -> ingest_doc()        (pipeline síncrono completo, mais lento)
@@ -66,7 +66,7 @@ Precisa deletar dados?
 
 #### `put_doc()` — Armazenamento de documento de uso geral
 
-Use quando o conteúdo deve ser **semanticamente searchable** depois. Embeds o conteúdo e enfileira extração de graph em background.
+Use quando o conteúdo deve ser **semanticamente searchable** depois. Embeds o conteúdo e enfileira extraçêo de graph em background.
 
 ```rust
 client.put_doc(NamespaceDocumentInput {
@@ -84,7 +84,7 @@ client.put_doc(NamespaceDocumentInput {
 
 #### `put_doc_light()` — Armazenamento alta-frequência / efêmero
 
-Use quando o dado é **escrito com frequência** e não precisa de embedding ou extração de graph. Muito mais rápido que `put_doc()`.
+Use quando o dado é **escrito com frequência** e nêo precisa de embedding ou extraçêo de graph. Muito mais rápido que `put_doc()`.
 
 ```rust
 client.put_doc_light(NamespaceDocumentInput {
@@ -98,7 +98,7 @@ client.put_doc_light(NamespaceDocumentInput {
 
 **Usado por**: Screen Intelligence (vision summaries a cada poucos segundos).
 
-#### `ingest_doc()` — Ingestão síncrona completa
+#### `ingest_doc()` — Ingestêo síncrona completa
 
 Use quando você precisa que o pipeline completo (chunking, embedding, entity extraction, relation extraction) **termine antes de prosseguir**. Bloqueia até completar. Prefira `put_doc()` salvo se você precisa de garantias síncronas.
 
@@ -106,7 +106,7 @@ Use quando você precisa que o pipeline completo (chunking, embedding, entity ex
 
 #### `kv_set()` — Armazenamento estruturado key-value
 
-Use para **dados pequenos e estruturados** que você vai buscar por key exata. Não é semanticamente searchable.
+Use para **dados pequenos e estruturados** que você vai buscar por key exata. Nêo é semanticamente searchable.
 
 ```rust
 client.kv_set(
@@ -128,7 +128,7 @@ Use para armazenar **triples entity-relation-entity**. Você raramente chama iss
 
 #### `query_namespace()` — Busca semântica (texto)
 
-Use quando você tem uma **search string** e quer conteúdo relevante. Retorna texto formatado pronto para injeção em prompt LLM.
+Use quando você tem uma **search string** e quer conteúdo relevante. Retorna texto formatado pronto para injeçêo em prompt LLM.
 
 ```rust
 let context = client.query_namespace(
@@ -146,7 +146,7 @@ Mesma query, mas retorna `NamespaceRetrievalContext` com hits individuais, entit
 
 #### `recall_namespace()` — Contexto recente (texto)
 
-Use quando você precisa de **memória recente** mas não tem uma query. Retorna docs mais recentes como texto formatado.
+Use quando você precisa de **memória recente** mas nêo tem uma query. Retorna docs mais recentes como texto formatado.
 
 ```rust
 if let Ok(Some(text)) = client.recall_namespace(&ns, 3).await {
@@ -178,7 +178,7 @@ Enumera todos os key-value pairs em um namespace. Útil para trimming, display d
 
 #### `list_documents()` — Listar metadata de documentos
 
-Retorna JSON com metadata de documento (não o conteúdo completo). Útil para análise delta ou trimming.
+Retorna JSON com metadata de documento (nêo o conteúdo completo). Útil para análise delta ou trimming.
 
 **Usado por**: Subconscious (achando docs updated desde o último tick), Autocomplete (trimming além de 200 docs).
 
@@ -196,11 +196,11 @@ let relations = client.graph_query(None, None, None).await?;
 
 ### Deletando dados
 
-| Função | Quando usar |
+| Funçêo | Quando usar |
 |----------|-------------|
 | `delete_document(namespace, id)` | Remove um documento específico |
 | `kv_delete(namespace, key)` | Remove uma entry KV específica |
-| `clear_skill_memory(skill_id, integration_id)` | Disconnect / revoke: limpa memory skill-scoped no namespace compartilhado `skill-{skill_id}`. O storage não é isolado per-integration—múltiplas integrations compartilham aquele namespace; `integration_id` identifica a integration no contrato da API (veja implementação em `MemoryClient::clear_skill_memory`) |
+| `clear_skill_memory(skill_id, integration_id)` | Disconnect / revoke: limpa memory skill-scoped no namespace compartilhado `skill-{skill_id}`. O storage nêo é isolado per-integration—múltiplas integrations compartilham aquele namespace; `integration_id` identifica a integration no contrato da API (veja implementaçêo em `MemoryClient::clear_skill_memory`) |
 | `clear_namespace(namespace)` | Limpa um namespace arbitrário |
 
 ---
@@ -218,15 +218,15 @@ tokio::spawn(async move {
 });
 ```
 
-**Trim-after-write** — Limita crescimento após cada insert (ex.: max 50 KV entries, max 200 docs). Use `kv_list_namespace()` ou `list_documents()` e então delete o mais velho.
+**Trim-after-write** — Limita crescimento após cada insert (ex.: max 50 KV entries, max 200 docs). Use `kv_list_namespace()` ou `list_documents()` e entêo delete o mais velho.
 
 **Init no startup do app** — Frontend chama `syncMemoryClientToken()` em `CoreStateProvider.tsx` no mount e refresh de token. O subsistema de memória precisa ser inicializado antes que queries rodem.
 
 ---
 
-## Convenção de namespace
+## Convençêo de namespace
 
-| Namespace | Owner | Descrição |
+| Namespace | Owner | Descriçêo |
 |-----------|-------|-------------|
 | `skill-{skill_id}` | Skills event loop | Raw state blobs + docs per-page (ex.: `skill-notion`, `skill-gmail`) |
 | `global` | Skills working_memory.rs | Facts de usuário extraídos (preferências, goals, entities) |
@@ -243,10 +243,10 @@ tokio::spawn(async move {
 
 ### Documents
 
-| Função | Linha | Tipo | Descrição |
+| Funçêo | Linha | Tipo | Descriçêo |
 |----------|------|------|-------------|
-| `put_doc(NamespaceDocumentInput) -> Result<String>` | 105 | WRITE | Armazena documento; extração de graph em background |
-| `put_doc_light(NamespaceDocumentInput) -> Result<String>` | 125 | WRITE | Insert leve; sem embedding ou extração |
+| `put_doc(NamespaceDocumentInput) -> Result<String>` | 105 | WRITE | Armazena documento; extraçêo de graph em background |
+| `put_doc_light(NamespaceDocumentInput) -> Result<String>` | 125 | WRITE | Insert leve; sem embedding ou extraçêo |
 | `ingest_doc(MemoryIngestionRequest) -> Result<MemoryIngestionResult>` | 132 | WRITE | Pipeline de ingestion síncrono completo |
 | `store_skill_sync(...)` | 143 | WRITE | Upsert skill-específico no namespace `skill-{skill_id}` |
 | `list_documents(Option<&str>) -> Result<Value>` | 184 | READ | Lista documents, opcionalmente por namespace |
@@ -254,7 +254,7 @@ tokio::spawn(async move {
 
 ### Namespaces
 
-| Função | Linha | Tipo | Descrição |
+| Funçêo | Linha | Tipo | Descriçêo |
 |----------|------|------|-------------|
 | `list_namespaces() -> Result<Vec<String>>` | 192 | READ | Lista todos os namespaces |
 | `clear_namespace(&str) -> Result<()>` | 206 | DELETE | Limpa todos os dados em um namespace |
@@ -262,7 +262,7 @@ tokio::spawn(async move {
 
 ### Query / Recall
 
-| Função | Linha | Tipo | Descrição |
+| Funçêo | Linha | Tipo | Descriçêo |
 |----------|------|------|-------------|
 | `query_namespace(&str, &str, u32) -> Result<String>` | 234 | READ | Query semântica; retorna texto |
 | `query_namespace_context_data(&str, &str, u32) -> Result<NamespaceRetrievalContext>` | 246 | READ | Query semântica; retorna structured data |
@@ -272,7 +272,7 @@ tokio::spawn(async move {
 
 ### Key-Value
 
-| Função | Linha | Tipo | Descrição |
+| Funçêo | Linha | Tipo | Descriçêo |
 |----------|------|------|-------------|
 | `kv_set(Option<&str>, &str, &Value) -> Result<()>` | 289 | WRITE | Seta KV pair (`None` namespace = global) |
 | `kv_get(Option<&str>, &str) -> Result<Option<Value>>` | 302 | READ | Pega KV value |
@@ -281,7 +281,7 @@ tokio::spawn(async move {
 
 ### Knowledge Graph
 
-| Função | Linha | Tipo | Descrição |
+| Funçêo | Linha | Tipo | Descriçêo |
 |----------|------|------|-------------|
 | `graph_upsert(Option<&str>, &str, &str, &str, &Value) -> Result<()>` | 330 | WRITE | Upserts relation triple (`None` namespace = global) |
 | `graph_query(Option<&str>, Option<&str>, Option<&str>) -> Result<Vec<Value>>` | 356 | READ | Queries graph com filtros opcionais |
@@ -315,7 +315,7 @@ Para callers passando por JSON-RPC (frontend ou externo). Cada um mapeia 1:1 par
 | `openhuman.memory_kv_list_namespace` | READ | `kv_list_namespace()` |
 | `openhuman.memory_graph_upsert` | WRITE | `graph_upsert()` |
 | `openhuman.memory_graph_query` | READ | `graph_query()` |
-| `openhuman.ai_list_memory_files` | READ | — (file I/O, não MemoryClient) |
+| `openhuman.ai_list_memory_files` | READ | — (file I/O, nêo MemoryClient) |
 | `openhuman.ai_read_memory_file` | READ | — (file I/O) |
 | `openhuman.ai_write_memory_file` | WRITE | — (file I/O) |
 
@@ -327,7 +327,7 @@ Para callers passando por JSON-RPC (frontend ou externo). Cada um mapeia 1:1 par
 
 Cada um chama o método RPC correspondente acima via `core_rpc_relay`.
 
-| Função | Linha | Método RPC |
+| Funçêo | Linha | Método RPC |
 |----------|------|------------|
 | `syncMemoryClientToken(token)` | 82 | `openhuman.memory_init` |
 | `memoryListDocuments(namespace?)` | 102 | `openhuman.memory_list_documents` |
@@ -346,10 +346,10 @@ Cada um chama o método RPC correspondente acima via `core_rpc_relay`.
 
 ## Key Data Types
 
-| Tipo | Descrição |
+| Tipo | Descriçêo |
 |------|-------------|
 | `NamespaceDocumentInput` | Payload de upsert de documento (namespace, content, metadata, tags, source_type, priority) |
-| `MemoryIngestionRequest` | Request de ingestion completo com config (chunking, embedding, flags de extração) |
+| `MemoryIngestionRequest` | Request de ingestion completo com config (chunking, embedding, flags de extraçêo) |
 | `MemoryIngestionResult` | Result de ingestion (document_id, chunk_count, entities, relations) |
 | `NamespaceRetrievalContext` | Retrieval estruturado (hits, entities, relations, chunks) |
 | `NamespaceMemoryHit` | Item de memória individual com breakdown de score |

@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [cloud-deploy.md](cloud-deploy.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [cloud-deploy.md](cloud-deploy.md)
 
 ---
 description: Hospedando o openhuman-core headless na cloud — DigitalOcean App Platform, Fly.io ou Docker Compose em qualquer VPS.
@@ -13,7 +13,7 @@ separadamente é útil para:
 
 - Multi-device access — apontar vários clients desktop ao mesmo core hosted
 - Internal testers sem toolchains Rust locais
-- Cron jobs / webhooks long-running que devem sobreviver a uma sessão de laptop
+- Cron jobs / webhooks long-running que devem sobreviver a uma sessêo de laptop
 
 Este guia cobre quatro deploy paths, mais fácil primeiro:
 
@@ -26,7 +26,7 @@ O que é deployado em cada path: um único container rodando
 `openhuman-core serve` na porta `7788`. Hosts públicos devem sentar atrás do
 TLS do provider, por exemplo `https://core.example.com/rpc`. Hosts private-only
 em localhost, redes RFC1918 ou tailnets como Tailscale podem usar
-HTTP plain, por exemplo `http://100.x.x.x:7788/rpc`, quando o core não está
+HTTP plain, por exemplo `http://100.x.x.x:7788/rpc`, quando o core nêo está
 alcançável da internet pública. O app desktop já sabe falar
 com um core remoto; set `OPENHUMAN_CORE_RPC_URL` e `OPENHUMAN_CORE_TOKEN=...`
 em `app/.env.local` e abra.
@@ -37,9 +37,9 @@ em `app/.env.local` e abra.
 
 O deployment remoto suportado do OpenHuman é **core remoto, UI local**: rode
 `openhuman-core` num servidor Linux e aponte um client desktop a essa RPC URL.
-O core deployed ainda não serve a UI React/Tauri completa como web app de produção.
+O core deployed ainda nêo serve a UI React/Tauri completa como web app de produçêo.
 Features desktop-only ainda precisam do Tauri shell, incluindo tray
-controls, deep links nativos, scanners de conta CEF, integração com OS keychain e
+controls, deep links nativos, scanners de conta CEF, integraçêo com OS keychain e
 affordances de window/screen.
 
 Para uma UI browser-accessible num servidor privado hoje, use o Vite web build como
@@ -62,7 +62,7 @@ Depois tunele ambas as portas do seu workstation:
 ssh -L 1420:127.0.0.1:1420 -L 7788:127.0.0.1:7788 user@server
 ```
 
-Abra `http://127.0.0.1:1420`, escolha a opção remote/core na tela de first-run
+Abra `http://127.0.0.1:1420`, escolha a opçêo remote/core na tela de first-run
 e digite `http://127.0.0.1:7788/rpc` mais o valor `OPENHUMAN_CORE_TOKEN` do servidor.
 
 Se você serve a browser UI de uma origin non-loopback, adicione essa origin exata à
@@ -73,8 +73,8 @@ export OPENHUMAN_CORE_ALLOWED_ORIGINS="https://openhuman-ui.example.com"
 ```
 
 Origins Vite loopback como `http://127.0.0.1:1420` e
-`http://localhost:1420` são permitidas automaticamente. Origins `http://` públicas não
-são recomendadas porque cada RPC call carrega o bearer token.
+`http://localhost:1420` sêo permitidas automaticamente. Origins `http://` públicas nêo
+sêo recomendadas porque cada RPC call carrega o bearer token.
 
 ---
 
@@ -91,11 +91,11 @@ maneiras de carregar esse token no startup ([`src/core/auth.rs`](../../src/core/
    usa isto para CLI clients poderem `cat` o arquivo.
 
 **Rule of thumb para qualquer deploy remoto / dockerizado: sempre set
-`OPENHUMAN_CORE_TOKEN`.** Não confie em `core.token` num container —
+`OPENHUMAN_CORE_TOKEN`.** Nêo confie em `core.token` num container —
 filesystems efêmeros o perdem em redeploy, e qualquer client tentando ler o
 arquivo de fora do container vai pegar valor stale ou vazio. Os dois
-paths são deliberadamente mutuamente exclusivos no startup; misturá-los é a
-razão mais comum por trás de "o dashboard pega 401 depois que redeployei".
+paths sêo deliberadamente mutuamente exclusivos no startup; misturá-los é a
+razêo mais comum por trás de "o dashboard pega 401 depois que redeployei".
 
 Para checar o que o core *rodando* está usando, rode [`scripts/print-core-token.sh`](../../scripts/print-core-token.sh)
 no host (ou dentro do container com `docker compose exec`):
@@ -106,10 +106,10 @@ scripts/print-core-token.sh --redact    # primeiros 8 hex chars + '…' (safe pa
 scripts/print-core-token.sh             # valor completo (pipe direto num client)
 ```
 
-O first-run picker do app desktop também expõe um botão **Test connection**
+O first-run picker do app desktop também expõe um botêo **Test connection**
 ao lado dos fields Core RPC URL + token, que dispara `core.ping` contra a
 URL com o token digitado e reporta `Connected ✓` / `Auth failed` /
-`Unreachable` inline antes de persistir a configuração.
+`Unreachable` inline antes de persistir a configuraçêo.
 
 ---
 
@@ -119,10 +119,10 @@ URL com o token digitado e reporta `Connected ✓` / `Auth failed` /
 |----------------------------|-------------|-----------------------------------------------------------------------|
 | `OPENHUMAN_CORE_TOKEN`     | sim         | Bearer token que clients enviam ao `/rpc`. Gere com `openssl rand -hex 32`. **Qualquer um com este token pode dirigir o core.** |
 | `BACKEND_URL`              | sim         | Backend Tinyhumans com que o core fala (`https://api.tinyhumans.ai` para prod). |
-| `OPENHUMAN_APP_ENV`        | não         | `production` ou `staging`. Default `production`.                      |
-| `OPENHUMAN_CORE_HOST`      | não         | Default `0.0.0.0` no container.                                       |
-| `OPENHUMAN_CORE_PORT`      | não         | Default `7788`.                                                       |
-| `RUST_LOG`                 | não         | `info` está bom; `debug` para triage.                                 |
+| `OPENHUMAN_APP_ENV`        | nêo         | `production` ou `staging`. Default `production`.                      |
+| `OPENHUMAN_CORE_HOST`      | nêo         | Default `0.0.0.0` no container.                                       |
+| `OPENHUMAN_CORE_PORT`      | nêo         | Default `7788`.                                                       |
+| `RUST_LOG`                 | nêo         | `info` está bom; `debug` para triage.                                 |
 
 Endpoints expostos pelo container rodando:
 
@@ -132,14 +132,14 @@ Endpoints expostos pelo container rodando:
 
 O diretório `OPENHUMAN_WORKSPACE` (`/home/openhuman/.openhuman` dentro do
 container) segura config, sqlite databases e skill state do core. **Mount-o
-num volume persistente** em todo deploy de produção ou você vai perder dados em
+num volume persistente** em todo deploy de produçêo ou você vai perder dados em
 restart.
 
 ---
 
 ## 1. DigitalOcean App Platform: one-click
 
-Clique no botão abaixo para criar uma nova App Platform application deste
+Clique no botêo abaixo para criar uma nova App Platform application deste
 [`.do/app.yaml`](../../.do/app.yaml) do repositório:
 
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/tinyhumansai/openhuman/tree/main)
@@ -156,7 +156,7 @@ Depois, na UI do App Platform, **antes do primeiro deploy completar**:
 App Platform lida com TLS, restart-on-crash, log streaming e rolling
 redeploys em `git push` (set `deploy_on_push: true` em `.do/app.yaml` para opt-in).
 
-> **Nota de persistência:** App Platform Basic não fornece block storage. O
+> **Nota de persistência:** App Platform Basic nêo fornece block storage. O
 > workspace do core vive no filesystem efêmero do container e é perdido
 > em redeploy. Para storage durável, attach um managed database ou upgrade para
 > um tier que suporta volumes. Veja o [path Compose](#3-any-vps-via-docker-compose)
@@ -166,7 +166,7 @@ redeploys em `git push` (set `deploy_on_push: true` em `.do/app.yaml` para opt-i
 
 ## 2. DigitalOcean App Platform: manual via doctl
 
-Se você prefere não clicar pela UI:
+Se você prefere nêo clicar pela UI:
 
 ```bash
 # One-time: install doctl e autentique.
@@ -194,7 +194,7 @@ doctl apps update <app-id> --spec .do/app.yaml
 Funciona em qualquer host com Docker Engine ≥ 24 e o plugin Compose —
 DigitalOcean Droplet, Hetzner, Linode, EC2, um home server.
 
-Cada release de produção publica uma imagem multi-tagged no GHCR:
+Cada release de produçêo publica uma imagem multi-tagged no GHCR:
 
 ```bash
 docker pull ghcr.io/tinyhumansai/openhuman-core:latest        # tracka o latest prod cut
@@ -243,7 +243,7 @@ curl -fsS http://localhost:7788/health
 
 ### Install headless sem Docker
 
-Se você não pode rodar Docker no host, pegue o tarball CLI standalone
+Se você nêo pode rodar Docker no host, pegue o tarball CLI standalone
 attached à [GitHub Release](https://github.com/tinyhumansai/openhuman/releases/latest) mais recente:
 
 ```bash
@@ -304,7 +304,7 @@ Fluxo de operator:
    `OPENHUMAN_AUTO_UPDATE_RESTART_STRATEGY=supervisor`) para o core stagear o
    novo binário sem tentar re-exec a si mesmo, depois chame
    `openhuman.update_apply` ou `openhuman.update_run`. `restart_strategy` é uma
-   configuration setting, não um RPC parameter.
+   configuration setting, nêo um RPC parameter.
 3. Reinicie o unit explicitamente: `systemctl restart openhuman`.
 
 Se download ou staging falha, o binário rodando é deixado no lugar e nenhum
@@ -323,7 +323,7 @@ docker compose build
 docker compose up -d
 ```
 
-Para deployments de produção RPC-exposed, prefira deixar mutating update RPCs
+Para deployments de produçêo RPC-exposed, prefira deixar mutating update RPCs
 desabilitadas (`OPENHUMAN_AUTO_UPDATE_RPC_MUTATIONS_ENABLED=false`) e fazer
 rollouts pelo seu fluxo existente de image tag ou package-management em vez.
 
@@ -353,13 +353,13 @@ docker compose exec openhuman-core /bin/sh -c \
 
 # 4. Atualize cada desktop client (Switch mode → re-paste no picker, ou
 # edite OPENHUMAN_CORE_TOKEN em app/.env.local e relaunch). Clients que
-# ainda seguram o token antigo vão pegar HTTP 401 no próximo /rpc call — isso
-# é esperado, não regressão.
+# ainda seguram o token antigo vêo pegar HTTP 401 no próximo /rpc call — isso
+# é esperado, nêo regressêo.
 ```
 
 Para App Platform, faça o mesmo em **Settings → App-Level Environment
 Variables**: edite o secret `OPENHUMAN_CORE_TOKEN` e deixe App Platform
-redeployar. Não há arquivo de token separado para deletar; a env var é o único state.
+redeployar. Nêo há arquivo de token separado para deletar; a env var é o único state.
 
 ### Colocando atrás de TLS
 
@@ -394,7 +394,7 @@ OPENHUMAN_CORE_TOKEN=<o mesmo token que você setou no servidor>
 ```
 
 Reinicie o app desktop. A provider chain em `App.tsx` vai rotear todas RPC
-calls para o core remoto; nada mais muda. Hosts `http://` públicos são
+calls para o core remoto; nada mais muda. Hosts `http://` públicos sêo
 rejeitados pelo app picker; use HTTPS para qualquer core publicamente alcançável.
 
 ---
@@ -423,7 +423,7 @@ no-op. Nenhum `docker volume rm` manual é necessário ao upgrar de imagens
 anteriores a este fix.
 
 O entrypoint é nomeado `docker-entrypoint-core.sh` e plugado **apenas** no
-`Dockerfile` raiz. A imagem E2E (`e2e/docker-entrypoint.sh`) não é afetada.
+`Dockerfile` raiz. A imagem E2E (`e2e/docker-entrypoint.sh`) nêo é afetada.
 
 ---
 
@@ -444,7 +444,7 @@ machines idle para cortar custos.
 fly launch --no-deploy --config .fly/fly.toml
 ```
 
-Fly.io detecta o `Dockerfile` automaticamente. Escolha uma região próxima dos
+Fly.io detecta o `Dockerfile` automaticamente. Escolha uma regiêo próxima dos
 seus usuários e pule o primeiro deploy quando perguntado. Isto gera um arquivo de config.
 
 ### Step 2 — Configure `.fly/fly.toml`
@@ -499,7 +499,7 @@ primary_region = '<your-region>'
 fly volumes create openhuman_workspace --size 5 --region <your-region> --config .fly/fly.toml
 ```
 
-**Mount o workspace num volume persistente** ou dados são perdidos em todo
+**Mount o workspace num volume persistente** ou dados sêo perdidos em todo
 redeploy.
 
 ### Step 4 — Set secrets
@@ -547,7 +547,7 @@ OPENHUMAN_CORE_TOKEN=<o token que você setou no Step 4>
 ```
 
 Ou use o **first-run picker** no app desktop (fields Core RPC URL + token
-com um botão **Test connection**) para configurar sem editar arquivos.
+com um botêo **Test connection**) para configurar sem editar arquivos.
 
 ### Continuous deployment
 
@@ -610,7 +610,7 @@ fly logs --config .fly/fly.toml
 
 Se você troca entre buildar do `Dockerfile` (que cria o
 usuário `openhuman` em UID 10001) e puxar a imagem GHCR pre-built (que
-usa UID 1000), arquivos já escritos no persistent volume vão ser owned
+usa UID 1000), arquivos já escritos no persistent volume vêo ser owned
 pelo UID antigo e produzir `Permission denied (os error 13)` no startup.
 
 Fix por SSH-ing e re-owning o workspace:
@@ -628,7 +628,7 @@ fly machine restart --config .fly/fly.toml
 
 O repo ship [`.github/workflows/deploy-smoke.yml`](../../.github/workflows/deploy-smoke.yml),
 que roda em todo PR que toca os deploy artifacts. Builda a
-imagem Docker, boota, e polleia `/health`, então uma regressão no cloud
+imagem Docker, boota, e polleia `/health`, entêo uma regressêo no cloud
 deploy path falha CI antes de aterrissar em `main`.
 
 O workflow contém dois jobs:

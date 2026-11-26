@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [e2e-testing.md](e2e-testing.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [e2e-testing.md](e2e-testing.md)
 
 ---
 description: Testing ponta-a-ponta com WDIO + tauri-driver / Appium. CI e setup local.
@@ -9,14 +9,14 @@ icon: vials
 
 ## Overview
 
-Testes E2E desktop usam **WebDriverIO (WDIO)** para dirigir o app Tauri via dois backends de automação:
+Testes E2E desktop usam **WebDriverIO (WDIO)** para dirigir o app Tauri via dois backends de automaçêo:
 
 | Plataforma | Driver | Porta | Formato do app | Selectors |
 |-----------|--------|------|----------------|-----------|
 | **Linux / CEF status** | `tauri-driver` | 4444 | Debug binary | CSS / DOM |
 | **macOS / Appium** | Appium Mac2 | 4723 | `.app` bundle | XPath / accessibility |
 
-O app desktop do OpenHuman atualmente usa o runtime CEF (`tauri-runtime-cef`). `tauri-driver` Linux fala com WebKitWebDriver / webkit2gtk e não pode dirigir uma WebView CEF-backed, então E2E CEF Linux está desabilitado em CI até que um driver CEF-compatible ou harness substituto exista. O path suportado hoje é macOS/Appium para runs locais, com runs de workflow macOS/Appium manualmente disparadas quando esse workflow está habilitado.
+O app desktop do OpenHuman atualmente usa o runtime CEF (`tauri-runtime-cef`). `tauri-driver` Linux fala com WebKitWebDriver / webkit2gtk e nêo pode dirigir uma WebView CEF-backed, entêo E2E CEF Linux está desabilitado em CI até que um driver CEF-compatible ou harness substituto exista. O path suportado hoje é macOS/Appium para runs locais, com runs de workflow macOS/Appium manualmente disparadas quando esse workflow está habilitado.
 
 ---
 
@@ -38,7 +38,7 @@ pnpm --filter openhuman-app test:e2e:all:flows
 bash app/scripts/e2e-run-spec.sh test/e2e/specs/smoke.spec.ts smoke
 ```
 
-Em Linux headless, o harness roda sob **Xvfb** para virtual display. Este path é atualmente útil apenas para debugging non-CEF / WebKit-compatible; o app CEF default não pode ser automatizado por WebKitWebDriver.
+Em Linux headless, o harness roda sob **Xvfb** para virtual display. Este path é atualmente útil apenas para debugging non-CEF / WebKit-compatible; o app CEF default nêo pode ser automatizado por WebKitWebDriver.
 
 ### macOS / Appium
 
@@ -56,7 +56,7 @@ pnpm --filter openhuman-app test:e2e:all:flows
 
 ### Docker no macOS (harness Linux localmente)
 
-Rode o mesmo harness baseado em Linux do macOS usando Docker. A mesma limitação CEF se aplica: este não é um path suportado para o runtime CEF default até um driver CEF-compatible existir.
+Rode o mesmo harness baseado em Linux do macOS usando Docker. A mesma limitaçêo CEF se aplica: este nêo é um path suportado para o runtime CEF default até um driver CEF-compatible existir.
 
 ```bash
 # Build + run de todos os flows E2E
@@ -77,7 +77,7 @@ Exige Docker Desktop ou Colima. O repo é bind-mounted para builds persistirem e
 
 ## Arquitetura
 
-### Detecção de plataforma
+### Detecçêo de plataforma
 
 `app/test/e2e/helpers/platform.ts` exporta:
 
@@ -112,7 +112,7 @@ Prefira hooks `data-testid` estáveis para affordances UI que specs E2E clicam o
 - `thread-row-<threadId>`, `new-thread-button`, `send-message-button`
 - `onboarding-next-button`
 
-Use `waitForTestId(testId)` e `clickTestId(testId)` de `element-helpers.ts` quando uma spec mirar em um destes hooks. Mantenha text selectors para assertions de copy visível ao usuário, não descoberta de row/action.
+Use `waitForTestId(testId)` e `clickTestId(testId)` de `element-helpers.ts` quando uma spec mirar em um destes hooks. Mantenha text selectors para assertions de copy visível ao usuário, nêo descoberta de row/action.
 
 ### Deep link helpers
 
@@ -125,7 +125,7 @@ Para release candidates, também rode um smoke manual de secondary-instance no L
 
 1. Abra OpenHuman normalmente e deixe rodando.
 2. Dispare `openhuman://auth?token=e2e-token&key=auth` pelo opener do SO.
-3. Confirme que a janela já rodando recebe o callback e não inicia uma segunda instância CEF full.
+3. Confirme que a janela já rodando recebe o callback e nêo inicia uma segunda instância CEF full.
 4. Confirme que o secondary process sai limpo sem erro de CEF cache-lock.
 
 Isto pega a classe de regressões onde um secondary process sai durante CEF cache preflight antes do deep-link forwarding path do Tauri ser instalado.
@@ -146,7 +146,7 @@ Isto pega a classe de regressões onde um secondary process sai durante CEF cach
 
 ## Variáveis de ambiente
 
-| Variável | Default | Descrição |
+| Variável | Default | Descriçêo |
 |----------|---------|-----------|
 | `TAURI_DRIVER_PORT` | `4444` | Porta WebDriver do tauri-driver |
 | `APPIUM_PORT` | `4723` | Porta do server Appium |
@@ -164,7 +164,7 @@ Isto pega a classe de regressões onde um secondary process sai durante CEF cach
 
 ### Push / PR checks
 
-O workflow default `test.yml` roda testes unit de frontend e checks Rust. Seu Linux `tauri-driver` E2E job está comentado porque WebKitWebDriver não pode dirigir a WebView CEF-backed.
+O workflow default `test.yml` roda testes unit de frontend e checks Rust. Seu Linux `tauri-driver` E2E job está comentado porque WebKitWebDriver nêo pode dirigir a WebView CEF-backed.
 
 O Linux E2E job desabilitado costumava:
 1. Instalar system deps (webkit2gtk, Xvfb, dbus)
@@ -174,7 +174,7 @@ O Linux E2E job desabilitado costumava:
 
 ### macOS / Appium
 
-macOS/Appium é o backend de automação suportado para o app desktop CEF atual. Rode local, ou através de um workflow macOS manualmente dispatched quando esse workflow está habilitado:
+macOS/Appium é o backend de automaçêo suportado para o app desktop CEF atual. Rode local, ou através de um workflow macOS manualmente dispatched quando esse workflow está habilitado:
 1. Instala Appium + Mac2 driver
 2. Builda o `.app` bundle
 3. Roda todos os flows E2E
@@ -185,7 +185,7 @@ macOS/Appium é o backend de automação suportado para o app desktop CEF atual.
 
 ### Linux: timeout "WebView not ready"
 
-Para o runtime CEF default, isto normalmente significa que o path Linux `tauri-driver` não suportado está tentando dirigir uma WebView CEF-backed via WebKitWebDriver. Use macOS/Appium, ou espere por um driver Linux CEF-compatible.
+Para o runtime CEF default, isto normalmente significa que o path Linux `tauri-driver` nêo suportado está tentando dirigir uma WebView CEF-backed via WebKitWebDriver. Use macOS/Appium, ou espere por um driver Linux CEF-compatible.
 
 Garanta que `DISPLAY` está set e Xvfb está rodando:
 ```bash
@@ -198,19 +198,19 @@ Também garanta que dbus está iniciado (exigido por webkit2gtk):
 eval $(dbus-launch --sh-syntax)
 ```
 
-### Linux: tauri-driver não encontrado
+### Linux: tauri-driver nêo encontrado
 
 ```bash
 cargo install tauri-driver
 ```
 
-### macOS: Deep links não funcionam em `tauri dev`
+### macOS: Deep links nêo funcionam em `tauri dev`
 
 Deep links exigem um `.app` bundle. Use `pnpm tauri build --debug --bundles app` em vez.
 
 ### Docker: Build é lento no primeiro run
 
-O primeiro Docker build compila Rust + tauri-driver do source. Runs subsequentes usam layers cached. Cargo registry e git sources são cached via volumes Docker.
+O primeiro Docker build compila Rust + tauri-driver do source. Runs subsequentes usam layers cached. Cargo registry e git sources sêo cached via volumes Docker.
 
 ## Spec: Notifications
 
@@ -222,8 +222,8 @@ Testa métodos RPC de notification via o core sidecar ao vivo e a página UI Not
 - `notification_list` — verifica que a notification ingerida é retornada
 - `notification_mark_read` — marca uma notification como lida
 - `notification_stats` — checa formato de estatísticas agregadas
-- UI: página Notifications renderiza a seção integration notifications (`[data-testid="integration-notifications-section"]`)
-- UI: página Notifications mostra a seção System Events (`[data-testid="system-events-section"]`)
+- UI: página Notifications renderiza a seçêo integration notifications (`[data-testid="integration-notifications-section"]`)
+- UI: página Notifications mostra a seçêo System Events (`[data-testid="system-events-section"]`)
 
 **Run**:
 
@@ -231,7 +231,7 @@ Testa métodos RPC de notification via o core sidecar ao vivo e a página UI Not
 bash app/scripts/e2e-run-spec.sh test/e2e/specs/notifications.spec.ts notifications
 ```
 
-**Nota de plataforma**: testes RPC (`notification_ingest`, `notification_list`, `notification_mark_read`, `notification_stats`) são escritos para tanto Linux/tauri-driver quanto macOS/Appium Mac2, mas execução Linux está desabilitada para o runtime CEF default até que um driver CEF-compatible exista. Assertions UI (seções da página Notifications) exigem suporte `browser.execute()`, então auto-pulam em Mac2 quando `supportsExecuteScript()` retorna `false`.
+**Nota de plataforma**: testes RPC (`notification_ingest`, `notification_list`, `notification_mark_read`, `notification_stats`) sêo escritos para tanto Linux/tauri-driver quanto macOS/Appium Mac2, mas execuçêo Linux está desabilitada para o runtime CEF default até que um driver CEF-compatible exista. Assertions UI (seções da página Notifications) exigem suporte `browser.execute()`, entêo auto-pulam em Mac2 quando `supportsExecuteScript()` retorna `false`.
 
 ---
 
@@ -249,7 +249,7 @@ Artefatos caem em `app/test/e2e/artifacts/<timestamp>-agent-review/`. Detalhes c
 
 ## E2E de Rust inference provider
 
-Estes testes (`tests/inference_provider_e2e.rs`) usam **wiremock** para mockar upstreams HTTP e não exigem chamadas de API LLM ao vivo. Cobrem OpenAI-compat chat, estilo auth Anthropic, suppression per-model de temperature, provider Ollama local e a camada de auth do endpoint HTTP `/v1`.
+Estes testes (`tests/inference_provider_e2e.rs`) usam **wiremock** para mockar upstreams HTTP e nêo exigem chamadas de API LLM ao vivo. Cobrem OpenAI-compat chat, estilo auth Anthropic, suppression per-model de temperature, provider Ollama local e a camada de auth do endpoint HTTP `/v1`.
 
 ```bash
 # Local:

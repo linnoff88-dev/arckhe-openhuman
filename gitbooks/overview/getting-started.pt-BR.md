@@ -1,15 +1,15 @@
-> 🇧🇷 Tradução pt-BR. Original: [getting-started.md](getting-started.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [getting-started.md](getting-started.md)
 
 ---
 description: >-
   Instale o OpenHuman, faça o onboarding in-app (sign in, conecte Gmail,
-  escolha como a AI roda) e rode sua primeira requisição contra sua própria Memory Tree.
+  escolha como a AI roda) e rode sua primeira requisiçêo contra sua própria Memory Tree.
 icon: play
 ---
 
 # Getting Started
 
-Esta página te guia na instalação do OpenHuman, no onboarding in-app e na execução da primeira requisição.
+Esta página te guia na instalaçêo do OpenHuman, no onboarding in-app e na execuçêo da primeira requisiçêo.
 
 OpenHuman é open source sob a licença GNU GPL3. A codebase está em [github.com/tinyhumansai/openhuman](https://github.com/tinyhumansai/openhuman).
 
@@ -31,17 +31,17 @@ Pegue o app desktop OpenHuman em [http://tinyhumans.ai/openhuman](http://tinyhum
 
 ## 2. Faça sign in
 
-A primeira tela é **"Sign in! Let's Cook"**. Várias opções de sign-in estão disponíveis, incluindo social login. Há também um painel **Advanced** para apontar o app a uma URL RPC de core custom se você roda seu próprio backend; a maioria dos usuários pode ignorar.
+A primeira tela é **"Sign in! Let's Cook"**. Várias opções de sign-in estêo disponíveis, incluindo social login. Há também um painel **Advanced** para apontar o app a uma URL RPC de core custom se você roda seu próprio backend; a maioria dos usuários pode ignorar.
 
 {% hint style="info" %}
-**Sem lock-in permanente.** Fazer sign in não concede ao OpenHuman acesso contínuo a nada. Todo acesso terceiro exige aprovação OAuth explícita por integração nas etapas abaixo.
+**Sem lock-in permanente.** Fazer sign in nêo concede ao OpenHuman acesso contínuo a nada. Todo acesso terceiro exige aprovaçêo OAuth explícita por integraçêo nas etapas abaixo.
 {% endhint %}
 
 {% hint style="warning" %}
-**Saiba o que é local e o que é gerenciado.** Seu banco Memory Tree, cofre Markdown, config de workspace e estado de runtime local vivem na sua máquina. O setup default ainda usa serviços hospedados pelo OpenHuman para sign-in, model routing, OAuth/tool calls de integração gerenciada e proxy de busca web. Use os paths de setup custom se quiser trazer seu próprio modelo, busca ou credenciais Composio. Algumas features hospedadas e triggers de integração em tempo real ainda exigem o backend gerenciado.
+**Saiba o que é local e o que é gerenciado.** Seu banco Memory Tree, cofre Markdown, config de workspace e estado de runtime local vivem na sua máquina. O setup default ainda usa serviços hospedados pelo OpenHuman para sign-in, model routing, OAuth/tool calls de integraçêo gerenciada e proxy de busca web. Use os paths de setup custom se quiser trazer seu próprio modelo, busca ou credenciais Composio. Algumas features hospedadas e triggers de integraçêo em tempo real ainda exigem o backend gerenciado.
 {% endhint %}
 
-## 3. Rode sua primeira requisição
+## 3. Rode sua primeira requisiçêo
 
 Depois que o Gmail tiver sido ingerido (o primeiro tick de auto-fetch acontece em até vinte minutos), experimente prompts como:
 
@@ -53,7 +53,7 @@ Depois que o Gmail tiver sido ingerido (o primeiro tick de auto-fetch acontece e
 **Queries cross-source**
 
 * "Resuma o que perdi hoje."
-* "Quais são as decisões-chave desta semana?"
+* "Quais sêo as decisões-chave desta semana?"
 * "Extraia action items das minhas conversas recentes."
 * "O que Sarah disse sobre o projeto entre email e chat?"
 
@@ -63,7 +63,7 @@ OpenHuman escolhe o modelo certo para cada task automaticamente. Veja [Automatic
 
 ## 4. Abra o cofre Obsidian
 
-A aba Memory tem um botão **View vault in Obsidian**. Clique para abrir `<workspace>/wiki/` no [Obsidian](https://obsidian.md). Você pode navegar pelos summaries do agente, soltar suas próprias notas e até construir links manuais — o agente vai pegar suas edições no próximo ingest. Veja [Obsidian-Style Memory](../features/obsidian-wiki/).
+A aba Memory tem um botêo **View vault in Obsidian**. Clique para abrir `<workspace>/wiki/` no [Obsidian](https://obsidian.md). Você pode navegar pelos summaries do agente, soltar suas próprias notas e até construir links manuais — o agente vai pegar suas edições no próximo ingest. Veja [Obsidian-Style Memory](../features/obsidian-wiki/).
 
 ***
 

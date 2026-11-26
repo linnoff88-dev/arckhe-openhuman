@@ -1,10 +1,10 @@
-> 🇧🇷 Tradução pt-BR. Original: [AGENT_SELF_LEARNING.md](AGENT_SELF_LEARNING.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [AGENT_SELF_LEARNING.md](AGENT_SELF_LEARNING.md)
 
 # Agent self-learning
 
 O OpenHuman aprende continuamente as preferências do usuário e as expõe como defaults ambientes em todo system prompt. O mecanismo é um pequeno **personalization cache** materializado a partir de múltiplos producers determinísticos + LLM-driven, pontuado por stability, renderizado em um `PROFILE.md` editável pelo usuário e injetado nos prompts pelo pipeline de prompt-section existente.
 
-Este documento cobre como preferências são capturadas, pontuadas, persistidas e expostas. Para a issue originadora, veja [#566](https://github.com/tinyhumansai/openhuman/issues/566).
+Este documento cobre como preferências sêo capturadas, pontuadas, persistidas e expostas. Para a issue originadora, veja [#566](https://github.com/tinyhumansai/openhuman/issues/566).
 
 ---
 
@@ -21,7 +21,7 @@ Seis classes, encoded no prefixo do `key` e armazenadas na tabela existente `use
 | `goal/*` | sentenças de goal em formato livre (slugified key) |
 | `channel/preference` | `primary=desktop-chat` |
 
-Tópicos recorrentes, entidades recorrentes e threads anteriores **não** estão no cache. Vivem no memory tree e são recuperados por turn pelo `memory_recall` sob a instrução de prompt-bias descrita abaixo.
+Tópicos recorrentes, entidades recorrentes e threads anteriores **nêo** estêo no cache. Vivem no memory tree e sêo recuperados por turn pelo `memory_recall` sob a instruçêo de prompt-bias descrita abaixo.
 
 ---
 
@@ -58,7 +58,7 @@ documents        ──→   tree            ──→   Buffer (push)  ──�
                                                                        agent system prompt
 ```
 
-Chat turns fluem para a tree como `source_id="conversations:agent"` (com `tool_calls_json` removido no canonicalize), então o mesmo `tree_source::summariser` que já roda sobre Slack/Gmail/Notion agora também produz summaries — e candidatos estruturados de facet — sobre conteúdo de chat.
+Chat turns fluem para a tree como `source_id="conversations:agent"` (com `tool_calls_json` removido no canonicalize), entêo o mesmo `tree_source::summariser` que já roda sobre Slack/Gmail/Notion agora também produz summaries — e candidatos estruturados de facet — sobre conteúdo de chat.
 
 ---
 
@@ -68,26 +68,26 @@ Cinco producers escrevem valores `LearningCandidate` em `learning::candidate::gl
 
 | # | Producer | Emite | LLM? |
 |---|---|---|---|
-| 1 | `composio::providers::profile::persist_provider_profile` (existente) | Identity dos fields de conta Gmail/Slack/Notion | Não |
-| 2 | `learning::extract::signature::EmailSignatureSubscriber` | Identity de assinaturas de email (últimas 8 linhas) | Não |
-| 3 | `learning::extract::heuristics` (`LengthRatioDetector`, `EditWindowDetector`, `CorrectionRepeatDetector`) | Style + Veto de state rolling per-turn | Não |
+| 1 | `composio::providers::profile::persist_provider_profile` (existente) | Identity dos fields de conta Gmail/Slack/Notion | Nêo |
+| 2 | `learning::extract::signature::EmailSignatureSubscriber` | Identity de assinaturas de email (últimas 8 linhas) | Nêo |
+| 3 | `learning::extract::heuristics` (`LengthRatioDetector`, `EditWindowDetector`, `CorrectionRepeatDetector`) | Style + Veto de state rolling per-turn | Nêo |
 | 4 | `learning::ReflectionHook` (rerouted) | Goal + Style de cues heurísticas e reflections LLM-extracted | Opcional |
-| 5 | `tree_source::summariser::llm` (schema estendido) | Todas as classes — extração long-tail sobre summaries rolling per-source | Sim (call existente, output estendido) |
+| 5 | `tree_source::summariser::llm` (schema estendido) | Todas as classes — extraçêo long-tail sobre summaries rolling per-source | Sim (call existente, output estendido) |
 
 O Producer 5 é a espinha dorsal long-tail. Seu prompt agora pede ao model para emitir `{ summary, facets[] }`, e `learning::extract::summary_facets` valida cada `ParsedFacet` (canonical class, `evidence_chunks` mandatórios) antes de empurrar para o buffer. **Nenhuma nova LLM call** é introduzida — a mudança estende um round-trip de summarization existente com ~150–400 tokens de output.
 
-Explicitamente **não** producing:
+Explicitamente **nêo** producing:
 
-- Catálogos regex hand-curated para style/identity/tooling — Producer 5 os cobre e generaliza para vocabulário que o catálogo não previria.
-- Parsers hand-curated de manifest para tooling — mesma razão; Astro, Bun, Deno, uv, mise, etc. todos surfacem pelo summarizer LLM.
+- Catálogos regex hand-curated para style/identity/tooling — Producer 5 os cobre e generaliza para vocabulário que o catálogo nêo previria.
+- Parsers hand-curated de manifest para tooling — mesma razêo; Astro, Bun, Deno, uv, mise, etc. todos surfacem pelo summarizer LLM.
 - NER de texto livre em chat — entidades recorrentes vivem no grafo da tree (de metadata estruturado de provider) e surfacem contextualmente via `memory_recall`.
-- Emissão de candidatos pelo `ToolTrackerHook` — failure-rate não é um sinal limpo de preference; permanece como substrato para debugging.
+- Emissêo de candidatos pelo `ToolTrackerHook` — failure-rate nêo é um sinal limpo de preference; permanece como substrato para debugging.
 
 ---
 
 ## Identification → candidate buffer
 
-Toda emissão carrega proveniência:
+Toda emissêo carrega proveniência:
 
 ```rust
 pub struct LearningCandidate {
@@ -121,8 +121,8 @@ user = ∞  if Pinned, 0 if Forgotten, 1 otherwise
 
 | Family | Weight | Rationale |
 |---|---|---|
-| `Explicit` | 1.0 | declaração direta do usuário — declaração é intent |
-| `Structural` | 0.9 | dados de provider / conteúdo de manifest / signature — dados não mentem |
+| `Explicit` | 1.0 | declaraçêo direta do usuário — declaraçêo é intent |
+| `Structural` | 0.9 | dados de provider / conteúdo de manifest / signature — dados nêo mentem |
 | `Behavioral` | 0.7 | heurísticas + summary mining — precisam acumular |
 | `Recurrence` | 0.6 | estatísticas da tree — emergente |
 
@@ -137,7 +137,7 @@ user = ∞  if Pinned, 0 if Forgotten, 1 otherwise
 | `style` | 14 dias |
 | `channel` | 7 dias |
 
-**Conflict resolution per `(class, key)`**: active value = `argmax(stability)` sobre values candidatos. Values perdedores são dropados do cache; se re-emergirem, reforçam naturalmente pelo mesmo path.
+**Conflict resolution per `(class, key)`**: active value = `argmax(stability)` sobre values candidatos. Values perdedores sêo dropados do cache; se re-emergirem, reforçam naturalmente pelo mesmo path.
 
 ---
 
@@ -150,8 +150,8 @@ Duas colunas de state governam a visibilidade:
 | State | Range | Efeito |
 |---|---|---|
 | `Active` | `stability ≥ τ_promote` (1.5) | Renderiza no `PROFILE.md`, injetado no prompt |
-| `Provisional` | `0.7 ≤ stability < 1.5` | Armazenado, não renderizado |
-| `Candidate` | `0.4 ≤ stability < 0.7` | Fica no buffer, ainda não no cache |
+| `Provisional` | `0.7 ≤ stability < 1.5` | Armazenado, nêo renderizado |
+| `Candidate` | `0.4 ≤ stability < 0.7` | Fica no buffer, ainda nêo no cache |
 | `Dropped` | `stability < 0.4` | Removido |
 
 `user_state` (overrides scoring):
@@ -160,9 +160,9 @@ Duas colunas de state governam a visibilidade:
 |---|---|
 | `Auto` | Default; `state` segue scoring |
 | `Pinned` | Lockeia `Active`; resiste a decay |
-| `Forgotten` | Lockeia `Dropped`; bloqueia re-promoção |
+| `Forgotten` | Lockeia `Dropped`; bloqueia re-promoçêo |
 
-**Class budgets** (seleção top-N por classe com um pool de overflow compartilhado):
+**Class budgets** (seleçêo top-N por classe com um pool de overflow compartilhado):
 
 ```
 style 4 · identity 4 · tooling 5 · veto 3 · goal 3 · channel 1 · overflow 5
@@ -270,9 +270,9 @@ Três sections em `agent/prompts/` cooperam:
 
 - **`UserFilesSection`** — já-existente; injeta `PROFILE.md` verbatim no system prompt todo turn.
 - **`UserProfileSection`** — repointed no Phase 4 para ler `FacetCache::list_active()` (gateado por `LearningConfig::use_cache_for_user_profile_section`, default true). Renderiza bullets `- **{class}/{key}**: {value}`.
-- **`MemoryAccessSection`** — novo no Phase 4; instrução estática enviesando o agent a chamar `memory_recall` para entidades, threads, decisões prévias, tópicos recorrentes. Adiciona ~80 tokens ao system prompt.
+- **`MemoryAccessSection`** — novo no Phase 4; instruçêo estática enviesando o agent a chamar `memory_recall` para entidades, threads, decisões prévias, tópicos recorrentes. Adiciona ~80 tokens ao system prompt.
 
-O `MemoryAccessSection` cobre a metade **contextual** da personalização que o cache não consegue endereçar estruturalmente: coisas que precisam ser recuperadas quando relevantes (pessoas recorrentes, threads anteriores) em vez de sempre renderizadas.
+O `MemoryAccessSection` cobre a metade **contextual** da personalizaçêo que o cache nêo consegue endereçar estruturalmente: coisas que precisam ser recuperadas quando relevantes (pessoas recorrentes, threads anteriores) em vez de sempre renderizadas.
 
 ---
 
@@ -287,7 +287,7 @@ Wired pelo controller registry (`learning::schemas::all_learning_controller_sche
 | `learning.update_facet { class, key, value }` | Sobrescreve o active value; auto-pina para prevenir que rebuild atropele. |
 | `learning.pin_facet { class, key }` | `user_state = Pinned`. Lockeia `Active` independente do stability score. |
 | `learning.unpin_facet { class, key }` | `user_state = Auto`. |
-| `learning.forget_facet { class, key }` | `user_state = Forgotten`. Lockeia `Dropped`, bloqueia re-promoção. |
+| `learning.forget_facet { class, key }` | `user_state = Forgotten`. Lockeia `Dropped`, bloqueia re-promoçêo. |
 | `learning.reset_cache {}` | Limpa todas as rows `Auto`; preserva `Pinned`. Próximo rebuild repopula do substrate. |
 | `learning.rebuild_cache {}` | Trigger manual para o rebuild de stability. |
 | `learning.cache_stats {}` | `{ total, active, provisional, candidate, dropped, by_class }`. |
@@ -296,7 +296,7 @@ O agent em si age como uma surface user-control conversacional: questionado "o q
 
 ---
 
-## Configuração
+## Configuraçêo
 
 `LearningConfig` em `src/openhuman/config/schema/learning.rs`:
 
@@ -316,15 +316,15 @@ pub struct LearningConfig {
 }
 ```
 
-A emissão de facet do lado summarizer é gateada por `LlmSummariserConfig::structured_facet_extraction` (default `true`), para que deployments de produção possam desabilitar extração estruturada independentemente do resto do learning subsystem.
+A emissêo de facet do lado summarizer é gateada por `LlmSummariserConfig::structured_facet_extraction` (default `true`), para que deployments de produçêo possam desabilitar extraçêo estruturada independentemente do resto do learning subsystem.
 
 ---
 
 ## Observabilidade
 
-`DomainEvent::CacheRebuilt { added, evicted, kept, total_size, rebuilt_at }` é publicado após todo rebuild bem-sucedido. Subscribers podem wire métricas de personalização — por exemplo, facet-in-prompt × positive-acceptance rate — para satisfazer o critério "measurable personalization improvements" do #566.
+`DomainEvent::CacheRebuilt { added, evicted, kept, total_size, rebuilt_at }` é publicado após todo rebuild bem-sucedido. Subscribers podem wire métricas de personalizaçêo — por exemplo, facet-in-prompt × positive-acceptance rate — para satisfazer o critério "measurable personalization improvements" do #566.
 
-`learning.cache_stats` retorna o breakdown por state e class para inspeção ad-hoc.
+`learning.cache_stats` retorna o breakdown por state e class para inspeçêo ad-hoc.
 
 Prefixos de tracing usados pelos novos flows (filtre seu log stream com estes):
 
@@ -336,7 +336,7 @@ Prefixos de tracing usados pelos novos flows (filtre seu log stream com estes):
 - `[learning::cache]`
 - `[learning::profile_md]`
 - `[archivist]` (path chat-into-tree)
-- `[memory::tree::ingest]` (emissão `DocumentCanonicalized`)
+- `[memory::tree::ingest]` (emissêo `DocumentCanonicalized`)
 
 ---
 
@@ -347,7 +347,7 @@ Unit tests vivem ao lado dos seus módulos (siblings `*_tests.rs`; consistente c
 - Push candidates → `stability_detector.rebuild()` → event `CacheRebuilt` esperado publicado
 - `ProfileMdRenderer` escreve os managed blocks esperados em `PROFILE.md`
 - `learning.pin_facet` mantém uma entry `Active` apesar de evidência fraca
-- `learning.forget_facet` remove uma entry de `PROFILE.md` e bloqueia re-promoção
+- `learning.forget_facet` remove uma entry de `PROFILE.md` e bloqueia re-promoçêo
 - `learning.list_facets` retorna o shape esperado e filtro de class
 
 Rode suites alvo:
@@ -367,4 +367,4 @@ cargo test --manifest-path Cargo.toml --test learning_phase4_integration_test
 - **Cross-corpus topic stitching** — uma vez que chat-as-tree-source tenha acumulado, surface unified hot topics de volta ao prompt como hints contextuais ao lado do cache.
 - **Per-channel persona facets** — tooling e style diferem por channel; split quando sinais divergirem meaningfully (ex.: mais terse em Slack DMs, mais estruturado em email).
 - **Tool-suggestion telemetry** — distinta das stats de failure existentes; precisa de novos events `ToolSuggestionAccepted`/`ToolSuggestionRejected` antes que consiga produzir sinal limpo de veto.
-- **Soft user confirmation em PROFILE.md** — renderizar rows `Provisional` sob um sub-heading mais discreto para que o usuário possa promovê-las editando sem esperar a acumulação.
+- **Soft user confirmation em PROFILE.md** — renderizar rows `Provisional` sob um sub-heading mais discreto para que o usuário possa promovê-las editando sem esperar a acumulaçêo.

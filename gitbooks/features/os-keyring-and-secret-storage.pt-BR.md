@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [os-keyring-and-secret-storage.md](os-keyring-and-secret-storage.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [os-keyring-and-secret-storage.md](os-keyring-and-secret-storage.md)
 
 ---
 icon: key
@@ -14,7 +14,7 @@ Em builds desktop, isso significa:
 * **Windows:** Credential Manager
 * **Linux:** Secret Service / libsecret
 
-Esta é a raiz de trust para material de secret local. OpenHuman não depende de um arquivo `.env` plaintext nem de um arquivo de config local plaintext para credenciais de usuário.
+Esta é a raiz de trust para material de secret local. OpenHuman nêo depende de um arquivo `.env` plaintext nem de um arquivo de config local plaintext para credenciais de usuário.
 
 ***
 
@@ -29,14 +29,14 @@ Quando uma feature precisa de um slot de credencial local, OpenHuman armazena no
 Exemplos incluem:
 
 * API keys de provider armazenadas localmente
-* tokens de sessão e bearer que devem permanecer on-device
+* tokens de sessêo e bearer que devem permanecer on-device
 * material de secret de wallet onde aplicável
 
-Estas entries têm escopo sob o próprio namespace de key do OpenHuman para não colidirem com apps não relacionados.
+Estas entries têm escopo sob o próprio namespace de key do OpenHuman para nêo colidirem com apps nêo relacionados.
 
 ### 2. A master encryption key
 
-Alguns valores sensíveis ainda precisam viver **dentro de arquivos locais** porque a config da aplicação em si é baseada em arquivo.
+Alguns valores sensíveis ainda precisam viver **dentro de arquivos locais** porque a config da aplicaçêo em si é baseada em arquivo.
 
 OpenHuman lida com isso dividindo o storage em dois:
 
@@ -57,7 +57,7 @@ Isso cobre secrets locais como:
 * channel e webhook secrets armazenados em config local
 * outros settings de secret persistidos localmente exigidos por features desktop
 
-O formato de encryption é authenticated, então OpenHuman pode detectar tampering em vez de aceitar silenciosamente ciphertext modificado.
+O formato de encryption é authenticated, entêo OpenHuman pode detectar tampering em vez de aceitar silenciosamente ciphertext modificado.
 
 Na prática, o modelo de segurança é:
 
@@ -69,15 +69,15 @@ Na prática, o modelo de segurança é:
 
 ## Por que isso é melhor que config plaintext
 
-Se sua máquina tem backup de workspace local, pasta de sync ou support bundle, secrets em plaintext em arquivos de config são uma vulnerabilidade.
+Se sua máquina tem backup de workspace local, pasta de sync ou support bundle, secrets em plaintext em arquivos de config sêo uma vulnerabilidade.
 
-Usar o OS keyring como root secret store dá ao OpenHuman uma divisão mais segura:
+Usar o OS keyring como root secret store dá ao OpenHuman uma divisêo mais segura:
 
 * arquivos de config podem ser copiados sem expor credenciais cruas
-* inspeção acidental de log ou arquivo é menos provável de revelar secrets
+* inspeçêo acidental de log ou arquivo é menos provável de revelar secrets
 * a decryption key é delegada ao credential system da plataforma em vez de um arquivo plaintext gerenciado pelo app
 
-Isto não substitui full-disk encryption nem segurança de conta de SO. É uma maneira mais estreita e forte de lidar com secrets de aplicação.
+Isto nêo substitui full-disk encryption nem segurança de conta de SO. É uma maneira mais estreita e forte de lidar com secrets de aplicaçêo.
 
 ***
 
@@ -87,7 +87,7 @@ Nem todo secret segue o mesmo path.
 
 ### Integrações gerenciadas
 
-Para o fluxo default de integração gerenciada, tokens OAuth de terceiros são gerenciados pelo backend OpenHuman. Seu app local **não** precisa persistir esses tokens de provider em plaintext na sua máquina.
+Para o fluxo default de integraçêo gerenciada, tokens OAuth de terceiros sêo gerenciados pelo backend OpenHuman. Seu app local **nêo** precisa persistir esses tokens de provider em plaintext na sua máquina.
 
 ### Credenciais BYO locais
 
@@ -95,11 +95,11 @@ Quando você escolhe um path bring-your-own-key ou direct-mode, OpenHuman trata 
 
 ***
 
-## Migração de instalações antigas
+## Migraçêo de instalações antigas
 
 Versões mais antigas podiam manter material de encryption local em formato baseado em arquivo.
 
-Builds desktop atuais migram esse material para o OS keyring e mantêm os payloads encriptados em disco. O objetivo é mover o root secret para fora de arquivos comuns e para o credential store da plataforma, sem exigir que usuários reentrem cada secret à mão.
+Builds desktop atuais migram esse material para o OS keyring e mantêm os payloads encriptados em disco. O objetivo é mover o root secret para fora de arquivos comuns e para o credential store da plataforma, sem exigir que usuários reentrem cada secret à mêo.
 
 ***
 
@@ -107,7 +107,7 @@ Builds desktop atuais migram esse material para o OS keyring e mantêm os payloa
 
 Esta página descreve **desktop** OpenHuman: o app Tauri em macOS, Windows e Linux.
 
-Em ambientes de development e test, o repositório pode usar overrides específicos de test para que runs automatizados não dependam de um keychain interativo do SO. Isso é uma conveniência de developer, não o modelo de segurança desktop do usuário final.
+Em ambientes de development e test, o repositório pode usar overrides específicos de test para que runs automatizados nêo dependam de um keychain interativo do SO. Isso é uma conveniência de developer, nêo o modelo de segurança desktop do usuário final.
 
 ***
 

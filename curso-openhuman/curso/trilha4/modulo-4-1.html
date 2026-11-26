@@ -63,7 +63,7 @@
           <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Domínios</span></a>
           <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicas Avançadas</span></a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Operação</span></a>
+          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Operaçêo</span></a>
           <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Maestria</span></a>
           <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
             <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -107,12 +107,12 @@
       <p class="text-neutral-300 mb-6 leading-relaxed">Toda funcionalidade do OpenHuman que precisa ser chamada de fora — do React, do CLI, de testes — passa por <strong class="text-amber-400">controllers</strong>. A regra é simples e única: cada domínio em <code>src/openhuman/&lt;dom&gt;/</code> declara handlers em <code>rpc.rs</code> e expõe metadados em <code>schemas.rs</code>, registrados num registry central wired em <code>src/core/all.rs</code>.</p>
 
       <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">⚡</span> Por que registry, não match gigante</h3>
-        <p class="text-neutral-300 mb-4">Antigamente <code>src/core/jsonrpc.rs</code> tinha um <code>match method { ... }</code> com todos os domínios. Crescia O(n) por feature, gerava merge conflicts, e impedia geração automática de tipos. O controller registry trocou isso por <em>data-driven dispatch</em>.</p>
+        <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">⚡</span> Por que registry, nêo match gigante</h3>
+        <p class="text-neutral-300 mb-4">Antigamente <code>src/core/jsonrpc.rs</code> tinha um <code>match method { ... }</code> com todos os domínios. Crescia O(n) por feature, gerava merge conflicts, e impedia geraçêo automática de tipos. O controller registry trocou isso por <em>data-driven dispatch</em>.</p>
         <ul class="space-y-2 text-neutral-300">
           <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>Adicionar método: tocar 2 arquivos do domínio, zero linha no transport.</span></li>
           <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>CLI e JSON-RPC compartilham 100% do dispatch — sem desync.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>Schemas servem para validação, autocomplete e documentação.</span></li>
+          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>Schemas servem para validaçêo, autocomplete e documentaçêo.</span></li>
         </ul>
       </div>
 
@@ -166,11 +166,11 @@ pub async fn create_job(params: CreateJobParams) -> RpcOutcome&lt;Job&gt; {
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Retornar <code>RpcOutcome::Err</code> com mensagem útil para o usuário</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mapear <code>?</code> do Rust para <code>RpcError</code> via <code>From</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Logar o erro original (verbose) antes de devolver versão sanitizada</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Logar o erro original (verbose) antes de devolver versêo sanitizada</span></li>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NÃO fazer</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>panic!()</code> dentro de handler — derruba o tokio task</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Devolver <code>Result&lt;Value, String&gt;</code> ad-hoc</span></li>
@@ -183,7 +183,7 @@ pub async fn create_job(params: CreateJobParams) -> RpcOutcome&lt;Job&gt; {
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Ok/Err uniforme</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Serializável JSON</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Erro tipado</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Propagação até o renderer</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Propagaçêo até o renderer</div></div>
       </div>
     </section>
 
@@ -193,7 +193,7 @@ pub async fn create_job(params: CreateJobParams) -> RpcOutcome&lt;Job&gt; {
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span>
         <h2 class="text-2xl font-bold">📋 Schemas e registro</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O <code>schemas.rs</code> de cada domínio é onde os metadados viram código. <code>ControllerSchema</code> descreve nome, descrição e campos do método; <code>RegisteredController</code> junta schema com handler. O resultado: o transport não precisa saber NADA sobre o domínio.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O <code>schemas.rs</code> de cada domínio é onde os metadados viram código. <code>ControllerSchema</code> descreve nome, descriçêo e campos do método; <code>RegisteredController</code> junta schema com handler. O resultado: o transport nêo precisa saber NADA sobre o domínio.</p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
         <h3 class="text-lg font-semibold mb-3 text-neutral-100">Esqueleto do schemas.rs</h3>
@@ -222,7 +222,7 @@ fn handle_create_job(params: Map&lt;String, Value&gt;) -> ControllerFuture {
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">Naming convention é rígida: <code>openhuman.&lt;namespace&gt;_&lt;function&gt;</code>. Underscore separa namespace de função; ponto separa app de método. Errar isso quebra <code>autocomplete</code> e a busca em <code>about_app</code>.</p>
+        <p class="text-neutral-300">Naming convention é rígida: <code>openhuman.&lt;namespace&gt;_&lt;function&gt;</code>. Underscore separa namespace de funçêo; ponto separa app de método. Errar isso quebra <code>autocomplete</code> e a busca em <code>about_app</code>.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -237,9 +237,9 @@ fn handle_create_job(params: Map&lt;String, Value&gt;) -> ControllerFuture {
     <section id="topico-4" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">🌉 core_rpc_relay — por que invoke e não fetch</h2>
+        <h2 class="text-2xl font-bold">🌉 core_rpc_relay — por que invoke e nêo fetch</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O core escuta em <code>http://127.0.0.1:&lt;port&gt;/rpc</code> com bearer auth. Você poderia usar <code>fetch()</code> direto do React — e vai funcionar em dev. Mas em produção, com headers customizados (Authorization), o browser dispara <strong class="text-red-400">CORS preflight (OPTIONS)</strong> antes da chamada real. Isso quebra silenciosamente.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O core escuta em <code>http://127.0.0.1:&lt;port&gt;/rpc</code> com bearer auth. Você poderia usar <code>fetch()</code> direto do React — e vai funcionar em dev. Mas em produçêo, com headers customizados (Authorization), o browser dispara <strong class="text-red-400">CORS preflight (OPTIONS)</strong> antes da chamada real. Isso quebra silenciosamente.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
@@ -270,7 +270,7 @@ const result = await invoke(<span class="text-emerald-400">'core_rpc_relay'</spa
         <h3 class="text-lg font-semibold mb-3 text-neutral-100">Por que IPC nativo é melhor</h3>
         <ul class="space-y-2 text-neutral-300">
           <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Token <code>OPENHUMAN_CORE_TOKEN</code> nunca aparece em devtools network panel.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Tauri injeta a porta do core em runtime — frontend não precisa adivinhar.</span></li>
+          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Tauri injeta a porta do core em runtime — frontend nêo precisa adivinhar.</span></li>
           <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Sem preflight, sem CORS, sem MIME games.</span></li>
           <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span><code>coreRpcClient</code> embrulha tudo isso — você nunca chama <code>core_rpc_relay</code> direto.</span></li>
         </ul>
@@ -351,11 +351,11 @@ const result = await invoke(<span class="text-emerald-400">'core_rpc_relay'</spa
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span>
         <h2 class="text-2xl font-bold">🎯 NativeRegistry — request/response tipado interno</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Tem casos em que dois módulos precisam conversar <strong class="text-amber-400">1-pra-1, in-process, com handles vivos</strong>: passar um <code>mpsc::Sender</code>, um <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>, um <code>oneshot::Sender</code>. JSON-RPC não serve — esses tipos não são <code>Serialize</code>. Para isso existe o <code>NativeRegistry</code>.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Tem casos em que dois módulos precisam conversar <strong class="text-amber-400">1-pra-1, in-process, com handles vivos</strong>: passar um <code>mpsc::Sender</code>, um <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>, um <code>oneshot::Sender</code>. JSON-RPC nêo serve — esses tipos nêo sêo <code>Serialize</code>. Para isso existe o <code>NativeRegistry</code>.</p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Padrão de uso</h3>
-        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-neutral-500">// 1. Define request/response no domínio. Send + 'static, NÃO Serialize.</span>
+        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Padrêo de uso</h3>
+        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-neutral-500">// 1. Define request/response no domínio. Send + 'static, NêO Serialize.</span>
 pub <span class="text-amber-400">struct</span> StartScannerReq {
     pub account_id: String,
     pub events_tx: mpsc::Sender&lt;ScanEvent&gt;,
@@ -380,27 +380,27 @@ register_native_global(
           <h4 class="font-bold text-emerald-400 mb-4">✓ Use NativeRegistry quando</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Precisa passar canais Tokio entre domínios</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Trabalho é estritamente interno (não exposto ao renderer)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Trabalho é estritamente interno (nêo exposto ao renderer)</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quer testes plugáveis (sobrescrever método)</span></li>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ NÃO use quando</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ NêO use quando</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quer expor ao TypeScript — use controller registry</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Muitos subscribers escutando — use event bus broadcast</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quer durabilidade ou retry — não tem fila persistente</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quer durabilidade ou retry — nêo tem fila persistente</span></li>
           </ul>
         </div>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🧪</span> Tip: override em testes</h3>
-        <p class="text-neutral-300">Re-registrar o mesmo método via <code>register_native_global</code> substitui o handler antigo. É como você mocka dependências de um domínio em testes sem mexer no código de produção. Para isolamento total, construa um <code>NativeRegistry::new()</code> fresco.</p>
+        <p class="text-neutral-300">Re-registrar o mesmo método via <code>register_native_global</code> substitui o handler antigo. É como você mocka dependências de um domínio em testes sem mexer no código de produçêo. Para isolamento total, construa um <code>NativeRegistry::new()</code> fresco.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Zero serialização</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Zero serializaçêo</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Send + 'static</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Keyed por method string</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">NativeRequestError</div></div>
@@ -414,7 +414,7 @@ register_native_global(
         <div class="space-y-4 mb-8">
           <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Controller pattern</strong><span class="text-neutral-400"> — rpc.rs + schemas.rs por domínio, wire em src/core/all.rs.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">RpcOutcome&lt;T&gt;</strong><span class="text-neutral-400"> — Ok/Err uniforme, sempre serializável.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Schemas declarativos</strong><span class="text-neutral-400"> — transport não toca em domínio.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Schemas declarativos</strong><span class="text-neutral-400"> — transport nêo toca em domínio.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">core_rpc_relay</strong><span class="text-neutral-400"> — invoke contorna CORS preflight.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Event bus</strong><span class="text-neutral-400"> — pub/sub tipado, broadcast desacoplado.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">NativeRegistry</strong><span class="text-neutral-400"> — 1-pra-1 interno com canais e Arcs.</span></div></div>

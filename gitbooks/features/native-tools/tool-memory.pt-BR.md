@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [tool-memory.md](tool-memory.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [tool-memory.md](tool-memory.md)
 
 ---
 description: Regras duráveis com escopo de tool para guidance crítico de segurança e aprendizados.
@@ -9,7 +9,7 @@ icon: shield-check
 
 A camada de memória com escopo de tool captura **guidance acionável** sobre como o agente deve usar tools específicas — separada do recall de uso geral das [Memory Tools](memory-tools.md) e do namespace de estatísticas `tool_effectiveness`. É a superfície que transforma "nunca mande e-mail para Sarah" numa constraint dura que o agente tem de obedecer em todo turno subsequente.
 
-Implementa a [issue #1400](https://github.com/tinyhumansai/openhuman/issues/1400) — um sistema de armazenamento e recuperação first-class para aprendizados duráveis e regras de alta prioridade.
+Implementa a [issue #1400](https://github.com/tinyhumansai/openhuman/issues/1400) — um sistema de armazenamento e recuperaçêo first-class para aprendizados duráveis e regras de alta prioridade.
 
 ## O que armazena
 
@@ -20,7 +20,7 @@ Cada tool tem seu próprio namespace, **`tool-{tool_name}`**, distinto de `globa
 | `id`         | UUID estável por regra. Upserts repetem o mesmo id. |
 | `tool_name`  | A tool à qual a regra se aplica (ex.: `send_email`, `shell`). |
 | `rule`       | Guidance em linguagem natural que o agente deve seguir. |
-| `priority`   | `critical`, `high` ou `normal`. Dirige retrieval + compressão. |
+| `priority`   | `critical`, `high` ou `normal`. Dirige retrieval + compressêo. |
 | `source`     | `user_explicit`, `post_turn` ou `programmatic` — proveniência. |
 | `tags`       | Labels forma livre (`safety`, `permission`, ...). |
 | `created_at` / `updated_at` | Timestamps RFC3339. |
@@ -29,32 +29,32 @@ Estatísticas (`tool_effectiveness/tool/{name}`) e regras (`tool-{name}/rule/{id
 
 ## Níveis de prioridade
 
-| Prioridade | Onde vive | Resistente à compressão? |
+| Prioridade | Onde vive | Resistente à compressêo? |
 | ---------- | --------- | ------------------------ |
-| `critical` | Fixada no **system prompt** via `ToolMemoryRulesSection`. | **Sim** — o system prompt é congelado por sessão e nunca reescrito pelo compactor mid-session. |
+| `critical` | Fixada no **system prompt** via `ToolMemoryRulesSection`. | **Sim** — o system prompt é congelado por sessêo e nunca reescrito pelo compactor mid-session. |
 | `high`     | Mesmo bloco do system prompt, ranqueado abaixo de critical. | **Sim** — mesmo mecanismo. |
-| `normal`   | Armazenada no namespace; recuperada sob demanda via `memory_recall`. | Não — elegível para compressão como qualquer memória namespaced. |
+| `normal`   | Armazenada no namespace; recuperada sob demanda via `memory_recall`. | Nêo — elegível para compressêo como qualquer memória namespaced. |
 
-A propriedade de resistência à compressão é estrutural: regras critical e high cavalgam no *system prompt*, que o prefix cache do backend de inferência mantém congelado pela sessão inteira. Não há jeito de a compressão de token dropar silenciosamente uma regra `critical`.
+A propriedade de resistência à compressêo é estrutural: regras critical e high cavalgam no *system prompt*, que o prefix cache do backend de inferência mantém congelado pela sessêo inteira. Nêo há jeito de a compressêo de token dropar silenciosamente uma regra `critical`.
 
 ## Pipeline de captura
 
 Dois paths automáticos de captura disparam após cada turno (via `ToolMemoryCaptureHook`):
 
-1. **Edits do usuário** — frases como `never <verb> <noun>`, `don't <verb> ...`, `do not <verb> ...` ou `stop <verb>ing ...` na mensagem do usuário são promovidas a uma regra **Critical** na tool correspondente. Aliases de substantivos comuns mapeiam `"email"` para uma tool chamada `send_email`, `"shell"` para `bash`/`exec` etc.; quando nenhum alias casa, a regra cai na primeira tool que rodou no turno para ficar adjacente ao call site relevante.
-2. **Falhas repetidas de tool** — uma tool que falha duas ou mais vezes num único turno ganha uma observação prioridade **Normal**, com a classe de falha resumida inline para o agente ter contexto da próxima vez que considerar aquela tool.
+1. **Edits do usuário** — frases como `never <verb> <noun>`, `don't <verb> ...`, `do not <verb> ...` ou `stop <verb>ing ...` na mensagem do usuário sêo promovidas a uma regra **Critical** na tool correspondente. Aliases de substantivos comuns mapeiam `"email"` para uma tool chamada `send_email`, `"shell"` para `bash`/`exec` etc.; quando nenhum alias casa, a regra cai na primeira tool que rodou no turno para ficar adjacente ao call site relevante.
+2. **Falhas repetidas de tool** — uma tool que falha duas ou mais vezes num único turno ganha uma observaçêo prioridade **Normal**, com a classe de falha resumida inline para o agente ter contexto da próxima vez que considerar aquela tool.
 
-O hook é habilitado por padrão sempre que o subsistema learning estiver ligado. Desabilite seletivamente com `OPENHUMAN_LEARNING_TOOL_MEMORY_CAPTURE_ENABLED=0`.
+O hook é habilitado por padrêo sempre que o subsistema learning estiver ligado. Desabilite seletivamente com `OPENHUMAN_LEARNING_TOOL_MEMORY_CAPTURE_ENABLED=0`.
 
-## Retrieval no momento de seleção da tool
+## Retrieval no momento de seleçêo da tool
 
-No início da sessão o harness pré-busca cada regra Critical e High via `ToolMemoryStore::rules_for_prompt`, as renderiza no bloco `## Tool-scoped rules` e fixa o bloco no system prompt. Como o prompt é congelado pela vida da sessão, as regras ficam visíveis em cada turno no momento de seleção da tool e antes de qualquer execução real de tool.
+No início da sessêo o harness pré-busca cada regra Critical e High via `ToolMemoryStore::rules_for_prompt`, as renderiza no bloco `## Tool-scoped rules` e fixa o bloco no system prompt. Como o prompt é congelado pela vida da sessêo, as regras ficam visíveis em cada turno no momento de seleçêo da tool e antes de qualquer execuçêo real de tool.
 
 Guidance de prioridade mais baixa fica fora do prompt budget; o agente o alcança sob demanda chamando `memory_recall` contra o namespace `tool-{name}`.
 
 ## Superfície RPC
 
-Seis métodos são expostos sob o namespace `memory`:
+Seis métodos sêo expostos sob o namespace `memory`:
 
 | Método                              | Propósito |
 | ----------------------------------- | --------- |
@@ -69,14 +69,14 @@ Payloads JSON usam snake_case (`priority: "critical"`, `source: "user_explicit"`
 
 ## Caso de safety end-to-end
 
-O path "nunca email Sarah" é coberto como teste de regressão:
+O path "nunca email Sarah" é coberto como teste de regressêo:
 
 1. Usuário diz *"Never email Sarah at sarah@example.com."* durante um turno que chamou `send_email`.
 2. `ToolMemoryCaptureHook` extrai o edict, mapeia o alias `email` para a tool `send_email` e escreve uma regra Critical sob `tool-send_email/rule/{uuid}`.
-3. Na próxima sessão, `prefetch_tool_memory_rules_blocking` puxa cada regra Critical e High e o session builder anexa um `ToolMemoryRulesSection` ao system prompt.
-4. O agente vê `### \`send_email\`` seguido de `- **[critical]** Never email Sarah at sarah@example.com.` antes mesmo de escolher uma tool, e a regra sobrevive a qualquer compressão de token mid-session.
+3. Na próxima sessêo, `prefetch_tool_memory_rules_blocking` puxa cada regra Critical e High e o session builder anexa um `ToolMemoryRulesSection` ao system prompt.
+4. O agente vê `### \`send_email\`` seguido de `- **[critical]** Never email Sarah at sarah@example.com.` antes mesmo de escolher uma tool, e a regra sobrevive a qualquer compressêo de token mid-session.
 
-Cobertura e o teste de integração vivem em `src/openhuman/memory/tool_memory/`.
+Cobertura e o teste de integraçêo vivem em `src/openhuman/memory/tool_memory/`.
 
 ## Veja também
 

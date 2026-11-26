@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 2.2: Variáveis e configuração | OpenHuman Mastery</title>
+  <title>Módulo 2.2: Variáveis e configuraçêo | OpenHuman Mastery</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
@@ -67,7 +67,7 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Arquitetura</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Domínios</span></a>
           <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Testes</span></a>
@@ -92,7 +92,7 @@
   <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.2</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">⚙️ Variáveis e configuração</h1>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4">⚙️ Variáveis e configuraçêo</h1>
       <p class="text-lg text-neutral-400 max-w-3xl">Dois <code>.env</code>, um <code>config.ts</code>, um TOML do core e um bearer token. Quem lê o quê e por quê.</p>
       <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
@@ -109,11 +109,11 @@
     <section id="topico-1" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">🗂️ Arquitetura de configuração</h2>
+        <h2 class="text-2xl font-bold">🗂️ Arquitetura de configuraçêo</h2>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        OpenHuman tem <strong class="text-blue-400">três camadas</strong> de configuração, cada uma com escopo, formato e consumidor distintos. Misturá-las é o erro #1 de onboarding.
+        OpenHuman tem <strong class="text-blue-400">três camadas</strong> de configuraçêo, cada uma com escopo, formato e consumidor distintos. Misturá-las é o erro #1 de onboarding.
       </p>
 
       <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
@@ -158,7 +158,7 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        O <code>.env</code> raiz cobre tudo que <strong class="text-blue-400">não é browser</strong>: Rust core, Tauri shell, scripts de teste, ferramentas auxiliares. Comece copiando o template.
+        O <code>.env</code> raiz cobre tudo que <strong class="text-blue-400">nêo é browser</strong>: Rust core, Tauri shell, scripts de teste, ferramentas auxiliares. Comece copiando o template.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -166,7 +166,7 @@
         <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># Da raiz do repo
 cp .env.example .env
 
-# Carregar para sua sessão shell
+# Carregar para sua sessêo shell
 source scripts/load-dotenv.sh
 
 # Conferir variáveis exportadas
@@ -200,8 +200,8 @@ OPENHUMAN_CORE_RUN_MODE=child
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Tags [required] vs [optional]</h4><p class="text-sm text-neutral-300">Cada linha indica se é obrigatória. <code>[optional]</code> com comentário mostra o default.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Quando exportar manualmente</h4><p class="text-sm text-neutral-300">Para rodar <code>openhuman-core serve</code> direto, cargo tests fora dos scripts, ou debug de scripts <code>src/bin/</code>.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">load-dotenv.sh é idempotente</h4><p class="text-sm text-neutral-300">Pode rodar várias vezes na mesma sessão. <code>pnpm dev:app</code> já roda automático.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Não commitar</h4><p class="text-sm text-neutral-300"><code>.env</code> está no <code>.gitignore</code>. Só <code>.env.example</code> vai pro repo.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">load-dotenv.sh é idempotente</h4><p class="text-sm text-neutral-300">Pode rodar várias vezes na mesma sessêo. <code>pnpm dev:app</code> já roda automático.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Nêo commitar</h4><p class="text-sm text-neutral-300"><code>.env</code> está no <code>.gitignore</code>. Só <code>.env.example</code> vai pro repo.</p></div>
       </div>
     </section>
 
@@ -209,11 +209,11 @@ OPENHUMAN_CORE_RUN_MODE=child
     <section id="topico-3" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">🌐 <code>app/.env.local</code> e a convenção <code>VITE_*</code></h2>
+        <h2 class="text-2xl font-bold">🌐 <code>app/.env.local</code> e a convençêo <code>VITE_*</code></h2>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Vite expõe ao browser <strong class="text-blue-400">apenas</strong> vars com prefixo <code>VITE_</code>. É proteção de segurança — sem o prefixo, valores ficam no servidor de dev e nunca aparecem no bundle.
+        Vite expõe ao browser <strong class="text-blue-400">apenas</strong> vars com prefixo <code>VITE_</code>. É proteçêo de segurança — sem o prefixo, valores ficam no servidor de dev e nunca aparecem no bundle.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -261,7 +261,7 @@ VITE_SKILLS_GITHUB_REPO=tinyhumansai/openhuman-skills
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2">Web preview / Storybook</h4>
             <p class="text-sm text-neutral-400 mb-3">Sem Tauri = sem core.</p>
-            <p class="text-neutral-300 text-sm">Nesse contexto <code>VITE_BACKEND_URL</code> importa, porque não há handshake do core para resolver <code>api_url</code>.</p>
+            <p class="text-neutral-300 text-sm">Nesse contexto <code>VITE_BACKEND_URL</code> importa, porque nêo há handshake do core para resolver <code>api_url</code>.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -288,7 +288,7 @@ VITE_SKILLS_GITHUB_REPO=tinyhumansai/openhuman-skills
 
       <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Regra dura</h3>
-        <p class="text-neutral-300 mb-3">Citação direta do <code>CLAUDE.md</code>:</p>
+        <p class="text-neutral-300 mb-3">Citaçêo direta do <code>CLAUDE.md</code>:</p>
         <blockquote class="border-l-4 border-blue-500/50 pl-4 italic text-neutral-300">
           "Frontend config is centralized in <code>app/src/utils/config.ts</code>. Read <code>VITE_*</code> there and re-export — never <code>import.meta.env</code> directly elsewhere."
         </blockquote>
@@ -303,7 +303,7 @@ import { CORE_RPC_URL } from '@/utils/config';
 fetch(`${CORE_RPC_URL}/rpc`, ...);</code></pre>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ NÃO fazer</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ NêO fazer</h4>
           <pre class="code-box text-xs text-neutral-300 bg-dark-900 rounded p-3 overflow-x-auto"><code>// algum-modulo.ts
 const url = import.meta.env
   .VITE_OPENHUMAN_CORE_RPC_URL;
@@ -314,13 +314,13 @@ fetch(`${url}/rpc`, ...);</code></pre>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por que isso importa</h3>
-        <p class="text-neutral-300">Quando o time precisar trocar precedência (ex: introduzir um terceiro source), basta editar <code>config.ts</code>. Sem essa regra, refatoração vira caça ao tesouro pelo repo inteiro.</p>
+        <p class="text-neutral-300">Quando o time precisar trocar precedência (ex: introduzir um terceiro source), basta editar <code>config.ts</code>. Sem essa regra, refatoraçêo vira caça ao tesouro pelo repo inteiro.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Tipagem</h4><p class="text-sm text-neutral-300">Exports tipados (<code>string</code>, <code>boolean</code>, etc.) — consumidores não fazem cast.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Defaults aqui</h4><p class="text-sm text-neutral-300">Fallback hardcoded fica em <code>config.ts</code>, não espalhado por componentes.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Testes</h4><p class="text-sm text-neutral-300">Vitest mocka <code>config.ts</code>, não <code>import.meta.env</code>. Isolamento melhor.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Tipagem</h4><p class="text-sm text-neutral-300">Exports tipados (<code>string</code>, <code>boolean</code>, etc.) — consumidores nêo fazem cast.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Defaults aqui</h4><p class="text-sm text-neutral-300">Fallback hardcoded fica em <code>config.ts</code>, nêo espalhado por componentes.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Testes</h4><p class="text-sm text-neutral-300">Vitest mocka <code>config.ts</code>, nêo <code>import.meta.env</code>. Isolamento melhor.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Persistência</h4><p class="text-sm text-neutral-300">Override de runtime (tela de login) gravado em <code>configPersistence.ts</code>.</p></div>
       </div>
     </section>
@@ -333,7 +333,7 @@ fetch(`${url}/rpc`, ...);</code></pre>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Três variáveis controlam a comunicação Tauri↔core e podem te quebrar de formas confusas. Vale dedicar tempo agora.
+        Três variáveis controlam a comunicaçêo Tauri↔core e podem te quebrar de formas confusas. Vale dedicar tempo agora.
       </p>
 
       <div class="space-y-6 mb-6">
@@ -360,7 +360,7 @@ openssl rand -hex 32</code></pre>
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2"><code>OPENHUMAN_CORE_REUSE_EXISTING=1</code></h4>
             <p class="text-sm text-neutral-400 mb-3">Anexa a core externo.</p>
-            <p class="text-neutral-300 text-sm">Em vez de o Tauri spawnar seu próprio core, ele conecta em um já rodando (debug harness, instância manual). Útil para inspeção sem reiniciar tudo.</p>
+            <p class="text-neutral-300 text-sm">Em vez de o Tauri spawnar seu próprio core, ele conecta em um já rodando (debug harness, instância manual). Útil para inspeçêo sem reiniciar tudo.</p>
           </div>
         </div>
       </div>
@@ -396,7 +396,7 @@ VITE_BACKEND_URL=https://staging-api.tinyhumans.ai</code></pre>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔬</span> O que muda</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
-          <li><strong>Workspace:</strong> <code>~/.openhuman-staging</code> (separado de produção)</li>
+          <li><strong>Workspace:</strong> <code>~/.openhuman-staging</code> (separado de produçêo)</li>
           <li><strong>Token standalone:</strong> <code>~/.openhuman-staging/core.token</code></li>
           <li><strong>Backend:</strong> aponta para <code>staging-api.tinyhumans.ai</code></li>
           <li><strong>Cobertura:</strong> testes manuais de features de backend sem tocar prod</li>
@@ -405,14 +405,14 @@ VITE_BACKEND_URL=https://staging-api.tinyhumans.ai</code></pre>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Quando usar</h3>
-        <p class="text-neutral-300">Sempre que tocar em endpoints novos do backend, autenticação, ou fluxos que afetam dados reais. Staging permite quebrar à vontade. Voltar a produção é só comentar o <code>OPENHUMAN_APP_ENV</code>.</p>
+        <p class="text-neutral-300">Sempre que tocar em endpoints novos do backend, autenticaçêo, ou fluxos que afetam dados reais. Staging permite quebrar à vontade. Voltar a produçêo é só comentar o <code>OPENHUMAN_APP_ENV</code>.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Workspaces separados</h4><p class="text-sm text-neutral-300">Pode rodar prod e staging em paralelo — caches, tokens e configs não colidem.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Mirror Vite obrigatório</h4><p class="text-sm text-neutral-300">Só setar no <code>.env</code> raiz não basta — o frontend precisa do <code>VITE_*</code> equivalente.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Dados de teste</h4><p class="text-sm text-neutral-300">Staging tem usuários e dados sintéticos. Não confunda com produção.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Reset rápido</h4><p class="text-sm text-neutral-300"><code>rm -rf ~/.openhuman-staging</code> volta ao estado de primeira execução.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Workspaces separados</h4><p class="text-sm text-neutral-300">Pode rodar prod e staging em paralelo — caches, tokens e configs nêo colidem.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Mirror Vite obrigatório</h4><p class="text-sm text-neutral-300">Só setar no <code>.env</code> raiz nêo basta — o frontend precisa do <code>VITE_*</code> equivalente.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Dados de teste</h4><p class="text-sm text-neutral-300">Staging tem usuários e dados sintéticos. Nêo confunda com produçêo.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Reset rápido</h4><p class="text-sm text-neutral-300"><code>rm -rf ~/.openhuman-staging</code> volta ao estado de primeira execuçêo.</p></div>
       </div>
     </section>
 
@@ -422,7 +422,7 @@ VITE_BACKEND_URL=https://staging-api.tinyhumans.ai</code></pre>
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📚</span> Resumo do módulo</h2>
         <div class="space-y-4 mb-8">
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Três camadas:</strong> <span class="text-neutral-400"><code>.env</code> raiz, <code>app/.env.local</code>, TOML do core</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Browser vê só VITE_*:</strong> <span class="text-neutral-400">prefixo é proteção, não estilo</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Browser vê só VITE_*:</strong> <span class="text-neutral-400">prefixo é proteçêo, nêo estilo</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">config.ts é única fonte:</strong> <span class="text-neutral-400">nunca import.meta.env solto</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">TOKEN, WORKSPACE, REUSE:</strong> <span class="text-neutral-400">3 vars críticas Tauri↔core</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Staging é workspace isolado:</strong> <span class="text-neutral-400"><code>~/.openhuman-staging</code> separado de prod</span></div></div>
@@ -430,7 +430,7 @@ VITE_BACKEND_URL=https://staging-api.tinyhumans.ai</code></pre>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
           <h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3>
-          <p class="text-neutral-300">2.3 - Primeira execução: <code>pnpm dev:app</code>, debug runners e mock API</p>
+          <p class="text-neutral-300">2.3 - Primeira execuçêo: <code>pnpm dev:app</code>, debug runners e mock API</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-4">
           <a href="modulo-2-1.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo anterior</a>

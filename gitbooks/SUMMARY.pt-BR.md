@@ -1,8 +1,8 @@
 # Sumário
 
-> 🇧🇷 Tradução pt-BR. Original em inglês: [SUMMARY.md](SUMMARY.md)
+> 🇧🇷 Traduçêo pt-BR. Original em inglês: [SUMMARY.md](SUMMARY.md)
 
-## Visão geral
+## Visêo geral
 
 * [Bem-vindo ao OpenHuman](README.md)
 * [Primeiros passos](overview/getting-started.md)
@@ -11,14 +11,14 @@
 ## Funcionalidades
 
 * [Mascote em Tempo Real](features/mascot/README.md)
-  * [Agentes de Reunião](features/mascot/meeting-agents.md)
+  * [Agentes de Reuniêo](features/mascot/meeting-agents.md)
 * [Memória Estilo Obsidian](features/obsidian-wiki/README.md)
   * [Memory Trees](features/obsidian-wiki/memory-tree.md)
   * [Backend agentmemory](features/obsidian-wiki/agentmemory-backend.md)
   * [Auto-fetch de Integrações](features/obsidian-wiki/auto-fetch.md)
 * [Integrações de Terceiros (118+)](features/integrations/README.md)
   * [Triggers](features/integrations/triggers.md)
-* [Compressão Inteligente de Tokens](features/token-compression.md)
+* [Compressêo Inteligente de Tokens](features/token-compression.md)
 * [Roteamento Automático de Modelos](features/model-routing/README.md)
   * [IA Local (opcional)](features/model-routing/local-ai.md)
 * [Ferramentas Disponíveis](features/native-tools/README.md)
@@ -31,7 +31,7 @@
   * [Ferramentas de Memória](features/native-tools/memory-tools.md)
   * [Memória Escopada por Ferramenta](features/native-tools/tool-memory.md)
   * [Integrações de Terceiros](features/native-tools/integrations.md)
-  * [Coordenação de Agentes](features/native-tools/agent-coordination.md)
+  * [Coordenaçêo de Agentes](features/native-tools/agent-coordination.md)
   * [Sistema & Utilitários](features/native-tools/system-and-utilities.md)
 * [Loop Subconsciente](features/subconscious.md)
 * [Privacidade & Segurança](features/privacy-and-security.md)
@@ -41,13 +41,13 @@
 
 ## Desenvolvendo
 
-* [Visão geral](developing/README.md)
+* [Visêo geral](developing/README.md)
 * [Getting Set Up](developing/getting-set-up.md)
 * [Compilando o Core Rust](developing/building-rust-core.md)
 * [Estratégia de Testes](developing/testing-strategy.md)
 * [Testes E2E](developing/e2e-testing.md)
 * [Política de Release](developing/release-policy.md)
-* [Integração Polymarket (v1 Read + Trading)](developing/integrations/polymarket.md)
+* [Integraçêo Polymarket (v1 Read + Trading)](developing/integrations/polymarket.md)
 * [Chromium Embedded Framework](developing/cef.md)
 * [Observabilidade do Agente](developing/agent-observability.md)
 * [Arquitetura](developing/architecture/README.md)

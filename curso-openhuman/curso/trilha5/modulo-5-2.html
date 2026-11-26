@@ -59,10 +59,10 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuição</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuiçêo</span></a>
           <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshooting</span></a>
           <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
             <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -108,7 +108,7 @@
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Cada nível pega <strong class="text-teal-400">uma classe diferente de bug</strong>. Confiar só em E2E é caro e lento;
-        confiar só em unit é cego para integração. Pirâmide tradicional, aplicada ao stack Rust + React + Tauri.
+        confiar só em unit é cego para integraçêo. Pirâmide tradicional, aplicada ao stack Rust + React + Tauri.
       </p>
 
       <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
@@ -131,7 +131,7 @@
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra de ouro</h3>
-        <p class="text-neutral-300 text-sm">Teste <strong>comportamento visível ao usuário</strong>, não implementação. Se o refactor não muda comportamento, o teste não deve quebrar. Se quebrou, ou o teste estava errado, ou o refactor mudou comportamento — em ambos os casos, decisão de produto.</p>
+        <p class="text-neutral-300 text-sm">Teste <strong>comportamento visível ao usuário</strong>, nêo implementaçêo. Se o refactor nêo muda comportamento, o teste nêo deve quebrar. Se quebrou, ou o teste estava errado, ou o refactor mudou comportamento — em ambos os casos, decisêo de produto.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -150,7 +150,7 @@
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Testes ficam <strong class="text-teal-400">ao lado do código</strong>, como <code>*.test.ts</code> / <code>*.test.tsx</code>.
-        Pastas <code>__tests__</code> separadas viram cemitério — co-localização força disciplina.
+        Pastas <code>__tests__</code> separadas viram cemitério — co-localizaçêo força disciplina.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto">
@@ -175,9 +175,9 @@ $ pnpm debug logs last --tail 100
         <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
           <h4 class="font-bold text-emerald-400 mb-4">✓ Bom teste Vitest</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Testa render + interação do usuário</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Testa render + interaçêo do usuário</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Usa helpers de <code>app/src/test/</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mocka <code>coreRpcClient</code>, não <code>fetch</code></span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mocka <code>coreRpcClient</code>, nêo <code>fetch</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Roda em &lt;100ms cada</span></li>
           </ul>
         </div>
@@ -233,7 +233,7 @@ GET  /__admin/requests   <span class="text-neutral-500"># lista requests recebid
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🔄</span> Padrão de uso em spec</h3>
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🔄</span> Padrêo de uso em spec</h3>
         <p class="text-neutral-300 text-sm mb-3">Antes de cada teste, faça <code>POST /__admin/reset</code> e configure o cenário via <code>/__admin/behavior</code>. Depois assertee usando <code>/__admin/requests</code> pra verificar que a UI chamou o que devia.</p>
         <p class="text-neutral-300 text-sm">Resultado: testes determinísticos, sem ordem dependente, sem flake por estado residual.</p>
       </div>
@@ -241,7 +241,7 @@ GET  /__admin/requests   <span class="text-neutral-500"># lista requests recebid
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Determinismo</div><div class="text-sm font-semibold text-teal-400">/__admin/reset</div></div>
         <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Falhas</div><div class="text-sm font-semibold text-teal-400">/__admin/behavior</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Asserção</div><div class="text-sm font-semibold text-teal-400">/__admin/requests</div></div>
+        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Asserçêo</div><div class="text-sm font-semibold text-teal-400">/__admin/requests</div></div>
         <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Único mock</div><div class="text-sm font-semibold text-teal-400">Sem drift</div></div>
       </div>
     </section>
@@ -253,7 +253,7 @@ GET  /__admin/requests   <span class="text-neutral-500"># lista requests recebid
         <h2 class="text-2xl font-bold">🌐 WDIO em dois sistemas</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        E2E roda contra o <strong class="text-teal-400">app empacotado</strong>, não contra dev server. CI usa Linux com
+        E2E roda contra o <strong class="text-teal-400">app empacotado</strong>, nêo contra dev server. CI usa Linux com
         <code>tauri-driver</code>; dev local em macOS usa Appium Mac2 sobre o <code>.app</code>. Os dois caminhos têm que
         funcionar antes do PR.
       </p>
@@ -296,8 +296,8 @@ $ pnpm debug e2e test/e2e/specs/cron-jobs-flow.spec.ts cron-jobs --verbose
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Cuidado</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
           <li>• <strong>Nunca</strong> use seletores raw <code>XCUIElementType*</code> — fragiliza demais. Use <code>element-helpers.ts</code>.</li>
-          <li>• Não asserte presença de elemento DOM — asserte <strong>outcome</strong> (texto na tela, request no mock).</li>
-          <li>• Cada spec recebe workspace temp limpo via <code>OPENHUMAN_WORKSPACE</code>; não vaze estado entre specs.</li>
+          <li>• Nêo asserte presença de elemento DOM — asserte <strong>outcome</strong> (texto na tela, request no mock).</li>
+          <li>• Cada spec recebe workspace temp limpo via <code>OPENHUMAN_WORKSPACE</code>; nêo vaze estado entre specs.</li>
         </ul>
       </div>
 
@@ -317,7 +317,7 @@ $ pnpm debug e2e test/e2e/specs/cron-jobs-flow.spec.ts cron-jobs --verbose
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         <code>tests/json_rpc_e2e.rs</code> é onde o <strong class="text-teal-400">contrato RPC vive</strong>. Rodando contra o
-        mock backend, você prova que a serialização, auth e shape do payload funcionam ponta a ponta — sem
+        mock backend, você prova que a serializaçêo, auth e shape do payload funcionam ponta a ponta — sem
         precisar de UI.
       </p>
 
@@ -340,7 +340,7 @@ $ pnpm debug rust json_rpc_e2e <span class="text-neutral-500"># filtrado</span>
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🧰</span> O que testar aqui</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
-          <li>• Cada método RPC novo: happy path + erros de validação</li>
+          <li>• Cada método RPC novo: happy path + erros de validaçêo</li>
           <li>• Auth: chamada sem bearer → 401</li>
           <li>• Shape: response casa com o que a UI vai parsear</li>
           <li>• Lifecycle: create → list → update → delete numa única sequência</li>
@@ -362,9 +362,9 @@ $ pnpm debug rust json_rpc_e2e <span class="text-neutral-500"># filtrado</span>
         <h2 class="text-2xl font-bold">📊 Coverage gate ≥80%</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Não é cobertura global — é cobertura nas <strong class="text-teal-400">linhas que você acabou de mudar</strong>.
+        Nêo é cobertura global — é cobertura nas <strong class="text-teal-400">linhas que você acabou de mudar</strong>.
         <code>diff-cover</code> roda no CI sobre o LCOV mergeado de Vitest + <code>cargo-llvm-cov</code> (core + Tauri shell).
-        Abaixo de 80%? PR não merge.
+        Abaixo de 80%? PR nêo merge.
       </p>
 
       <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">

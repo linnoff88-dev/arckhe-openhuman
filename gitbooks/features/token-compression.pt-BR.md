@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [token-compression.md](token-compression.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [token-compression.md](token-compression.md)
 
 ---
 description: >-
@@ -9,17 +9,17 @@ icon: file-zipper
 
 # Smart Token Compression
 
-Tokens de LLM são caros, e saída verbosa de tool é onde a maioria deles vai morrer. Um `git status` em um repo agitado, um log de `cargo build`, uma thread de 600 mensagens, um `docker ps -a` contra um cluster real — cada um pode inflar uma janela de contexto por quase nenhum ganho de informação.
+Tokens de LLM sêo caros, e saída verbosa de tool é onde a maioria deles vai morrer. Um `git status` em um repo agitado, um log de `cargo build`, uma thread de 600 mensagens, um `docker ps -a` contra um cluster real — cada um pode inflar uma janela de contexto por quase nenhum ganho de informaçêo.
 
-OpenHuman vem com **TokenJuice**, um port de [vincentkoc/tokenjuice](https://github.com/vincentkoc/tokenjuice) integrado diretamente no caminho de execução de tools. Antes que qualquer resultado de tool chegue ao modelo, TokenJuice passa a saída por um overlay de regras que tira o ruído e mantém o sinal.
+OpenHuman vem com **TokenJuice**, um port de [vincentkoc/tokenjuice](https://github.com/vincentkoc/tokenjuice) integrado diretamente no caminho de execuçêo de tools. Antes que qualquer resultado de tool chegue ao modelo, TokenJuice passa a saída por um overlay de regras que tira o ruído e mantém o sinal.
 
 ## Overlay de regras em três camadas
 
-Regras são JSON, e fazem merge nesta ordem, camadas posteriores sobrescrevem anteriores:
+Regras sêo JSON, e fazem merge nesta ordem, camadas posteriores sobrescrevem anteriores:
 
 <table><thead><tr><th width="134.41796875">Camada</th><th>Path</th><th>Propósito</th></tr></thead><tbody><tr><td><strong>Builtin</strong></td><td>enviada com o binário</td><td>defaults sensatos para git, npm, cargo, docker, kubectl, ls etc.</td></tr><tr><td><strong>User</strong></td><td><code>~/.config/tokenjuice/rules/</code></td><td>seus overrides pessoais, aplicam em todo projeto</td></tr><tr><td><strong>Project</strong></td><td><code>.tokenjuice/rules/</code></td><td>overrides específicos do repo, comitados, compartilhados com o time</td></tr></tbody></table>
 
-Cada regra nomeia um padrão de tool/command e uma estratégia de redução (truncate, dedup linhas, fold whitespace, drop regexes que casam, summarize seções, …). Novas regras são apenas arquivos JSON; sem recompilar.
+Cada regra nomeia um padrêo de tool/command e uma estratégia de reduçêo (truncate, dedup linhas, fold whitespace, drop regexes que casam, summarize seções, …). Novas regras sêo apenas arquivos JSON; sem recompilar.
 
 ## Por que isso importa para a memória
 
@@ -39,7 +39,7 @@ TokenJuice (classify → match rule → reduce)
 LLM context
 ```
 
-Implementação: `src/openhuman/tokenjuice/` (`classify.rs`, `reduce.rs`, `rules/compiler.rs`, `tool_integration.rs`).
+Implementaçêo: `src/openhuman/tokenjuice/` (`classify.rs`, `reduce.rs`, `rules/compiler.rs`, `tool_integration.rs`).
 
 ## Inspecionando e sobrescrevendo
 

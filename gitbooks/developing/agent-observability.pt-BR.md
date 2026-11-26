@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [agent-observability.md](agent-observability.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [agent-observability.md](agent-observability.md)
 
 ---
 description: Camada de artifact-capture que torna testes E2E debugáveis. Logs, traces, screenshots.
@@ -51,7 +51,7 @@ O script imprime o diretório de artifact resolvido no final.
 | WDIO hook | `app/test/wdio.conf.ts` (`afterTest`) | Sempre dumpa screenshot + source em qualquer teste falhando |
 | Spec canônica | `app/test/e2e/specs/agent-review.spec.ts` | Welcome → onboarding → privacy panel com checkpoints nomeados |
 | Wrapper script | `app/scripts/e2e-agent-review.sh` | Build + run + print artifact dir |
-| Selectors estáveis | `data-testid` em `OnboardingNextButton`, overlay `Onboarding` + skip button, `WelcomeStep`, `PrivacyPanel` | Âncoras de navegação confiáveis para agente |
+| Selectors estáveis | `data-testid` em `OnboardingNextButton`, overlay `Onboarding` + skip button, `WelcomeStep`, `PrivacyPanel` | Âncoras de navegaçêo confiáveis para agente |
 
 ## Overrides de ambiente
 
@@ -76,7 +76,7 @@ saveMockRequestLog('after-connect-click', getRequestLog());
 
 `captureCheckpoint` numera capturas para o run dir ler cronologicamente.
 `captureFailureArtifacts` está plugado em `wdio.conf.ts` e dispara
-automaticamente em qualquer teste falhando — specs não devem chamar diretamente.
+automaticamente em qualquer teste falhando — specs nêo devem chamar diretamente.
 
 ## O que está intencionalmente fora de escopo
 

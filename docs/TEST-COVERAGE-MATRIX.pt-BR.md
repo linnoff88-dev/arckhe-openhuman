@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [TEST-COVERAGE-MATRIX.md](TEST-COVERAGE-MATRIX.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [TEST-COVERAGE-MATRIX.md](TEST-COVERAGE-MATRIX.md)
 
 # Test Coverage Matrix
 
@@ -11,7 +11,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ✅     | Coberto — pelo menos um teste asserta o comportamento                       |
 | 🟡     | Parcial — tocado por um spec mais amplo, sem assertion dedicada             |
 | ❌     | Faltando — sem teste hoje                                                 |
-| 🚫     | Não driver-automatable — manual smoke (release-cut checklist, veja #971) |
+| 🚫     | Nêo driver-automatable — manual smoke (release-cut checklist, veja #971) |
 
 **Abreviações de camada**
 
@@ -34,7 +34,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ID    | Feature                      | Camada | Test path(s)                    | Status | Notas                                 |
 | ----- | ---------------------------- | ----- | ------------------------------- | ------ | ------------------------------------- |
 | 0.1.1 | Direct Download Access       | MS    | release-manual-smoke (veja #971) | 🚫     | DMG hosting + version landing page    |
-| 0.1.2 | Version Compatibility Check  | MS    | release-manual-smoke            | 🚫     | Driver não consegue assertar OS-version gates |
+| 0.1.2 | Version Compatibility Check  | MS    | release-manual-smoke            | 🚫     | Driver nêo consegue assertar OS-version gates |
 | 0.1.3 | Corrupted Installer Handling | MS    | release-manual-smoke            | 🚫     | DMG mutado validation; manual repro  |
 
 ### 0.2 Installation & Launch
@@ -44,7 +44,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | 0.2.1 | DMG Installation Flow           | MS    | release-manual-smoke | 🚫     | OS-level Finder drag                     |
 | 0.2.2 | Gatekeeper Validation           | MS    | release-manual-smoke | 🚫     | OS-level signature check                 |
 | 0.2.3 | Code Signing Verification       | MS    | release-manual-smoke | 🚫     | `codesign --verify` capture no checklist |
-| 0.2.4 | First Launch Permissions Prompt | MS    | release-manual-smoke | 🚫     | TCC prompts não driver-automatable       |
+| 0.2.4 | First Launch Permissions Prompt | MS    | release-manual-smoke | 🚫     | TCC prompts nêo driver-automatable       |
 
 ### 0.3 Updates & Reinstallation
 
@@ -74,7 +74,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ----- | -------------------------- | ----- | --------------------------------------------- | ------ | -------------------------------------------- |
 | 1.2.1 | Account Creation & Mapping | WD+RI | `login-flow.spec.ts`, `tests/json_rpc_e2e.rs` | ✅     |                                              |
 | 1.2.2 | Multi-Provider Linking     | WD    | _missing_ — tracked #968                      | ❌     | Precisa spec linkando 4 providers a uma account |
-| 1.2.3 | Duplicate Account Handling | WD    | _missing_ — tracked #968                      | ❌     | UX path de colisão                            |
+| 1.2.3 | Duplicate Account Handling | WD    | _missing_ — tracked #968                      | ❌     | UX path de colisêo                            |
 
 ### 1.3 Session Management
 
@@ -89,8 +89,8 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ID    | Feature            | Camada | Test path(s)                        | Status | Notas                              |
 | ----- | ------------------ | ----- | ----------------------------------- | ------ | ---------------------------------- |
 | 1.4.1 | Session Logout     | WD    | `logout-relogin-onboarding.spec.ts` | ✅     |                                    |
-| 1.4.2 | Global Logout      | WD    | _missing_ — tracked #968            | ❌     | Invalidação multi-session         |
-| 1.4.3 | Token Invalidation | WD    | _missing_ — tracked #968            | ❌     | Propagação de revocation server-side |
+| 1.4.2 | Global Logout      | WD    | _missing_ — tracked #968            | ❌     | Invalidaçêo multi-session         |
+| 1.4.3 | Token Invalidation | WD    | _missing_ — tracked #968            | ❌     | Propagaçêo de revocation server-side |
 
 ---
 
@@ -160,9 +160,9 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ID      | Feature           | Camada | Test path(s)                  | Status | Notas                 |
 | ------- | ----------------- | ----- | ----------------------------- | ------ | --------------------- |
 | 3.3.3.1 | Save RAM Settings | VU    | _missing_                     | ❌     | Settings slice        |
-| 3.3.3.2 | Apply on Restart  | WD    | `local-model-runtime.spec.ts` | 🟡     | Restart não exercitado |
+| 3.3.3.2 | Apply on Restart  | WD    | `local-model-runtime.spec.ts` | 🟡     | Restart nêo exercitado |
 | 3.3.3.3 | Reset to Default  | VU    | _missing_                     | ❌     |                       |
-| 3.3.3.4 | Provider Selection Persistence | RU+RI+VU | `src/openhuman/config/ops_tests.rs`, `tests/json_rpc_e2e.rs`, `app/src/utils/tauriCommands/config.test.ts` | ✅ | Cobre normalização `lm_studio` e round-trip de config |
+| 3.3.3.4 | Provider Selection Persistence | RU+RI+VU | `src/openhuman/config/ops_tests.rs`, `tests/json_rpc_e2e.rs`, `app/src/utils/tauriCommands/config.test.ts` | ✅ | Cobre normalizaçêo `lm_studio` e round-trip de config |
 
 ---
 
@@ -211,7 +211,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ----- | ---------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------- |
 | 5.2.1 | Inline Suggestion Generation | MS+WD | `app/test/e2e/specs/autocomplete-flow.spec.ts` (só settings surface); release-manual-smoke para inline-gen real                            | 🟡     | Settings panel mounts (este PR); inline-gen requer macOS TCC grants — só manual |
 | 5.2.2 | Debounce Handling            | VU    | `app/src/features/autocomplete/__tests__/useAutocompleteSkillStatus.test.tsx` (este PR — status surface); timing de debounce core é Rust-side | ✅     | Era ❌ — status branches agora cobertas                                                |
-| 5.2.3 | Acceptance Trigger           | MS    | release-manual-smoke (#971)                                                                                                                 | 🟡     | Aceitação real de keypress em um text field de terceiro — não driver-automatable     |
+| 5.2.3 | Acceptance Trigger           | MS    | release-manual-smoke (#971)                                                                                                                 | 🟡     | Aceitaçêo real de keypress em um text field de terceiro — nêo driver-automatable     |
 
 ### 5.3 Voice Intelligence
 
@@ -220,7 +220,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | 5.3.1 | Voice Input Capture       | WD    | `voice-mode.spec.ts` | ✅     |       |
 | 5.3.2 | Speech-to-Text Processing | WD    | `voice-mode.spec.ts` | ✅     |       |
 | 5.3.3 | Voice Command Execution   | WD    | `voice-mode.spec.ts` | ✅     |       |
-| 5.3.4 | Mascot Voice Selection    | VU    | `app/src/store/__tests__/mascotSlice.test.ts`, `app/src/components/settings/panels/__tests__/VoicePanel.test.tsx`, `app/src/features/human/useHumanMascot.test.ts` (este PR) | ✅ | Slice validation + persist REHYDRATE, Settings picker UI (#1762), propagação de override voiceId no `synthesizeSpeech` |
+| 5.3.4 | Mascot Voice Selection    | VU    | `app/src/store/__tests__/mascotSlice.test.ts`, `app/src/components/settings/panels/__tests__/VoicePanel.test.tsx`, `app/src/features/human/useHumanMascot.test.ts` (este PR) | ✅ | Slice validation + persist REHYDRATE, Settings picker UI (#1762), propagaçêo de override voiceId no `synthesizeSpeech` |
 
 ### 5.4 Persona
 
@@ -295,13 +295,13 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ID    | Feature                                  | Camada | Test path(s)                                                                       | Status | Notas |
 | ----- | ---------------------------------------- | ----- | ---------------------------------------------------------------------------------- | ------ | ----- |
 | 8.3.1 | Cross-Chat Recall                        | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_cross_chat_recall`        | ✅     | Fixture sintético; verifica retrieval de source relevante entre chat scopes |
-| 8.3.2 | Cross-Chat Entity Discoverability        | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_cross_chat_entity_discoverable` | ✅     | Verifica canonicalização de entity em múltiplos chats |
-| 8.3.3 | Citation Bundle Provenance               | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_citation_bundle_provenance` | ✅     | Verifica que source_ref e tree_scope são populados em retrieval hits |
+| 8.3.2 | Cross-Chat Entity Discoverability        | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_cross_chat_entity_discoverable` | ✅     | Verifica canonicalizaçêo de entity em múltiplos chats |
+| 8.3.3 | Citation Bundle Provenance               | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_citation_bundle_provenance` | ✅     | Verifica que source_ref e tree_scope sêo populados em retrieval hits |
 | 8.3.4 | Citation Fetch Leaves Hydration         | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_citation_fetch_leaves_hydrates` | ✅     | Verifica que fetch_leaves retorna conteúdo para IDs de chunk exatos |
-| 8.3.5 | Stale Preference Newer Supersedes       | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_stale_preference_newer_supersedes` | ✅     | Verifica que correção explícita mais nova aparece ao lado de preference mais antiga |
+| 8.3.5 | Stale Preference Newer Supersedes       | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_stale_preference_newer_supersedes` | ✅     | Verifica que correçêo explícita mais nova aparece ao lado de preference mais antiga |
 | 8.3.6 | Contradiction Surfaces Both with Provenance | RU | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_contradiction_surfaces_both_with_provenance` | ✅     | Verifica que sources discordantes surfacem com labels de provenance |
-| 8.3.7 | Long-Source Exact Leaf Retrieval         | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_long_source_retrieves_exact_leaf` | 🟡     | Embedder required para seal + chunking; teste roda em modo inert mas assertions são condicionais |
-| 8.3.8 | Drill-Down Isolates Children             | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_drill_down_isolates_children` | ✅     | Verifica que query_topic não cruza scope boundaries |
+| 8.3.7 | Long-Source Exact Leaf Retrieval         | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_long_source_retrieves_exact_leaf` | 🟡     | Embedder required para seal + chunking; teste roda em modo inert mas assertions sêo condicionais |
+| 8.3.8 | Drill-Down Isolates Children             | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_drill_down_isolates_children` | ✅     | Verifica que query_topic nêo cruza scope boundaries |
 | 8.3.9 | Scale Ingest 20 Sources No Real Data    | RU    | `src/openhuman/memory/tree/retrieval/benchmarks.rs::bench_scale_ingest_20_sources_no_real_data` | ✅     | Verifica correctness de retrieval em escala com dados sintéticos |
 
 ### 8.4 Explicit User Preferences (Two-Lane)
@@ -310,7 +310,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ----- | ------------------------------------------ | ----- | ----------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------- |
 | 8.4.1 | Save Preference (general / situational)    | RU    | `src/openhuman/tools/impl/agent/save_preference_tests.rs`                                                         | ✅     | Tool `save_preference` → `user_pref_{general,situational}`, topic-keyed |
 | 8.4.2 | Lane A — Standing Prefs in System Prompt   | RU    | `src/openhuman/learning/prompt_sections.rs`, `src/openhuman/agent/harness/session/turn_tests.rs`                  | ✅     | General prefs renderizadas no system prompt no início da thread          |
-| 8.4.3 | Lane B — Situational Recall (vector-gated) | RU    | `src/openhuman/memory/store/unified/query_tests.rs::recall_relevant_by_vector_gates_on_similarity`                | ✅     | Per-turn; query relevante injeta, não-relacionada suprime                 |
+| 8.4.3 | Lane B — Situational Recall (vector-gated) | RU    | `src/openhuman/memory/store/unified/query_tests.rs::recall_relevant_by_vector_gates_on_similarity`                | ✅     | Per-turn; query relevante injeta, nêo-relacionada suprime                 |
 | 8.4.4 | Same-Topic Contradiction (replace)         | RU    | `src/openhuman/tools/impl/agent/save_preference_tests.rs::recategorising_moves_pref_between_namespaces`           | ✅     | `ON CONFLICT REPLACE`; um topic vive em exatamente um scope              |
 | 8.4.5 | Cross-Topic Contradiction Surfacing        | RU    | `src/openhuman/tools/impl/agent/save_preference_tests.rs::save_surfaces_related_preference_for_contradiction_check` | ✅   | Related prefs surfaced no tool result para o chat agent resolver |
 | 8.4.6 | vector_chunks Model-Signature Recall Guard | RU    | `src/openhuman/memory/store/unified/query_tests.rs::vector_recall_excludes_other_model_signature`                | ✅     | Exclui vetores cross-model; dim-guards legacy rows                   |
@@ -361,7 +361,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ID     | Feature                               | Camada | Test path(s)                                              | Status | Notas                             |
 | ------ | ------------------------------------- | ----- | --------------------------------------------------------- | ------ | --------------------------------- |
 | 10.2.1 | OAuth / API Token Handling            | WD    | `skill-oauth.spec.ts`                                     | ✅     |                                   |
-| 10.2.2 | Scope Selection (Read/Write/Initiate) | WD    | `gmail-flow.spec.ts`, `skill-oauth.spec.ts`, `composio-triggers-flow.spec.ts` | 🟡     | Matriz multi-scope não exaustiva; Gmail trigger OAuth read scope coberto |
+| 10.2.2 | Scope Selection (Read/Write/Initiate) | WD    | `gmail-flow.spec.ts`, `skill-oauth.spec.ts`, `composio-triggers-flow.spec.ts` | 🟡     | Matriz multi-scope nêo exaustiva; Gmail trigger OAuth read scope coberto |
 | 10.2.3 | Token Storage & Encryption            | RU    | `src/openhuman/encryption/`, `src/openhuman/credentials/` | ✅     |                                   |
 
 ### 10.3 Message Sync & Ingestion
@@ -379,7 +379,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ------ | --------------------- | ----- | --------------------------------------------- | ------ | ------------------------------------- |
 | 10.4.1 | Send Message          | WD+RI | `gmail-flow.spec.ts`, `telegram-flow.spec.ts` | ✅     |                                       |
 | 10.4.2 | Reply to Thread       | WD    | `gmail-flow.spec.ts`                          | ✅     |                                       |
-| 10.4.3 | Initiate Conversation | WD    | `gmail-flow.spec.ts`                          | 🟡     | Telegram/WhatsApp/Slack não exercitados |
+| 10.4.3 | Initiate Conversation | WD    | `gmail-flow.spec.ts`                          | 🟡     | Telegram/WhatsApp/Slack nêo exercitados |
 | 10.4.4 | Attachment Handling   | WD    | `gmail-flow.spec.ts`                          | 🟡     | Attachment branch shallow             |
 
 ### 10.5 Cross-Channel Behavior
@@ -404,7 +404,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 | ------ | ---------------------- | ----- | ------------------------------------------- | ------ | -------------------------------- |
 | 10.7.1 | Integration Disconnect | WD    | `gmail-flow.spec.ts`                        | ✅     |                                  |
 | 10.7.2 | Token Revocation       | RU    | `src/openhuman/credentials/`                | ✅     |                                  |
-| 10.7.3 | Re-Authorization Flow  | WD    | `skill-oauth.spec.ts`                       | 🟡     | Re-auth pós-revoke não assertado |
+| 10.7.3 | Re-Authorization Flow  | WD    | `skill-oauth.spec.ts`                       | 🟡     | Re-auth pós-revoke nêo assertado |
 | 10.7.4 | Permission Re-Sync     | WD    | _missing_ — tracked #968                    | ❌     |                                  |
 
 ---
@@ -415,12 +415,12 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 
 | ID     | Feature                    | Camada | Test path(s)                                                                                                        | Status | Notas                                                                                     |
 | ------ | -------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------- |
-| 11.1.1 | Multi-Source Analysis      | RI    | `tests/memory_graph_sync_e2e.rs`                                                                                    | 🟡     | Frontend trigger não testado                                                                 |
+| 11.1.1 | Multi-Source Analysis      | RI    | `tests/memory_graph_sync_e2e.rs`                                                                                    | 🟡     | Frontend trigger nêo testado                                                                 |
 | 11.1.2 | Actionable Item Extraction | VU    | `app/src/components/intelligence/__tests__/utils.test.ts` (este PR)                                                 | ✅     | Era ❌                                                                                    |
-| 11.1.3 | Analyze Trigger            | WD    | `app/test/e2e/specs/insights-dashboard.spec.ts` mounts a rota (este PR); invocação explícita de analyze-handler TBD | 🟡     | Rota mounts e search/filter UI assertam — fluxo completo de analyze trigger tracked como follow-up |
+| 11.1.3 | Analyze Trigger            | WD    | `app/test/e2e/specs/insights-dashboard.spec.ts` mounts a rota (este PR); invocaçêo explícita de analyze-handler TBD | 🟡     | Rota mounts e search/filter UI assertam — fluxo completo de analyze trigger tracked como follow-up |
 | 11.1.4 | MCP server (stdio + HTTP)  | RU    | `src/openhuman/mcp_server/`                                                                                         | ✅     | Stdio framing mais Streamable HTTP/SSE session lifecycle; testes round-trip do `McpHttpClient` |
 | 11.1.5 | Global tool registry       | RI    | `src/openhuman/tool_registry/`, `tests/json_rpc_e2e.rs`                                                             | ✅     | Read-only MCP/controller discovery com routes, schemas, version, allowed agents e health |
-| 11.1.6 | SearXNG MCP search         | RU    | `src/openhuman/integrations/searxng.rs`, `src/openhuman/mcp_server/tools.rs`, `src/openhuman/tools/schemas.rs`      | ✅     | Config de search self-hosted, results normalizados, validação de argument MCP e execução HTTP mockada |
+| 11.1.6 | SearXNG MCP search         | RU    | `src/openhuman/integrations/searxng.rs`, `src/openhuman/mcp_server/tools.rs`, `src/openhuman/tools/schemas.rs`      | ✅     | Config de search self-hosted, results normalizados, validaçêo de argument MCP e execuçêo HTTP mockada |
 
 ### 11.2 Insights Dashboard
 
@@ -435,7 +435,7 @@ Mapeamento canônico de toda feature de produto às suas test source(s). Drives 
 ## 12. Rewards & Progression
 
 > Domain frontend-only — sem contraparte Rust core. Confirmado durante
-> investigação do #970: não há módulo `src/openhuman/rewards/` e nenhum Redux
+> investigaçêo do #970: nêo há módulo `src/openhuman/rewards/` e nenhum Redux
 > `rewardsSlice`; snapshot é fetched per-mount via
 > `app/src/services/api/rewardsApi.ts` e mantido em state de componente em `Rewards.tsx`.
 > Backend ownership vive em `tinyhumansai/backend` (`/rewards/me`).

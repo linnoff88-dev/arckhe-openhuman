@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [README.md](README.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [README.md](README.md)
 
 ---
 description: >-
@@ -10,18 +10,18 @@ icon: toolbox
 
 # Native Tools
 
-O agente do OpenHuman não chega vazio. Cada modelo por trás do agente tem um conjunto curado de tools disponível no momento em que você instala — sem marketplace de plugins, sem API keys para configurar, sem MCP servers para registrar. O cinto inteiro vem na caixa.
+O agente do OpenHuman nêo chega vazio. Cada modelo por trás do agente tem um conjunto curado de tools disponível no momento em que você instala — sem marketplace de plugins, sem API keys para configurar, sem MCP servers para registrar. O cinto inteiro vem na caixa.
 
 Esta página é o índice. Cada subpágina cobre uma família de tools.
 
 ## Por que entregar nativamente
 
-Um modelo só-plugin significa que tools vivem em processos diferentes, atrás de RPC, com suas próprias histórias de auth e packaging. Tudo bem para extensibilidade aberta, mas para as tools **core** que todo agente precisa (ler um arquivo, buscar na web, editar código, marcar um lembrete, entrar em uma reunião), entregá-las in-process significa:
+Um modelo só-plugin significa que tools vivem em processos diferentes, atrás de RPC, com suas próprias histórias de auth e packaging. Tudo bem para extensibilidade aberta, mas para as tools **core** que todo agente precisa (ler um arquivo, buscar na web, editar código, marcar um lembrete, entrar em uma reuniêo), entregá-las in-process significa:
 
 * Tratamento de erro consistente.
-* Zero atrito de instalação.
+* Zero atrito de instalaçêo.
 * Toda saída passa por [Smart Token Compression](../token-compression.md) de graça.
-* Fronteira de segurança previsível — tools de filesystem respeitam o escopo de workspace, e tools de rede usam por padrão o proxy gerenciado do OpenHuman a não ser que você opte por um caminho self-hosted como SearXNG.
+* Fronteira de segurança previsível — tools de filesystem respeitam o escopo de workspace, e tools de rede usam por padrêo o proxy gerenciado do OpenHuman a nêo ser que você opte por um caminho self-hosted como SearXNG.
 
 ## O cinto
 
@@ -34,8 +34,8 @@ Um modelo só-plugin significa que tools vivem em processos diferentes, atrás d
 | [Cron & Scheduling](cron.md) | Jobs recorrentes, lembretes pontuais, runs de agente agendados. |
 | [Voice](voice.md) | Speech-to-text de entrada, text-to-speech de saída, agente ao vivo no Google Meet. |
 | [Memory Tools](memory-tools.md) | Recall, store, forget e busca na [Memory Tree](../obsidian-wiki/memory-tree.md). |
-| [Third-party Integrations](../integrations/README.md) | A visão do agente dos [118+ serviços conectados](../integrations/README.md). |
-| [Agent Coordination](agent-coordination.md) | Spawn de subagents, delegação para skills, planejar, perguntar ao usuário. |
+| [Third-party Integrations](../integrations/README.md) | A visêo do agente dos [118+ serviços conectados](../integrations/README.md). |
+| [Agent Coordination](agent-coordination.md) | Spawn de subagents, delegaçêo para skills, planejar, perguntar ao usuário. |
 | [System & Utilities](system-and-utilities.md) | Shell, node, SQL, hora atual, push notifications, LSP. |
 
 ## Veja também

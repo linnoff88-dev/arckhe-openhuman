@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [getting-set-up.md](getting-set-up.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [getting-set-up.md](getting-set-up.md)
 
 ---
 description: Como buildar OpenHuman a partir do source — toolchain, Tauri CLI vendado e builds desktop locais.
@@ -106,7 +106,7 @@ cd packages/arch/openhuman-bin
 makepkg --syncdeps --install
 ```
 
-Depois da publicação, usuários Arch podem instalar com:
+Depois da publicaçêo, usuários Arch podem instalar com:
 
 ```bash
 yay -S openhuman-bin
@@ -156,7 +156,7 @@ pnpm tauri build --target aarch64-unknown-linux-gnu
 
 O binário exige o CEF library path estar set:
 
-### Opção 1 — Invocação direta
+### Opçêo 1 — Invocaçêo direta
 
 ```bash
 REL_DIR=app/src-tauri/target/aarch64-unknown-linux-gnu/release
@@ -165,7 +165,7 @@ export LD_LIBRARY_PATH="$CEF_DIR:$REL_DIR/deps:$REL_DIR${LD_LIBRARY_PATH:+:$LD_L
 "$REL_DIR/OpenHuman" --no-sandbox
 ```
 
-### Opção 2 — Wrapper script (recomendado)
+### Opçêo 2 — Wrapper script (recomendado)
 
 Salve em `~/bin/openhuman` e torne executável (`chmod +x ~/bin/openhuman`):
 
@@ -184,12 +184,12 @@ DEB_FILE=$(ls app/src-tauri/target/aarch64-unknown-linux-gnu/release/bundle/deb/
 sudo dpkg -i "$DEB_FILE"
 ```
 
-### Fix de inicialização GTK
+### Fix de inicializaçêo GTK
 
 O build ARM exige que GTK seja inicializado antes de Tauri criar o system tray. Isto é handled em `vendor/tauri-cef/crates/tauri-runtime-cef/src/lib.rs`:
 
 ```rust
-// Após inicialização CEF, adicione:
+// Após inicializaçêo CEF, adicione:
 #[cfg(target_os = "linux")]
 {
     gtk::init().ok();
@@ -221,7 +221,7 @@ Workaround:
 
 **Causa**
 
-CEF (Chromium Embedded Framework) segura um lock exclusivo no seu user-data directory via um symlink `SingletonLock` sob `~/Library/Caches/com.openhuman.app/cef`. Tanto o `.app` bundle instalado quanto o binário dev usam o mesmo identifier (`com.openhuman.app`), então não podem rodar lado a lado. Sem o preflight, `cef::initialize` retorna failure e o `tauri-runtime-cef` vendado panica com Rust backtrace e mensagem sem ação (esta foi issue #864 antes do preflight aterrissar).
+CEF (Chromium Embedded Framework) segura um lock exclusivo no seu user-data directory via um symlink `SingletonLock` sob `~/Library/Caches/com.openhuman.app/cef`. Tanto o `.app` bundle instalado quanto o binário dev usam o mesmo identifier (`com.openhuman.app`), entêo nêo podem rodar lado a lado. Sem o preflight, `cef::initialize` retorna failure e o `tauri-runtime-cef` vendado panica com Rust backtrace e mensagem sem açêo (esta foi issue #864 antes do preflight aterrissar).
 
 **Fix**
 
@@ -233,24 +233,24 @@ pkill -f "openhuman-core"
 pnpm dev:app
 ```
 
-Se o lock é deixado por um processo crashed (PID não mais vivo), o preflight remove o `SingletonLock` stale automaticamente e o startup de dev prossegue, sem cleanup manual.
+Se o lock é deixado por um processo crashed (PID nêo mais vivo), o preflight remove o `SingletonLock` stale automaticamente e o startup de dev prossegue, sem cleanup manual.
 
-**Limitação conhecida**
+**Limitaçêo conhecida**
 
-Builds dev e release ainda compartilham `com.openhuman.app` como o identifier de cache. Isolar dev para um cache separado `com.openhuman.app.dev` exige mudanças no `tauri-runtime-cef` vendado (cache path é construído dentro do runtime do bundle identifier, não exposto ao openhuman shell). Rastreado como follow-up para #864.
+Builds dev e release ainda compartilham `com.openhuman.app` como o identifier de cache. Isolar dev para um cache separado `com.openhuman.app.dev` exige mudanças no `tauri-runtime-cef` vendado (cache path é construído dentro do runtime do bundle identifier, nêo exposto ao openhuman shell). Rastreado como follow-up para #864.
 
 ### Processo `openhuman` RPC stale na porta do core
 
 **Sintoma**
 
-Um Tauri build anterior ou harness `openhuman-core run` deixou um processo escutando em `OPENHUMAN_CORE_PORT` (default `7788`). Até a issue #1130 o novo Tauri build atacharia silenciosamente naquele listener, levando a version drift e 401s quando o `OPENHUMAN_CORE_TOKEN` do novo build não casava.
+Um Tauri build anterior ou harness `openhuman-core run` deixou um processo escutando em `OPENHUMAN_CORE_PORT` (default `7788`). Até a issue #1130 o novo Tauri build atacharia silenciosamente naquele listener, levando a version drift e 401s quando o `OPENHUMAN_CORE_TOKEN` do novo build nêo casava.
 
 **Comportamento atual (issue #1130)**
 
 `core_process::ensure_running` agora prova a porta no startup:
 
-- Se `GET /` identifica o listener como um OpenHuman core (JSON body com `"name": "openhuman"`), é tratado como um processo stale de um run anterior e proativamente terminado (`SIGTERM`, depois `SIGKILL` após 750ms em Unix; `taskkill /F /T /PID` no Windows). O Tauri host então spawna seu próprio embedded core fresh.
-- Se o listener é outra coisa (ou não fala HTTP), startup falha barulhento com o conflito surfaceado no log em vez de atachar silenciosamente.
+- Se `GET /` identifica o listener como um OpenHuman core (JSON body com `"name": "openhuman"`), é tratado como um processo stale de um run anterior e proativamente terminado (`SIGTERM`, depois `SIGKILL` após 750ms em Unix; `taskkill /F /T /PID` no Windows). O Tauri host entêo spawna seu próprio embedded core fresh.
+- Se o listener é outra coisa (ou nêo fala HTTP), startup falha barulhento com o conflito surfaceado no log em vez de atachar silenciosamente.
 - Set `OPENHUMAN_CORE_REUSE_EXISTING=1` para optar de volta no comportamento legacy attach-to-anything, útil ao rodar `openhuman-core run` como harness manual de debugging.
 
 **Cleanup manual (ainda funciona)**

@@ -84,10 +84,10 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuição</span></a>
+          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuiçêo</span></a>
           <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshooting</span></a>
           <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
             <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -181,7 +181,7 @@ pnpm tauri:ensure</pre>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Diagnóstico</div><div class="text-neutral-400 text-xs">panic + LibraryLoader</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Causa</div><div class="text-neutral-400 text-xs">CLI stock sem CEF</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Fix</div><div class="text-neutral-400 text-xs">tauri:ensure</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Prevenção</div><div class="text-neutral-400 text-xs">Scripts pnpm sempre</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Prevençêo</div><div class="text-neutral-400 text-xs">Scripts pnpm sempre</div></div>
       </div>
     </section>
 
@@ -240,7 +240,7 @@ pnpm tauri:ensure</pre>
           <li>• Quando o app sobe, o <code>CoreProcessHandle</code> gera um hex aleatório</li>
           <li>• Esse hex vai pra env <code>OPENHUMAN_CORE_TOKEN</code> do processo</li>
           <li>• Também é gravado em <code>{workspace}/core.token</code> (default <code>~/.openhuman/core.token</code>)</li>
-          <li>• Cada launch reseta — não tente persistir entre runs</li>
+          <li>• Cada launch reseta — nêo tente persistir entre runs</li>
         </ul>
       </div>
 
@@ -280,8 +280,8 @@ curl -sS http://127.0.0.1:9020/rpc \
         <h2 class="text-2xl font-bold">🪟 window.__TAURI__ check errado</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Tentação natural: "estou no Tauri? <code>if (window.__TAURI__)</code> resolve". <strong class="text-rose-400">Falso</strong>.
-        Essa propriedade <strong>não existe no module load</strong> — está disponível só depois do bridge inicializar.
+        Tentaçêo natural: "estou no Tauri? <code>if (window.__TAURI__)</code> resolve". <strong class="text-rose-400">Falso</strong>.
+        Essa propriedade <strong>nêo existe no module load</strong> — está disponível só depois do bridge inicializar.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -313,11 +313,11 @@ if (isTauri()) {
   await invoke('greet', { name: 'world' });
   // estamos no Tauri
 } catch {
-  // browser puro ou bridge ainda não pronto
+  // browser puro ou bridge ainda nêo pronto
 }</pre>
         <p class="text-neutral-300 text-sm mt-3">
           Quando o code path <strong>realmente precisa</strong> chamar IPC, abraçar com <code>try/catch</code>
-          também serve como detecção de ambiente.
+          também serve como detecçêo de ambiente.
         </p>
       </div>
 
@@ -333,7 +333,7 @@ if (isTauri()) {
     <section id="topico-5" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">🌐 CORS preflight em fetch — não use fetch</h2>
+        <h2 class="text-2xl font-bold">🌐 CORS preflight em fetch — nêo use fetch</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Você vê o core escutando em <code>127.0.0.1:9020</code> e pensa: "óbvio, <code>fetch('http://127.0.0.1:9020/rpc')</code>".
@@ -352,7 +352,7 @@ if (isTauri()) {
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center"><span class="text-rose-400 font-bold">2</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
             <h4 class="font-semibold text-white mb-1">Navegador manda OPTIONS</h4>
-            <p class="text-sm text-neutral-300">Espera <code>Access-Control-Allow-*</code> de volta. Core não emite — request abortada.</p>
+            <p class="text-sm text-neutral-300">Espera <code>Access-Control-Allow-*</code> de volta. Core nêo emite — request abortada.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -396,11 +396,11 @@ const response = await invoke('core_rpc_relay', {
       </p>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Limitação real do macOS</h3>
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Limitaçêo real do macOS</h3>
         <p class="text-neutral-300 text-sm">
           O Launch Services do macOS só associa URL schemes a um <code>.app</code> instalado com Info.plist
-          contendo o <code>CFBundleURLTypes</code>. Em <code>tauri dev</code> o binário não tem essa associação
-          formal — então o deep link "morre" no browser.
+          contendo o <code>CFBundleURLTypes</code>. Em <code>tauri dev</code> o binário nêo tem essa associaçêo
+          formal — entêo o deep link "morre" no browser.
         </p>
       </div>
 
@@ -415,16 +415,16 @@ open target/release/bundle/macos/OpenHuman.app
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
         <h3 class="text-lg font-semibold text-rose-400 mb-4">🔍 Outros pontos do checklist</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
-          <li>• Só UMA instância do OpenHuman aberta (senão Launch Services manda pra outra)</li>
+          <li>• Só UMA instância do OpenHuman aberta (senêo Launch Services manda pra outra)</li>
           <li>• Se usa core remoto, confirme que recebeu <code>openhuman.auth_store_session</code></li>
           <li>• Para core externo, injete o JWT manual com <code>curl</code> para isolar o problema</li>
-          <li>• Não cole JWTs reais em issues públicas — redact tokens</li>
+          <li>• Nêo cole JWTs reais em issues públicas — redact tokens</li>
         </ul>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Plataforma</div><div class="text-neutral-400 text-xs">macOS Launch Services</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Bloqueio</div><div class="text-neutral-400 text-xs">tauri dev sem associação</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Bloqueio</div><div class="text-neutral-400 text-xs">tauri dev sem associaçêo</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Fix</div><div class="text-neutral-400 text-xs">build .app antes</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Regra</div><div class="text-neutral-400 text-xs">1 instância só</div></div>
       </div>
@@ -446,7 +446,7 @@ open target/release/bundle/macos/OpenHuman.app
         <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
           <h4 class="font-bold text-emerald-400 mb-4">✓ --no-verify é OK quando…</h4>
           <ul class="space-y-2 text-sm text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Falha em arquivo que você não modificou</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Falha em arquivo que você nêo modificou</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você verificou que <code>main</code> também falha</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você declara o bypass no PR body</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>CI vai re-rodar e validar mesmo assim</span></li>
@@ -458,7 +458,7 @@ open target/release/bundle/macos/OpenHuman.app
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Falha em código SEU — fix antes</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Pulando hooks de commit signing</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Skip pra "ir mais rápido" sem entender</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Force-push em <code>main</code> sem aprovação</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Force-push em <code>main</code> sem aprovaçêo</span></li>
           </ul>
         </div>
       </div>
@@ -496,7 +496,7 @@ git push --no-verify
           <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">isTauri() sempre</strong><span class="text-neutral-400"> — nunca <code>window.__TAURI__</code> direto.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">RPC via invoke</strong><span class="text-neutral-400"> — fetch local dispara CORS preflight.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">Deep links macOS</strong><span class="text-neutral-400"> — build <code>.app</code> antes de testar OAuth.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">Pre-push</strong><span class="text-neutral-400"> — <code>--no-verify</code> só se a falha não é sua.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><div><strong class="text-white">Pre-push</strong><span class="text-neutral-400"> — <code>--no-verify</code> só se a falha nêo é sua.</span></div></div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
           <h3 class="font-semibold text-rose-400 mb-2">Próximo Módulo:</h3>

@@ -1,12 +1,12 @@
-> 🇧🇷 Tradução pt-BR. Original: [MCP_SETUP_AGENT.md](MCP_SETUP_AGENT.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [MCP_SETUP_AGENT.md](MCP_SETUP_AGENT.md)
 
 # MCP Setup Agent — esboço de design
 
-Um sub-agent que conduz o usuário pela instalação, configuração e
-conexão de um MCP server a partir de uma das registries upstream
+Um sub-agent que conduz o usuário pela instalaçêo, configuraçêo e
+conexêo de um MCP server a partir de uma das registries upstream
 (`mcp_registry::registries`: Smithery, modelcontextprotocol/registry).
 
-Este documento é um **esboço de design** para implementação follow-up. Nada
+Este documento é um **esboço de design** para implementaçêo follow-up. Nada
 aqui está wired ainda além dos primitivos subjacentes em
 `src/openhuman/mcp_registry/`.
 
@@ -14,7 +14,7 @@ aqui está wired ainda além dos primitivos subjacentes em
 
 ## Objetivo
 
-Um usuário não-técnico diz *"set up the Notion MCP server for me"*. O
+Um usuário nêo-técnico diz *"set up the Notion MCP server for me"*. O
 agent:
 
 1. Navega as registries habilitadas, encontra o candidato, sumariza.
@@ -23,7 +23,7 @@ agent:
 3. Test-connect com os secrets coletados, surface erros, deixa o
    usuário retry / mudar valores.
 4. Em sucesso, persiste o install e os secrets, roda boot-spawn para
-   este server específico, retorna status da conexão + a lista de tools
+   este server específico, retorna status da conexêo + a lista de tools
    agora disponível para o main agent.
 
 O agent é dono da conversa; o core é dono dos secrets, do subprocess
@@ -34,7 +34,7 @@ e da persistência.
 ## Superfície de tools
 
 Quatro tools registradas atrás de um namespace `mcp_setup_*`. Todos os inputs
-e outputs de tool são JSON; valores de secret **nunca** aparecem em nenhuma direção.
+e outputs de tool sêo JSON; valores de secret **nunca** aparecem em nenhuma direçêo.
 
 | Tool | Input | Output | Notas |
 | --- | --- | --- | --- |
@@ -42,13 +42,13 @@ e outputs de tool são JSON; valores de secret **nunca** aparecem em nenhuma dir
 | `mcp_setup_get` | `{ qualified_name }` | `{ detail, required_env_keys }` | Envelopa `registry_get`; pré-computa `required_env_keys` do `config_schema` (mesma lógica de `ops::collect_required_env_keys`). |
 | `mcp_setup_request_secret` | `{ key_name, prompt }` | `{ ref: "secret://<opaque>" }` | Trigga um prompt UI out-of-band. Retorna um ref opaco; valor bruto é mantido num map in-memory process-local chaveado por ref. |
 | `mcp_setup_test_connection` | `{ qualified_name, env_refs: { KEY: "secret://…" } }` | `{ ok, tools?: [McpTool], error?: string }` | Faz spawn do subprocess candidato num workspace **scratch**, resolve refs para valores just-in-time, roda `initialize` + `tools/list`, tear down. Sem persistência. |
-| `mcp_setup_install_and_connect` | `{ qualified_name, env_refs }` | `{ server_id, status, tools: [McpTool] }` | Resolve refs, persiste o install + linhas `mcp_client_env`, chama `connections::connect`. Refs são consumidos (removidos do map in-memory) independente do desfecho. |
+| `mcp_setup_install_and_connect` | `{ qualified_name, env_refs }` | `{ server_id, status, tools: [McpTool] }` | Resolve refs, persiste o install + linhas `mcp_client_env`, chama `connections::connect`. Refs sêo consumidos (removidos do map in-memory) independente do desfecho. |
 
 ---
 
 ## Fluxo de secret — refs opacos
 
-O requirement duro: **valores brutos de secret não podem entrar no contexto da LLM**.
+O requirement duro: **valores brutos de secret nêo podem entrar no contexto da LLM**.
 Refs opacos resolvem isso de forma limpa:
 
 ```
@@ -72,26 +72,26 @@ Ciclo de vida de `SETUP_SECRETS`:
   a conversa for abandonada no meio do fluxo).
 - `mcp_setup_install_and_connect` consome refs em sucesso: puxa cada
   valor, escreve para a tabela `mcp_client_env` (persistência existente,
-  já chaveada por `server_id`), remove o ref. Em falha, refs são
+  já chaveada por `server_id`), remove o ref. Em falha, refs sêo
   deixados intactos para que o agent possa retry sem re-promptar o usuário.
-- No shutdown do core o map é dropado — refs não sobrevivem restart.
+- No shutdown do core o map é dropado — refs nêo sobrevivem restart.
 
 `RefId` é uma string hex random curta. **Sem estrutura ou hint do
-valor subjacente**, então o agent não tem nada útil para vazar mesmo se
+valor subjacente**, entêo o agent nêo tem nada útil para vazar mesmo se
 tentar.
 
-### Por que não só pegar key names?
+### Por que nêo só pegar key names?
 
-Considerado (opção 2 no AskUserQuestion original). Rejeitado porque:
+Considerado (opçêo 2 no AskUserQuestion original). Rejeitado porque:
 
-- O agent não consegue decidir entre valores que ele acabou de coletar — ex.: tentar
+- O agent nêo consegue decidir entre valores que ele acabou de coletar — ex.: tentar
   dois tokens diferentes para escolher o que funciona requer distingui-los,
   o que requer handles.
 - Atrelar secrets ao par `(server_id, key)` muito cedo significa que um
   test-connect falho deixa linhas stale em `mcp_client_env` para um
   server uninstall-rollback.
 
-Refs opacos dão ao agent handle suficiente para iterar sem expor valores.
+Refs opacos dêo ao agent handle suficiente para iterar sem expor valores.
 
 ---
 
@@ -102,16 +102,16 @@ Siga o pattern de sub-agent existente (`src/openhuman/agent/harness/`):
 - Novo archetype TOML em `app/src/lib/ai/agents/mcp_setup.toml` (carregado por
   `AgentDefinitionRegistry::init_global`).
 - Prompt + allowlist de tools escopado apertado: só as quatro tools `mcp_setup_*`
-  mais os primitivos padrão `chat` / `ask_user`. **Sem** tools gerais de
-  filesystem, network ou shell — o agent não deve ser capaz de
+  mais os primitivos padrêo `chat` / `ask_user`. **Sem** tools gerais de
+  filesystem, network ou shell — o agent nêo deve ser capaz de
   exfiltrar um ref vazado mesmo se aparecer um.
 - Triggado pelo main agent via `spawn_subagent("mcp_setup", { goal })`
-  ou por uma affordance UI explícita (botão "Add MCP server…" que abre uma
+  ou por uma affordance UI explícita (botêo "Add MCP server…" que abre uma
   thread pinada a esse archetype).
 
 ---
 
-## Outline de implementação
+## Outline de implementaçêo
 
 Seguindo o fluxo do projeto `Specify → Rust → JSON-RPC → UI → testes`:
 
@@ -130,7 +130,7 @@ Seguindo o fluxo do projeto `Specify → Rust → JSON-RPC → UI → testes`:
    registrar o ref.
 4. **Archetype** + system prompt em `app/src/lib/ai/agents/mcp_setup.toml`.
 5. **Testes**:
-   - Unit: ciclo de vida do ref (mint → resolve → consume → expiração de TTL).
+   - Unit: ciclo de vida do ref (mint → resolve → consume → expiraçêo de TTL).
    - Integration (estilo `tests/mcp_registry_e2e.rs`): fluxo completo contra
      o binário existente `test-mcp-stub`, assertando que refs somem após
      install + que falhas de test-connect deixam refs intactos.
@@ -141,7 +141,7 @@ Seguindo o fluxo do projeto `Specify → Rust → JSON-RPC → UI → testes`:
 
 - Valor de TTL — 15 min é um chute; calibre contra fluxo típico de install.
 - `test_connection` deve aceitar env_refs parciais (alguns refs, alguns
-  literal-by-name) para iteração? Design atual diz só refs, o que
+  literal-by-name) para iteraçêo? Design atual diz só refs, o que
   força consistência.
 - A registry oficial MCP retorna servers com **múltiplos package
   ecosystems** (`packages: [{ registry_name: "npm" | "pypi" | … }]`). O
@@ -154,10 +154,10 @@ Seguindo o fluxo do projeto `Specify → Rust → JSON-RPC → UI → testes`:
 
 ## Anti-objetivos
 
-- O setup agent **não** é uma superfície genérica de "perguntar ao usuário qualquer dado".
+- O setup agent **nêo** é uma superfície genérica de "perguntar ao usuário qualquer dado".
   Sua tool de prompt é escopada para env values MCP, ponto.
-- Ele **não** persiste nada até `install_and_connect` ter sucesso.
+- Ele **nêo** persiste nada até `install_and_connect` ter sucesso.
   Sem linhas meio-instaladas em `mcp_servers` ou `mcp_client_env`.
-- Ele **não** lê secrets de volta. Uma vez persistidos em `mcp_client_env`
-  eles são write-only da perspectiva do agent; só o path de spawn de
+- Ele **nêo** lê secrets de volta. Uma vez persistidos em `mcp_client_env`
+  eles sêo write-only da perspectiva do agent; só o path de spawn de
   subprocess em `connections::connect` os lê.

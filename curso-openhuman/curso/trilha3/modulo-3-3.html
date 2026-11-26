@@ -79,7 +79,7 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
           <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Dev</span></a>
@@ -105,7 +105,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.3</span>
       <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧩 Skills e tools</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">O agente cresce somando <strong class="text-purple-400">tools nativos</strong>, expondo a memória via <strong class="text-purple-400">MCP</strong>, e se mexendo sozinho com <strong class="text-purple-400">webhooks e cron</strong>. Skills, no OpenHuman atual, são metadados — o runtime JS saiu de cena.</p>
+      <p class="text-lg text-neutral-400 max-w-3xl">O agente cresce somando <strong class="text-purple-400">tools nativos</strong>, expondo a memória via <strong class="text-purple-400">MCP</strong>, e se mexendo sozinho com <strong class="text-purple-400">webhooks e cron</strong>. Skills, no OpenHuman atual, sêo metadados — o runtime JS saiu de cena.</p>
       <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">50</div><div class="text-xs text-neutral-400">Minutos</div></div>
@@ -124,12 +124,12 @@
         <h2 class="text-2xl font-bold">📦 Skill no OpenHuman hoje</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Existe uma confusão histórica. Em versões antigas, <strong class="text-purple-400">skill</strong> era um pacote de JavaScript que rodava num runtime QuickJS embarcado. <strong>Isso foi removido.</strong> Hoje, <code>src/openhuman/skills/</code> guarda apenas metadados: descobrir, instalar, parsear, injetar referência no prompt.
+        Existe uma confusêo histórica. Em versões antigas, <strong class="text-purple-400">skill</strong> era um pacote de JavaScript que rodava num runtime QuickJS embarcado. <strong>Isso foi removido.</strong> Hoje, <code>src/openhuman/skills/</code> guarda apenas metadados: descobrir, instalar, parsear, injetar referência no prompt.
       </p>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Confusão comum</h3>
-        <p class="text-neutral-300 text-sm">Não existe mais "rodar meu JavaScript dentro do core". Se você precisa de lógica nova, escreva um <strong>tool nativo em Rust</strong> via controller registry, ou um <strong>MCP server externo</strong>. Não tente reviver o QuickJS.</p>
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Confusêo comum</h3>
+        <p class="text-neutral-300 text-sm">Nêo existe mais "rodar meu JavaScript dentro do core". Se você precisa de lógica nova, escreva um <strong>tool nativo em Rust</strong> via controller registry, ou um <strong>MCP server externo</strong>. Nêo tente reviver o QuickJS.</p>
       </div>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -146,7 +146,7 @@ types        ← modelo de dados</pre>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Metadata-only</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">QuickJS removido</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Injeção via prompt</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Injeçêo via prompt</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Caminho atual: Rust + MCP</div></div>
       </div>
     </section>
@@ -176,7 +176,7 @@ types        ← modelo de dados</pre>
         <h3 class="text-sm font-semibold text-purple-400 mb-3">RPCs de descoberta</h3>
 <pre class="font-mono text-sm text-neutral-300 leading-relaxed bg-dark-900 rounded-lg p-4 overflow-x-auto">openhuman.tool_registry_list   ← lista geral
 openhuman.tool_registry_get    ← pega um tool por id</pre>
-        <p class="text-sm text-neutral-400 mt-3">Read-only. Não muda dispatch nem permissão — só descreve.</p>
+        <p class="text-sm text-neutral-400 mt-3">Read-only. Nêo muda dispatch nem permissêo — só descreve.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -283,7 +283,7 @@ searxng_search*     → openhuman.tools_searxng_search   (* se SearXNG ligado)</
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NÃO fazer</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Adicionar <code>.rs</code> solto em <code>src/openhuman/</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Hardcode em <code>src/core/cli.rs</code> ou <code>jsonrpc.rs</code></span></li>
@@ -328,7 +328,7 @@ searxng_search*     → openhuman.tools_searxng_search   (* se SearXNG ligado)</
         <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">⚙️</span> Configurar na UI</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
           <li>Cron e webhooks vivem em <code>/settings/webhooks-triggers</code></li>
-          <li>Cada trigger tem nome, schedule (cron expr) ou URL, e ação alvo</li>
+          <li>Cada trigger tem nome, schedule (cron expr) ou URL, e açêo alvo</li>
           <li>A rota antiga <code>/webhooks</code> redireciona para a nova</li>
         </ul>
       </div>
@@ -368,7 +368,7 @@ searxng_search*     → openhuman.tools_searxng_search   (* se SearXNG ligado)</
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">B</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
             <h4 class="font-semibold mb-2">Triagem de e-mails urgentes</h4>
-            <p class="text-sm text-neutral-400"><strong>Trigger:</strong> subconscious task read-only a cada 15 min. <strong>Tool:</strong> <code>tree.browse</code> filtrando Gmail. <strong>Escalation:</strong> card de aprovação se quiser responder algo.</p>
+            <p class="text-sm text-neutral-400"><strong>Trigger:</strong> subconscious task read-only a cada 15 min. <strong>Tool:</strong> <code>tree.browse</code> filtrando Gmail. <strong>Escalation:</strong> card de aprovaçêo se quiser responder algo.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -389,13 +389,13 @@ searxng_search*     → openhuman.tools_searxng_search   (* se SearXNG ligado)</
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300 text-sm">Comece pequeno. Uma receita que economiza 15 minutos por dia vira hábito. Receitas "perfeitas" que nunca vão para produção não economizam nada.</p>
+        <p class="text-neutral-300 text-sm">Comece pequeno. Uma receita que economiza 15 minutos por dia vira hábito. Receitas "perfeitas" que nunca vêo para produçêo nêo economizam nada.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Trigger+tool+memória+canal</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Compor &gt; reinventar</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Aprovação só p/ write não pedido</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Aprovaçêo só p/ write nêo pedido</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-purple-400 text-xs font-semibold mb-1">CHAVE</div><div class="text-sm">Começar pequeno</div></div>
       </div>
     </section>
@@ -405,12 +405,12 @@ searxng_search*     → openhuman.tools_searxng_search   (* se SearXNG ligado)</
       <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🧩</span> Resumo do módulo</h2>
         <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Skill hoje = metadado</strong><span class="text-neutral-400"> — QuickJS foi removido. Extensão vai por tool nativo ou MCP.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Tool registry é descritivo</strong><span class="text-neutral-400"> — lista o que existe; não muda dispatch nem permissão.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Skill hoje = metadado</strong><span class="text-neutral-400"> — QuickJS foi removido. Extensêo vai por tool nativo ou MCP.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Tool registry é descritivo</strong><span class="text-neutral-400"> — lista o que existe; nêo muda dispatch nem permissêo.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">MCP expõe memória</strong><span class="text-neutral-400"> — Claude Desktop, Cursor, Zed plugam direto via stdio.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Controller = caminho oficial</strong><span class="text-neutral-400"> — um domínio Rust dá CLI + JSON-RPC + tool de uma vez.</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Cron e webhook movem o agente sem você</strong><span class="text-neutral-400"> — gatilhos publicam DomainEvent, subscribers reagem.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Receita = composição</strong><span class="text-neutral-400"> — trigger + tool + memória + canal. Comece pequeno e itere.</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-white">Receita = composiçêo</strong><span class="text-neutral-400"> — trigger + tool + memória + canal. Comece pequeno e itere.</span></div></div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
           <h3 class="font-semibold text-purple-400 mb-2">Próxima trilha:</h3>

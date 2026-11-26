@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [TAURI_CEF_FINDINGS_AND_CHANGES.md](TAURI_CEF_FINDINGS_AND_CHANGES.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [TAURI_CEF_FINDINGS_AND_CHANGES.md](TAURI_CEF_FINDINGS_AND_CHANGES.md)
 
 # Tauri CEF Notification — Findings e Changes
 
@@ -7,20 +7,20 @@
 Esta nota sumariza:
 
 - o que foi achado no `tauri-cef`
-- o que estava faltando para permissão e entrega de notificação em webview
+- o que estava faltando para permissêo e entrega de notificaçêo em webview
 - o que foi mudado no `tauri-cef`
 - o que foi mudado no `openhuman-cursor`
 - como o setup foi debugado e verificado
 
 Codebases relevantes:
 
-- `(clone externo, não neste repo)` — repo standalone `tauri-cef`
+- `(clone externo, nêo neste repo)` — repo standalone `tauri-cef`
 - `.` (raiz do repo)
 - submódulo vendorado: `app/src-tauri/vendor/tauri-cef`
 
 ## Findings iniciais no `tauri-cef`
 
-### 1. Aceitação de permissão browser-side existia
+### 1. Aceitaçêo de permissêo browser-side existia
 
 `tauri-runtime-cef` já tinha lógica no browser-process que aceitava requests de notification permission do Chromium:
 
@@ -29,9 +29,9 @@ Codebases relevantes:
 
 Isso significava que CEF podia aceitar `CEF_PERMISSION_TYPE_NOTIFICATIONS`.
 
-### 2. Estado granted renderer-side não estava wired no path real de runtime
+### 2. Estado granted renderer-side nêo estava wired no path real de runtime
 
-Slack e apps similares não confiam apenas no callback de permission do browser. Eles também inspecionam estado JavaScript visível ao browser:
+Slack e apps similares nêo confiam apenas no callback de permission do browser. Eles também inspecionam estado JavaScript visível ao browser:
 
 - `Notification.permission`
 - `Notification.requestPermission()`
@@ -41,9 +41,9 @@ Um shim renderer-side para esse behavior existia só em:
 
 - `cef-helper/src/notification.rs`
 
-Mas o path real de runtime do app usado pelo `tauri-runtime-cef` não anexava esse render process handler no path default `TauriApp`. Como resultado, web apps ainda podiam observar notification state como `"prompt"` em vez de `"granted"`.
+Mas o path real de runtime do app usado pelo `tauri-runtime-cef` nêo anexava esse render process handler no path default `TauriApp`. Como resultado, web apps ainda podiam observar notification state como `"prompt"` em vez de `"granted"`.
 
-### 3. Permissão de notificação parecia parcialmente implementada, não end-to-end
+### 3. Permissêo de notificaçêo parecia parcialmente implementada, nêo end-to-end
 
 Havia um path de IPC de notification e registry em `tauri-runtime-cef`, mas o setup era incompleto a menos que o embedder registrasse um handler:
 
@@ -51,29 +51,29 @@ Havia um path de IPC de notification e registry em `tauri-runtime-cef`, mas o se
 - runtime expunha `notification::register(...)`
 - sem um registro no app-side, notifications ainda podiam ser dropadas
 
-### 4. O comportamento antigo não era suficiente para Slack
+### 4. O comportamento antigo nêo era suficiente para Slack
 
-Na prática, Slack continuava se comportando como se notifications ainda precisassem ser habilitadas porque o estado granted visível ao renderer não era consistentemente exposto no path real de runtime.
+Na prática, Slack continuava se comportando como se notifications ainda precisassem ser habilitadas porque o estado granted visível ao renderer nêo era consistentemente exposto no path real de runtime.
 
 ### 5. Root cause adicional achado durante debug live
 
-Inspeção DevTools live posterior revelou um segundo failure mode, mais concreto, no `openhuman-cursor`:
+Inspeçêo DevTools live posterior revelou um segundo failure mode, mais concreto, no `openhuman-cursor`:
 
 - `tauri-plugin-notification` injeta seu próprio init script JavaScript em toda Tauri webview
 - esse init script sobrescrevia `window.Notification`
-- a implementação de substituição forwardava chamadas de notification para:
+- a implementaçêo de substituiçêo forwardava chamadas de notification para:
   - `plugin:notification|notify`
   - sobre Tauri IPC em `http://ipc.localhost/...`
 
 Para páginas externas como Slack, esse é o path errado:
 
-- a página não deveria usar Tauri IPC como seu transport de notification
+- a página nêo deveria usar Tauri IPC como seu transport de notification
 - a página deveria ficar no native CEF notification path
 - quando o shim do plugin vencia, chamadas falhavam com `500` e erros de console como:
   - `POST http://ipc.localhost/plugin%3Anotification%7Cnotify 500`
   - `Origin header is not a valid URL`
 
-Isso significava que o JS shim do plugin estava efetivamente desfazendo o fix de interceptação de CEF notification dentro de webviews externas.
+Isso significava que o JS shim do plugin estava efetivamente desfazendo o fix de interceptaçêo de CEF notification dentro de webviews externas.
 
 ## Changes feitas no `tauri-cef`
 
@@ -94,7 +94,7 @@ Behavior provido pelo shim:
 - `Notification.permission` resolve para granted
 - `Notification.requestPermission()` resolve para granted
 - `navigator.permissions.query({ name: "notifications" })` reporta granted
-- chamadas de notification são forwardadas pelo path de notification do runtime CEF
+- chamadas de notification sêo forwardadas pelo path de notification do runtime CEF
 
 ### 2. Hookei o render process handler em `TauriApp`
 
@@ -126,7 +126,7 @@ O repo standalone `tauri-cef` foi atualizado e pushed com:
 - commit: `c8ece7c78`
 - mensagem: `Fix CEF notification permission shims`
 
-O submódulo vendorado do `openhuman-cursor` foi então atualizado para o commit de submódulo correspondente:
+O submódulo vendorado do `openhuman-cursor` foi entêo atualizado para o commit de submódulo correspondente:
 
 - `c8ece7c784b8cdff16dc552f6892a0c9982ef1ba`
 
@@ -146,9 +146,9 @@ Mudança:
 AtomicBool::new(true)
 ```
 
-Isso garante que notifications não fiquem disabled por default na camada do app.
+Isso garante que notifications nêo fiquem disabled por default na camada do app.
 
-### 2. Adicionei um bypass de debug do Slack para anexação CDP interna
+### 2. Adicionei um bypass de debug do Slack para anexaçêo CDP interna
 
 Arquivo:
 
@@ -187,7 +187,7 @@ Duas mudanças foram feitas:
 
 2. A init function do plugin em:
    - `app/src-tauri/vendor/tauri-plugin-notification/src/lib.rs`
-   não chama mais:
+   nêo chama mais:
 
 ```rust
 .js_init_script(...)
@@ -198,10 +198,10 @@ Isso mantém a API Rust-side de desktop notification disponível via `Notificati
 O resultado é:
 
 - código Rust do app pode ainda disparar notifications nativas
-- webviews externas como Slack não são mais forçadas ao Tauri IPC notification path
+- webviews externas como Slack nêo sêo mais forçadas ao Tauri IPC notification path
 - o native CEF notification shim permanece autoritativo dentro da webview externa
 
-## Verificação realizada
+## Verificaçêo realizada
 
 ### Build verification
 
@@ -211,7 +211,7 @@ Em `app/src-tauri`:
 - `cargo check --features cef` passou para as mudanças principais de notification
 - `cargo check --features cef` também passou após vendorar `tauri-plugin-notification` e remover seu JS init script
 
-Uma tentativa posterior de `cargo check` para o trabalho de Slack DevTools bypass foi bloqueada por outro processo Cargo rodando segurando o build lock, mas as mudanças foram localizadas e a formatação completou.
+Uma tentativa posterior de `cargo check` para o trabalho de Slack DevTools bypass foi bloqueada por outro processo Cargo rodando segurando o build lock, mas as mudanças foram localizadas e a formataçêo completou.
 
 ### Runtime verification
 
@@ -232,29 +232,29 @@ Isso confirmou:
 - Slack estava rodando dentro da CEF webview
 - CEF remote debugging estava ativo
 
-### Diagnóstico de contenção do Slack scanner
+### Diagnóstico de contençêo do Slack scanner
 
-A princípio, a razão principal pela qual DevTools inspection falhava para o Slack era que o próprio app estava anexando ao Slack target sobre CDP:
+A princípio, a razêo principal pela qual DevTools inspection falhava para o Slack era que o próprio app estava anexando ao Slack target sobre CDP:
 
 - o Slack scanner auto-anexava
 - a long-lived per-account CDP session também anexava
 
 Era por isso que sessions manuais de DevTools desconectavam mesmo quando o target existia.
 
-O bypass de debug confirmou isso produzindo logs de que ambos os paths de anexação interna foram skipados.
+O bypass de debug confirmou isso produzindo logs de que ambos os paths de anexaçêo interna foram skipados.
 
 ## Findings finais de DevTools
 
-Depois que os paths CDP específicos do Slack foram desabilitados, DevTools ainda podia desconectar mesmo para o target `OpenHuman` page. Isso mostrou que o issue remanescente não era Slack-specific.
+Depois que os paths CDP específicos do Slack foram desabilitados, DevTools ainda podia desconectar mesmo para o target `OpenHuman` page. Isso mostrou que o issue remanescente nêo era Slack-specific.
 
-Verificação live mostrou:
+Verificaçêo live mostrou:
 
 - o backend ativo estava em `127.0.0.1:9222`
 - `localhost` era inconsistente durante checks
 - Brave já tinha múltiplas connections estabelecidas a `127.0.0.1:9222`
 - o app `OpenHuman` rodando estava escutando naquela porta
 
-Explicação mais provável:
+Explicaçêo mais provável:
 
 - múltiplas sessions DevTools frontend existentes no Brave já estavam conectadas
 - reabrir novas inspector tabs causava connection churn
@@ -270,19 +270,19 @@ Uso recomendado de DevTools:
 
 ### 1. O real helper bundle estava stale no início
 
-Durante verificação live, o main app binary continha a nova instrumentação de notification mas os bundled macOS helper apps não.
+Durante verificaçêo live, o main app binary continha a nova instrumentaçêo de notification mas os bundled macOS helper apps nêo.
 
 Isso acabou sendo um issue de packaging:
 
 - o binário `cargo-tauri` instalado estava stale
-- helper executables são bundled pelo CLI/bundler
-- rebuildar o app sozinho não era suficiente para refresh dos helper binaries
+- helper executables sêo bundled pelo CLI/bundler
+- rebuildar o app sozinho nêo era suficiente para refresh dos helper binaries
 
 Para prevenir isso de recorrer, o script local de bootstrap do CLI foi atualizado:
 
 - `scripts/ensure-tauri-cli.sh`
 
-Ele agora reinstala `cargo-tauri` vendorado quando os sources de `tauri-cef` vendorado são mais novos que o binário instalado da CLI.
+Ele agora reinstala `cargo-tauri` vendorado quando os sources de `tauri-cef` vendorado sêo mais novos que o binário instalado da CLI.
 
 ### 2. O live macOS renderer path usa `cef-helper`
 
@@ -290,11 +290,11 @@ Um detalhe importante de debug foi que o real live renderer helper no macOS esta
 
 - `app/src-tauri/vendor/tauri-cef/cef-helper/src/notification.rs`
 
-e não só o arquivo runtime-side de notification em:
+e nêo só o arquivo runtime-side de notification em:
 
 - `app/src-tauri/vendor/tauri-cef/crates/tauri-runtime-cef/src/notification.rs`
 
-Então o shim helper-side foi instrumentado diretamente com:
+Entêo o shim helper-side foi instrumentado diretamente com:
 
 - install logs
 - execution logs
@@ -368,44 +368,44 @@ Isso foi feito para o macOS notification path e o Linux path para consistência.
 
 Depois desse fix, o manual helper trigger produziu uma actual OS notification com sucesso.
 
-### 6. Mensagens `Invalid UTF-16 string` foram observadas mas não eram o blocker
+### 6. Mensagens `Invalid UTF-16 string` foram observadas mas nêo eram o blocker
 
 Durante testes manuais de notification, CEF emitiu:
 
 - `Invalid UTF-16 string`
 
-Esses warnings apareciam antes de IPC e dispatch logs bem-sucedidos de notification, então foram tratados como warnings barulhentos de string conversion em vez do root failure.
+Esses warnings apareciam antes de IPC e dispatch logs bem-sucedidos de notification, entêo foram tratados como warnings barulhentos de string conversion em vez do root failure.
 
-### 7. Slack ainda não usa automaticamente as browser notification APIs para messages reais
+### 7. Slack ainda nêo usa automaticamente as browser notification APIs para messages reais
 
-Depois de helper-side execution logging ter sido adicionado, uma mensagem real de incoming Slack **não** produziu:
+Depois de helper-side execution logging ter sido adicionado, uma mensagem real de incoming Slack **nêo** produziu:
 
 - `[cef-helper-notify] execute source=0 ...`
 - `[cef-helper-notify] execute source=1 ...`
 
-Isso significa que o real incoming-message path nesta sessão Slack embutida não está atualmente batendo em:
+Isso significa que o real incoming-message path nesta sessêo Slack embutida nêo está atualmente batendo em:
 
 - `new Notification(...)`
 - `ServiceWorkerRegistration.prototype.showNotification(...)`
 
-Então o problema remanescente não é mais CEF notification transport. O problema remanescente é runtime behavior Slack-specific neste ambiente embutido.
+Entêo o problema remanescente nêo é mais CEF notification transport. O problema remanescente é runtime behavior Slack-specific neste ambiente embutido.
 
 ### 8. Uma tentativa de hard lock em `window.Notification` quebrou o rendering do Slack
 
 Um experimento tentou prevenir que Slack sobrescrevesse os notification hooks instalados pelo helper, tornando-os efetivamente non-overridable.
 
-Isso fez Slack renderizar uma tela em branco, então essa mudança de hardening foi revertida.
+Isso fez Slack renderizar uma tela em branco, entêo essa mudança de hardening foi revertida.
 
 Estado seguro atual:
 
 - Slack renderiza normalmente
 - helper shim instala
 - manual helper trigger funciona
-- automatic incoming-message notifications ainda não usam as browser notification APIs
+- automatic incoming-message notifications ainda nêo usam as browser notification APIs
 
 ### 9. Estratégia de fallback: sintetizar notifications a partir do Slack scanner
 
-Porque o próprio incoming-message path do Slack não estava invocando browser notification APIs, um path de fallback foi adicionado ao Slack scanner:
+Porque o próprio incoming-message path do Slack nêo estava invocando browser notification APIs, um path de fallback foi adicionado ao Slack scanner:
 
 - `app/src-tauri/src/slack_scanner/mod.rs`
 - `app/src-tauri/src/webview_accounts/mod.rs`
@@ -416,13 +416,13 @@ A lógica do scanner foi atualizada para:
 - skipar notifications no primeiro scan
 - emitir uma native notification quando um channel unread count aumenta depois
 
-No entanto, verificação live mostrou que o scanner path não estava de fato ativo porque o app estava sem o scanner registry no managed state.
+No entanto, verificaçêo live mostrou que o scanner path nêo estava de fato ativo porque o app estava sem o scanner registry no managed state.
 
 Log observado:
 
 - `[webview-accounts] slack ScannerRegistry not in app state`
 
-Então o scanner-based fallback está patched no código, mas ainda precisa que o app builder maneje `slack_scanner::ScannerRegistry::new()` em:
+Entêo o scanner-based fallback está patched no código, mas ainda precisa que o app builder maneje `slack_scanner::ScannerRegistry::new()` em:
 
 - `app/src-tauri/src/lib.rs`
 
@@ -438,13 +438,13 @@ Isso significa que checks estilo Slack devem agora ver notification permission c
 
 `openhuman-cursor` foi atualizado para que:
 
-- shell-side notifications são enabled por default
+- shell-side notifications sêo enabled por default
 - o `tauri-cef` vendorado inclui o runtime permission fix
-- browser notification handlers são cleaned up no close da webview
+- browser notification handlers sêo cleaned up no close da webview
 - manual helper-triggered notifications alcançam o OS com sucesso
-- entrega de native notification app-side não depende mais de um Tokio runtime no callback thread
+- entrega de native notification app-side nêo depende mais de um Tokio runtime no callback thread
 
-### Distinção remanescente
+### Distinçêo remanescente
 
 Há duas preocupações separadas:
 
@@ -465,8 +465,8 @@ Verified working:
 
 Still not working automatically:
 
-- mensagens reais incoming de Slack não surfacem atualmente pelas browser notification APIs nesta embedded session
-- scanner-driven fallback notifications não vão rodar até o scanner registry ser re-habilitado no app state
+- mensagens reais incoming de Slack nêo surfacem atualmente pelas browser notification APIs nesta embedded session
+- scanner-driven fallback notifications nêo vêo rodar até o scanner registry ser re-habilitado no app state
 
 ## Files Changed
 
@@ -503,5 +503,5 @@ Próximo functional fix recomendado:
 
 Trabalho de cleanup secundário:
 
-1. Remover instrumentação temporária de helper/debug uma vez que notification behavior esteja finalizado.
+1. Remover instrumentaçêo temporária de helper/debug uma vez que notification behavior esteja finalizado.
 2. Se inspection mais limpa ainda for necessária, move remote debugging para fora de `9222` para uma porta dedicada como `9333`.

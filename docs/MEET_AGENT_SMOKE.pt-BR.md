@@ -1,8 +1,8 @@
-> 🇧🇷 Tradução pt-BR. Original: [MEET_AGENT_SMOKE.md](MEET_AGENT_SMOKE.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [MEET_AGENT_SMOKE.md](MEET_AGENT_SMOKE.md)
 
 # Meet-agent live loop — runbook de smoke test
 
-Validação end-to-end de que o agent ouve, pensa e fala numa
+Validaçêo end-to-end de que o agent ouve, pensa e fala numa
 chamada real do Google Meet. Dois laptops é o mais fácil (Laptop A roda
 OpenHuman + entra no Meet como o agent; Laptop B é o host humano que cria
 a chamada e ouve a voz do agent).
@@ -12,7 +12,7 @@ a chamada e ouve a voz do agent).
 1. Faça sign in no OpenHuman para que um session token de backend exista. Sem
    ele, todos os três estágios de brain (STT/LLM/TTS) silenciosamente fazem
    fallback para stubs e você só ouvirá um tom de 200 ms — útil para smoke de
-   plumbing mas não o loop real.
+   plumbing mas nêo o loop real.
 2. Garanta que o submódulo vendorado `tauri-cef` esteja em
    `feat/openhuman-audio-handler` (ou qualquer branch que carregue o módulo
    `audio` — veja `app/src-tauri/vendor/tauri-cef`).
@@ -29,9 +29,9 @@ a chamada e ouve a voz do agent).
    - Uma janela CEF dedicada abre. A barra de título lê
      "Meet — OpenHuman Agent".
 3. **Laptop B**: admita o agent do lobby.
-4. Confirme que as live captions do Meet estão ligadas. A ponte de captions auto-clica
+4. Confirme que as live captions do Meet estêo ligadas. A ponte de captions auto-clica
    "Turn on captions" até ~30 vezes durante o primeiro minuto; se o
-   botão não for achado (Meet UI muda), habilite CC manualmente.
+   botêo nêo for achado (Meet UI muda), habilite CC manualmente.
 5. Fale uma frase de wake-word no mic da chamada. Exemplos:
    - "Hey, OpenHuman — remember to email Bob about the launch."
    - "Hey OpenHuman, follow up with the design team next week."
@@ -44,9 +44,9 @@ a chamada e ouve a voz do agent).
 
 ### Listen path (captions Meet → agent)
 
-- O CEF audio handler / path de STT Whisper **não** é o listen path
-  da chamada live; não espere log lines `cef stream start` ou `push_listen_pcm`
-  (esses módulos são mantidos na tree como `_legacy_listen` para um
+- O CEF audio handler / path de STT Whisper **nêo** é o listen path
+  da chamada live; nêo espere log lines `cef stream start` ou `push_listen_pcm`
+  (esses módulos sêo mantidos na tree como `_legacy_listen` para um
   opt-in futuro).
 
 - Faça tail dos file logs (`~/Library/Application Support/OpenHuman/logs/`):
@@ -60,7 +60,7 @@ a chamada e ouve a voz do agent).
   [meet-agent] caption turn done request_id=… reply_chars=… synth_samples=…
   ```
 
-- Se `captions drained` nunca loga, a ponte de captions não achou
+- Se `captions drained` nunca loga, a ponte de captions nêo achou
   a region de caption do Meet — ou CC está off (auto-enable falhou) ou
   Meet mudou o DOM e o seletor `aria-label="Captions"`
   precisa ser atualizado em `captions_bridge.js`. Confirme via o console da
@@ -86,14 +86,14 @@ a chamada e ouve a voz do agent).
 
 - Laptop B vê o SVG do mascot OpenHuman no tile do agent.
   Confirma que `--use-file-for-fake-video-capture` continua ativo (o
-  speak path não quebra isso).
+  speak path nêo quebra isso).
 
-## Coisas que NÃO devem acontecer
+## Coisas que NêO devem acontecer
 
-- Prompt macOS de screen recording / permissão de microphone.
+- Prompt macOS de screen recording / permissêo de microphone.
 - Prompt macOS para instalar um system audio driver / kext.
 - O indicator de mic da window principal do OpenHuman ligando (nós tap o
-  áudio do CEF no nível do renderer, não via o mic do OS).
+  áudio do CEF no nível do renderer, nêo via o mic do OS).
 
 ## Common failure modes
 

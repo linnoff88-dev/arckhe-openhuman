@@ -73,7 +73,7 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Arquitetura</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Domínios</span></a>
           <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Testes</span></a>
@@ -128,7 +128,7 @@
         <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Stack mínima</h3>
         <ul class="space-y-2 text-neutral-300">
           <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Node 20+</strong> (LTS recomendado) — runtime do Vite, ESLint, Vitest</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>pnpm</strong> via <code>corepack enable</code> — versão fixada pelo campo <code>packageManager</code> do <code>package.json</code> raiz</span></li>
+          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>pnpm</strong> via <code>corepack enable</code> — versêo fixada pelo campo <code>packageManager</code> do <code>package.json</code> raiz</span></li>
           <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Rust stable</strong> via <code>rustup</code> — compila <code>openhuman-core</code> e o Tauri shell</span></li>
           <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Git</strong> — fork-based workflow exige remotes <code>origin</code> e <code>upstream</code> distintos</span></li>
         </ul>
@@ -151,12 +151,12 @@
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">Habilite Corepack <strong>antes</strong> de clonar: <code>corepack enable</code>. Assim o pnpm é instalado automaticamente na versão correta na primeira vez que você roda qualquer comando no repo. Sem isso, você pode acabar com uma versão divergente que quebra o lockfile.</p>
+        <p class="text-neutral-300">Habilite Corepack <strong>antes</strong> de clonar: <code>corepack enable</code>. Assim o pnpm é instalado automaticamente na versêo correta na primeira vez que você roda qualquer comando no repo. Sem isso, você pode acabar com uma versêo divergente que quebra o lockfile.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Versão do Node</h4><p class="text-sm text-neutral-300">Use <code>nvm</code> ou <code>fnm</code> para fixar 20.x. Mais novo costuma funcionar mas não é garantido.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Toolchain Rust</h4><p class="text-sm text-neutral-300">Estável (não nightly). <code>rustup component add rustfmt clippy</code> para format e lint.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Versêo do Node</h4><p class="text-sm text-neutral-300">Use <code>nvm</code> ou <code>fnm</code> para fixar 20.x. Mais novo costuma funcionar mas nêo é garantido.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Toolchain Rust</h4><p class="text-sm text-neutral-300">Estável (nêo nightly). <code>rustup component add rustfmt clippy</code> para format e lint.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Espaço em disco</h4><p class="text-sm text-neutral-300">Reserve ~10 GB. <code>target/</code> Rust e <code>node_modules/</code> crescem rápido.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">RAM</h4><p class="text-sm text-neutral-300">8 GB compila mas sofre. 16 GB+ é confortável para rodar dev:app + cargo check em paralelo.</p></div>
       </div>
@@ -208,7 +208,7 @@ git fetch upstream</code></pre>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NÃO fazer</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Push direto em <code>upstream</code> (polui branches do repo oficial)</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Commitar em <code>main</code> (CLAUDE.md proíbe explicitamente)</span></li>
@@ -232,7 +232,7 @@ git fetch upstream</code></pre>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Da raiz, <code>pnpm install</code> resolve o workspace inteiro de uma vez — TypeScript, ESLint, Vite, Vitest, Tauri JS APIs e tudo no workspace <code>app/</code>. <strong class="text-blue-400">Use pnpm</strong>: npm e yarn quebram a resolução.
+        Da raiz, <code>pnpm install</code> resolve o workspace inteiro de uma vez — TypeScript, ESLint, Vite, Vitest, Tauri JS APIs e tudo no workspace <code>app/</code>. <strong class="text-blue-400">Use pnpm</strong>: npm e yarn quebram a resoluçêo.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -257,9 +257,9 @@ pnpm -r ls --depth -1</code></pre>
         <div class="flex items-start space-x-4">
           <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">1</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Resolução de lockfile</h4>
+            <h4 class="font-semibold text-white mb-2">Resoluçêo de lockfile</h4>
             <p class="text-sm text-neutral-400 mb-3">pnpm lê <code>pnpm-lock.yaml</code> e <code>pnpm-workspace.yaml</code>.</p>
-            <p class="text-neutral-300 text-sm">Workspace packages são symlinkados — alterações em um pacote são vistas pelos outros sem reinstall.</p>
+            <p class="text-neutral-300 text-sm">Workspace packages sêo symlinkados — alterações em um pacote sêo vistas pelos outros sem reinstall.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -267,7 +267,7 @@ pnpm -r ls --depth -1</code></pre>
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2">Husky hooks</h4>
             <p class="text-sm text-neutral-400 mb-3">Setup automático pós-install.</p>
-            <p class="text-neutral-300 text-sm">Pre-push roda <code>pnpm rust:check</code> — falha se o Tauri shell não compila.</p>
+            <p class="text-neutral-300 text-sm">Pre-push roda <code>pnpm rust:check</code> — falha se o Tauri shell nêo compila.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -275,7 +275,7 @@ pnpm -r ls --depth -1</code></pre>
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2">tauri:ensure invocado</h4>
             <p class="text-sm text-neutral-400 mb-3">Postinstall garante CLI correta.</p>
-            <p class="text-neutral-300 text-sm">Roda <code>scripts/ensure-tauri-cli.sh</code> — instala a CLI vendorizada se não estiver presente.</p>
+            <p class="text-neutral-300 text-sm">Roda <code>scripts/ensure-tauri-cli.sh</code> — instala a CLI vendorizada se nêo estiver presente.</p>
           </div>
         </div>
       </div>
@@ -296,14 +296,14 @@ pnpm -r ls --depth -1</code></pre>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        O runtime do OpenHuman é <strong class="text-blue-400">CEF</strong> (Chromium Embedded Framework), não o WebView nativo padrão do Tauri. Só a CLI vendorizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code> sabe empacotar Chromium em <code>Contents/Frameworks/</code> do bundle final.
+        O runtime do OpenHuman é <strong class="text-blue-400">CEF</strong> (Chromium Embedded Framework), nêo o WebView nativo padrêo do Tauri. Só a CLI vendorizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code> sabe empacotar Chromium em <code>Contents/Frameworks/</code> do bundle final.
       </p>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção: stock CLI quebra</h3>
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atençêo: stock CLI quebra</h3>
         <p class="text-neutral-300 mb-3">Usar <code>@tauri-apps/cli</code> oficial produz um bundle <strong>quebrado</strong> que crasha no boot com:</p>
         <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-3 overflow-x-auto"><code>panic: cef::library_loader::LibraryLoader::new</code></pre>
-        <p class="text-neutral-300 mt-3 text-sm">O panic acontece porque o loader procura Chromium em <code>Contents/Frameworks/</code> e não encontra — a CLI stock não copia para lá.</p>
+        <p class="text-neutral-300 mt-3 text-sm">O panic acontece porque o loader procura Chromium em <code>Contents/Frameworks/</code> e nêo encontra — a CLI stock nêo copia para lá.</p>
       </div>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -321,7 +321,7 @@ cargo install --locked \
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">Se algum colega instalou <code>cargo install tauri-cli</code> ou usou <code>cargo install --force</code> em outro projeto, ele pode ter sobrescrito a vendored. O sintoma é <code>pnpm dev:app</code> abrir uma janela em branco que crasha em alguns segundos. <strong>Solução:</strong> rodar o comando de install <code>--path</code> acima.</p>
+        <p class="text-neutral-300">Se algum colega instalou <code>cargo install tauri-cli</code> ou usou <code>cargo install --force</code> em outro projeto, ele pode ter sobrescrito a vendored. O sintoma é <code>pnpm dev:app</code> abrir uma janela em branco que crasha em alguns segundos. <strong>Soluçêo:</strong> rodar o comando de install <code>--path</code> acima.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -329,7 +329,7 @@ cargo install --locked \
           <h4 class="font-bold text-emerald-400 mb-4">✓ Sinais de CLI correta</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Janela abre e renderiza UI</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>cargo tauri --version</code> reporta versão CEF-aware</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>cargo tauri --version</code> reporta versêo CEF-aware</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Bundle <code>.app</code> tem <code>Frameworks/</code> populado</span></li>
           </ul>
         </div>
@@ -344,8 +344,8 @@ cargo install --locked \
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">iOS é diferente</h4><p class="text-sm text-neutral-300"><code>pnpm tauri:ios:dev</code> usa <code>@tauri-apps/cli@^2</code> stock via <code>npx</code> — iOS não usa CEF.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Localização vendor</h4><p class="text-sm text-neutral-300"><code>app/src-tauri/vendor/tauri-cef/</code> é um fork interno do Tauri com patches CEF.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">iOS é diferente</h4><p class="text-sm text-neutral-300"><code>pnpm tauri:ios:dev</code> usa <code>@tauri-apps/cli@^2</code> stock via <code>npx</code> — iOS nêo usa CEF.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Localizaçêo vendor</h4><p class="text-sm text-neutral-300"><code>app/src-tauri/vendor/tauri-cef/</code> é um fork interno do Tauri com patches CEF.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Por que CEF?</h4><p class="text-sm text-neutral-300">Embedded providers (WhatsApp, Slack, etc.) precisam de Chromium consistente cross-platform.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Lock file</h4><p class="text-sm text-neutral-300"><code>--locked</code> é importante — sem ele <code>cargo install</code> pode pegar versões diferentes de deps.</p></div>
       </div>
@@ -359,7 +359,7 @@ cargo install --locked \
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Antes de subir a UI, valide que o <strong class="text-blue-400">crate Rust</strong> compila. São dois <code>Cargo.toml</code>: o da raiz (core) e o do shell Tauri em <code>app/src-tauri/</code>. Cada um precisa do seu check.
+        Antes de subir a UI, valide que o <strong class="text-blue-400">crate Rust</strong> compila. Sêo dois <code>Cargo.toml</code>: o da raiz (core) e o do shell Tauri em <code>app/src-tauri/</code>. Cada um precisa do seu check.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -384,8 +384,8 @@ pnpm rust:check</code></pre>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">⏱️</span> Primeira compilação demora</h3>
-        <p class="text-neutral-300">A primeira <code>cargo build</code> pode levar 5-15 minutos porque baixa e compila ~400 crates. Builds incrementais subsequentes são na casa de segundos. Não cancele achando que travou.</p>
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">⏱️</span> Primeira compilaçêo demora</h3>
+        <p class="text-neutral-300">A primeira <code>cargo build</code> pode levar 5-15 minutos porque baixa e compila ~400 crates. Builds incrementais subsequentes sêo na casa de segundos. Nêo cancele achando que travou.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -396,15 +396,15 @@ pnpm rust:check</code></pre>
       </div>
     </section>
 
-    <!-- TÓPICO 6 - Verificação -->
+    <!-- TÓPICO 6 - Verificaçêo -->
     <section id="topico-6" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">✅ Verificação final do setup</h2>
+        <h2 class="text-2xl font-bold">✅ Verificaçêo final do setup</h2>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Quatro comandos confirmam que tudo está pronto. São os <strong class="text-blue-400">mesmos checks do CI</strong> — passar localmente significa que seu PR não vai vermelhar por gosto.
+        Quatro comandos confirmam que tudo está pronto. Sêo os <strong class="text-blue-400">mesmos checks do CI</strong> — passar localmente significa que seu PR nêo vai vermelhar por gosto.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -421,16 +421,16 @@ pnpm rust:check    # cargo check do Tauri shell</code></pre>
           <h4 class="font-bold text-emerald-400 mb-4">✓ Tudo verde significa</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>TS compila sem erro de tipo</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>ESLint não tem violações</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>ESLint nêo tem violações</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Código formatado (Prettier + rustfmt)</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tauri shell Rust compila</span></li>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Não force push se</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ Nêo force push se</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Algum check acima falha</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você não rodou format antes</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você nêo rodou format antes</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Husky pre-push reporta erro</span></li>
           </ul>
         </div>
@@ -438,13 +438,13 @@ pnpm rust:check    # cargo check do Tauri shell</code></pre>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Auto-format antes de commit</h3>
-        <p class="text-neutral-300">Rode <code>pnpm format</code> (sem o <code>:check</code>) periodicamente — ele escreve as correções. Não precisa pensar em estilo de código no review.</p>
+        <p class="text-neutral-300">Rode <code>pnpm format</code> (sem o <code>:check</code>) periodicamente — ele escreve as correções. Nêo precisa pensar em estilo de código no review.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">typecheck = compile</h4><p class="text-sm text-neutral-300">São aliases no <code>package.json</code> do workspace <code>app</code>. Mesmo comando, dois nomes históricos.</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">typecheck = compile</h4><p class="text-sm text-neutral-300">Sêo aliases no <code>package.json</code> do workspace <code>app</code>. Mesmo comando, dois nomes históricos.</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">ESLint --cache</h4><p class="text-sm text-neutral-300">Cache em <code>.eslintcache</code> torna runs subsequentes quase instantâneos.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">--no-verify</h4><p class="text-sm text-neutral-300">Só use quando o hook falha em código que você NÃO tocou (breakage pré-existente).</p></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">--no-verify</h4><p class="text-sm text-neutral-300">Só use quando o hook falha em código que você NêO tocou (breakage pré-existente).</p></div>
         <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Coverage gate</h4><p class="text-sm text-neutral-300">CI exige ≥80% de cobertura nas linhas alteradas — testes desde já.</p></div>
       </div>
     </section>
@@ -456,14 +456,14 @@ pnpm rust:check    # cargo check do Tauri shell</code></pre>
         <div class="space-y-4 mb-8">
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Stack mínima:</strong> <span class="text-neutral-400">Node 20+, pnpm via Corepack, Rust estável, Git com SSH</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Fork-based workflow:</strong> <span class="text-neutral-400"><code>origin</code> = seu fork, <code>upstream</code> = tinyhumansai/openhuman fetch-only</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">pnpm da raiz:</strong> <span class="text-neutral-400">resolve workspace inteiro; npm/yarn quebram resolução</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">pnpm da raiz:</strong> <span class="text-neutral-400">resolve workspace inteiro; npm/yarn quebram resoluçêo</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">CLI vendorizada CEF:</strong> <span class="text-neutral-400">stock cli quebra com panic CEF; <code>pnpm tauri:ensure</code> mantém certa</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Dois Cargo.toml:</strong> <span class="text-neutral-400">core (raiz) e shell (<code>app/src-tauri/</code>)</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Quatro checks finais:</strong> <span class="text-neutral-400">typecheck, lint, format:check, rust:check</span></div></div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
           <h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3>
-          <p class="text-neutral-300">2.2 - Variáveis e configuração: <code>.env</code> raiz, <code>app/.env.local</code> e o TOML do core</p>
+          <p class="text-neutral-300">2.2 - Variáveis e configuraçêo: <code>.env</code> raiz, <code>app/.env.local</code> e o TOML do core</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-4">
           <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a>

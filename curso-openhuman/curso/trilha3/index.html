@@ -99,7 +99,7 @@
             <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span>
           </a>
           <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors">
-            <span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span>
+            <span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span>
           </a>
           <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10">
             <span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span>
@@ -149,7 +149,7 @@
         </div>
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
           <div class="text-xl font-bold text-purple-400">~2h30</div>
-          <div class="text-xs text-neutral-400">Duração</div>
+          <div class="text-xs text-neutral-400">Duraçêo</div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
           <div class="text-xl font-bold text-purple-400">Intermed.</div>
@@ -215,7 +215,7 @@
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
               <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O OpenHuman fala com pessoas através de provedores externos (Slack, Discord, WhatsApp, Telegram, iMessage, Gmail, Google Meet, LinkedIn). Cada provedor é uma <em>conta de webview</em> hospedada dentro da própria desktop app.</p></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber quais canais existem e como eles se autenticam é o ponto de partida para qualquer fluxo de comunicação. Não há "adapter remoto" — tudo roda na sua máquina.</p></div>
+              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber quais canais existem e como eles se autenticam é o ponto de partida para qualquer fluxo de comunicaçêo. Nêo há "adapter remoto" — tudo roda na sua máquina.</p></div>
               <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Webview account, CEF, provedor migrado vs legacy, OAuth vs cookie-auth.</p></div>
             </div>
           </div>
@@ -229,9 +229,9 @@
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Você faz login dentro da janela embarcada exatamente como faria no navegador. A sessão (cookies, storage) fica isolada por provedor em um perfil CEF persistente.</p></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Esse modelo elimina API tokens manuais e funciona com provedores que não têm API pública (web.whatsapp.com, web.telegram.org).</p></div>
-              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">CEF profile, perfil isolado por conta, persistência de sessão, re-login só quando o provedor expira.</p></div>
+              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Você faz login dentro da janela embarcada exatamente como faria no navegador. A sessêo (cookies, storage) fica isolada por provedor em um perfil CEF persistente.</p></div>
+              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Esse modelo elimina API tokens manuais e funciona com provedores que nêo têm API pública (web.whatsapp.com, web.telegram.org).</p></div>
+              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">CEF profile, perfil isolado por conta, persistência de sessêo, re-login só quando o provedor expira.</p></div>
             </div>
           </div>
         </div>
@@ -244,8 +244,8 @@
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Provedores migrados (whatsapp, telegram, slack, discord) são lidos via Chrome DevTools Protocol — <code>Network.*</code>, <code>Page.*</code>, <code>Emulation.*</code> — sem injetar nenhum JavaScript dentro da página de terceiro.</p></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reduz superfície de ataque, evita quebra silenciosa quando o provedor atualiza, e mantém o código host fora de origens que não controlamos.</p></div>
+              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Provedores migrados (whatsapp, telegram, slack, discord) sêo lidos via Chrome DevTools Protocol — <code>Network.*</code>, <code>Page.*</code>, <code>Emulation.*</code> — sem injetar nenhum JavaScript dentro da página de terceiro.</p></div>
+              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Reduz superfície de ataque, evita quebra silenciosa quando o provedor atualiza, e mantém o código host fora de origens que nêo controlamos.</p></div>
               <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">CDP, scanner por provedor (<code>src/*_scanner/</code>), regra "nenhum init script novo", scraping observável a partir do Rust.</p></div>
             </div>
           </div>
@@ -259,8 +259,8 @@
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes da migração CDP, alguns provedores usavam um pequeno <code>runtime.js</code> injetado para fazer scraping. Esses ficaram "grandfathered" — funcionam, mas não devem crescer.</p></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você vai encontrar código legacy ao depurar Gmail/LinkedIn. Saber o limite ("não adicione JS novo") evita PRs rejeitados.</p></div>
+              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes da migraçêo CDP, alguns provedores usavam um pequeno <code>runtime.js</code> injetado para fazer scraping. Esses ficaram "grandfathered" — funcionam, mas nêo devem crescer.</p></div>
+              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você vai encontrar código legacy ao depurar Gmail/LinkedIn. Saber o limite ("nêo adicione JS novo") evita PRs rejeitados.</p></div>
               <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Init script, recipe files, política "shrink, not grow", risco de injetar em origem de terceiro.</p></div>
             </div>
           </div>
@@ -285,12 +285,12 @@
           <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
             <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
             <span class="text-lg">🛠️</span>
-            <div><span class="font-medium">Troubleshooting de pareamento</span><span class="text-neutral-500 text-sm ml-2">- Quando o login não cola</span></div>
+            <div><span class="font-medium">Troubleshooting de pareamento</span><span class="text-neutral-500 text-sm ml-2">- Quando o login nêo cola</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
               <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Falhas comuns: cookies expirados, 2FA novo, QR do WhatsApp expirou, perfil CEF corrompido. Diagnóstico vai do log do scanner até reset do perfil.</p></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A maior parte do "OpenHuman não me responde no Slack" é pareamento, não bug no agente.</p></div>
+              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A maior parte do "OpenHuman nêo me responde no Slack" é pareamento, nêo bug no agente.</p></div>
               <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Logs com prefixo <code>[scanner]</code>/<code>[channels]</code>, reset de perfil, re-login forçado, status no painel de Channels.</p></div>
             </div>
           </div>
@@ -319,7 +319,7 @@
           <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
             <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
             <span class="text-lg">🗺️</span>
-            <div><span class="font-medium">Arquitetura da memória</span><span class="text-neutral-500 text-sm ml-2">- Visão de cima</span></div>
+            <div><span class="font-medium">Arquitetura da memória</span><span class="text-neutral-500 text-sm ml-2">- Visêo de cima</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
@@ -338,8 +338,8 @@
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Loop de fundo (heartbeat) que avalia tasks de sistema e usuário a cada tick (5+ min). Cada tarefa recebe decisão Skip/Act/Escalate via modelo local.</p></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o que faz o OpenHuman se mexer sem você. Saber como funciona separa "tarefa esquecida" de "tarefa decidiu não agir".</p></div>
+              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Loop de fundo (heartbeat) que avalia tasks de sistema e usuário a cada tick (5+ min). Cada tarefa recebe decisêo Skip/Act/Escalate via modelo local.</p></div>
+              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o que faz o OpenHuman se mexer sem você. Saber como funciona separa "tarefa esquecida" de "tarefa decidiu nêo agir".</p></div>
               <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Heartbeat, system tasks, user tasks, write-intent vs read-only, approval gate.</p></div>
             </div>
           </div>
@@ -364,7 +364,7 @@
           <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
             <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
             <span class="text-lg">🧮</span>
-            <div><span class="font-medium">Embeddings e busca semântica</span><span class="text-neutral-500 text-sm ml-2">- Achar pelo sentido, não pela palavra</span></div>
+            <div><span class="font-medium">Embeddings e busca semântica</span><span class="text-neutral-500 text-sm ml-2">- Achar pelo sentido, nêo pela palavra</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
@@ -383,9 +383,9 @@
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Threads são a unidade canônica de conversa no OpenHuman pós-unificação (`/chat`). Conversations legadas foram absorvidas. Cada thread tem mensagens, participantes e contexto vinculado.</p></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender o modelo evita confusão entre "rota antiga" e "rota nova" e ajuda a depurar quando uma mensagem cai na thread errada.</p></div>
-              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Thread store, participantes, canal de origem, unificação `/chat`.</p></div>
+              <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Threads sêo a unidade canônica de conversa no OpenHuman pós-unificaçêo (`/chat`). Conversations legadas foram absorvidas. Cada thread tem mensagens, participantes e contexto vinculado.</p></div>
+              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender o modelo evita confusêo entre "rota antiga" e "rota nova" e ajuda a depurar quando uma mensagem cai na thread errada.</p></div>
+              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Thread store, participantes, canal de origem, unificaçêo `/chat`.</p></div>
             </div>
           </div>
         </div>
@@ -434,7 +434,7 @@
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
               <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O runtime QuickJS que executava skills foi removido. Hoje <code>src/openhuman/skills/</code> guarda só metadados — descobrir, instalar, parsear e injetar referências.</p></div>
               <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Evita expectativa errada de "vou rodar meu JS dentro do core". O caminho atual é tools nativos + MCP.</p></div>
-              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Metadata-only, <code>ops_install</code>, <code>ops_discover</code>, injeção via prompt.</p></div>
+              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Metadata-only, <code>ops_install</code>, <code>ops_discover</code>, injeçêo via prompt.</p></div>
             </div>
           </div>
         </div>
@@ -448,7 +448,7 @@
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
               <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Catálogo dinâmico de ferramentas disponíveis para o agente, montado a partir do controller registry, MCP, e integrações ativas. Documentado em <code>gitbooks/developing/architecture/agent-harness.md</code>.</p></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender o harness mostra por que uma tool aparece (ou não) para o agente em determinado contexto.</p></div>
+              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender o harness mostra por que uma tool aparece (ou nêo) para o agente em determinado contexto.</p></div>
               <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Tool registry, allowed agents, schema input/output, tags.</p></div>
             </div>
           </div>
@@ -493,7 +493,7 @@
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
               <div><span class="text-purple-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Os domínios <code>cron</code> e <code>webhooks</code> publicam <code>DomainEvent</code> no event bus. Subscribers (<code>CronDeliverySubscriber</code>, <code>WebhookRequestSubscriber</code>) disparam fluxos do agente.</p></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a maneira nativa de fazer automação recorrente ("toda segunda às 8h…") ou reativa ("quando o Linear criar issue…").</p></div>
+              <div><span class="text-purple-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a maneira nativa de fazer automaçêo recorrente ("toda segunda às 8h…") ou reativa ("quando o Linear criar issue…").</p></div>
               <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Cron schedule, webhook trigger, settings page <code>/settings/webhooks-triggers</code>, event bus.</p></div>
             </div>
           </div>
@@ -523,7 +523,7 @@
 
     <!-- NAV TRILHA -->
     <div class="flex flex-col sm:flex-row gap-4 mt-12">
-      <a href="../trilha2/index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Trilha 2: Instalação</a>
+      <a href="../trilha2/index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Trilha 2: Instalaçêo</a>
       <a href="../trilha4/index.html" class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors">Trilha 4: Técnicas Avançadas →</a>
     </div>
 

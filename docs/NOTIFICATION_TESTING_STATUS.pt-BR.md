@@ -1,6 +1,6 @@
-> 🇧🇷 Tradução pt-BR. Original: [NOTIFICATION_TESTING_STATUS.md](NOTIFICATION_TESTING_STATUS.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [NOTIFICATION_TESTING_STATUS.md](NOTIFICATION_TESTING_STATUS.md)
 
-# Notificação OS Nativa — Status de Testes
+# Notificaçêo OS Nativa — Status de Testes
 
 Companion de `TAURI_CEF_FINDINGS_AND_CHANGES.md`.  
 Este arquivo é um checklist de referência rápida: o que está pronto, o que ainda é necessário e como testar.
@@ -14,14 +14,14 @@ Este arquivo é um checklist de referência rápida: o que está pronto, o que a
 | Mudança | Arquivo |
 |--------|------|
 | `NotifyRenderProcessHandler` wired em `TauriApp::render_process_handler` | `vendor/tauri-cef/crates/tauri-runtime-cef/src/cef_impl.rs` |
-| `run_cef_helper_process()` usa `NotifyApp` (não `None`) | `vendor/tauri-cef/crates/tauri-runtime-cef/src/lib.rs` |
+| `run_cef_helper_process()` usa `NotifyApp` (nêo `None`) | `vendor/tauri-cef/crates/tauri-runtime-cef/src/lib.rs` |
 | `notification::unregister(browser_id)` chamado no close do browser | `vendor/tauri-cef/crates/tauri-runtime-cef/src/cef_impl.rs` |
 | Logs de dispatch adicionados (`[cef-notify] dispatch` / dropped) | `vendor/tauri-cef/crates/tauri-runtime-cef/src/notification.rs` |
 | Logs de install `on_context_created` no runtime shim | `vendor/tauri-cef/crates/tauri-runtime-cef/src/notification.rs` |
 | Logs de install `on_context_created` no helper shim | `vendor/tauri-cef/cef-helper/src/notification.rs` |
 | Markers de debug: `window.__OPENHUMAN_CEF_NOTIFICATION_SHIM`, `__OPENHUMAN_CEF_NOTIFICATION_ORIGIN` | `vendor/tauri-cef/cef-helper/src/notification.rs` |
 | Entry point de teste manual: `window.__openhumanFireNotification(title, opts)` | `vendor/tauri-cef/cef-helper/src/notification.rs` |
-| `ensure-tauri-cli.sh` reinstala a CLI vendorada quando os sources de tauri-cef são mais novos | `scripts/ensure-tauri-cli.sh` |
+| `ensure-tauri-cli.sh` reinstala a CLI vendorada quando os sources de tauri-cef sêo mais novos | `scripts/ensure-tauri-cli.sh` |
 
 ### tauri-plugin-notification (vendorado para parar conflito de init-script)
 
@@ -31,15 +31,15 @@ Este arquivo é um checklist de referência rápida: o que está pronto, o que a
 | Dependency do plugin trocada de git rev para local path | `app/src-tauri/Cargo.toml` |
 | Chamada `.js_init_script(...)` removida do `init()` do plugin | `vendor/tauri-plugin-notification/src/lib.rs` |
 
-**Por que isso importava:** Sem essa mudança, o plugin injetava um shim JS que forwardava `new Notification(...)` para `http://ipc.localhost/plugin:notification|notify`. Esse IPC sempre falha com 500 em webviews de terceiros (Slack), sobrescrevendo o shim CEF e bloqueando toda entrega de notificação.
+**Por que isso importava:** Sem essa mudança, o plugin injetava um shim JS que forwardava `new Notification(...)` para `http://ipc.localhost/plugin:notification|notify`. Esse IPC sempre falha com 500 em webviews de terceiros (Slack), sobrescrevendo o shim CEF e bloqueando toda entrega de notificaçêo.
 
 ### app shell openhuman-cursor
 
 | Mudança | Arquivo |
 |--------|------|
 | Toggle default de notification setado para `true` | `src/notification_settings/mod.rs` |
-| Env bypass `OPENHUMAN_DISABLE_SLACK_SCANNER=1` para inspeção em DevTools | `src/webview_accounts/mod.rs` |
-| Notificação OS platform-specific com detecção de click adicionada | `src/webview_accounts/mod.rs` |
+| Env bypass `OPENHUMAN_DISABLE_SLACK_SCANNER=1` para inspeçêo em DevTools | `src/webview_accounts/mod.rs` |
+| Notificaçêo OS platform-specific com detecçêo de click adicionada | `src/webview_accounts/mod.rs` |
 | macOS: `mac-notification-sys` + `wait_for_click` + `std::thread::spawn` | `src/webview_accounts/mod.rs` |
 | Linux: `notify-rust` + `wait_for_action` + `std::thread::spawn` | `src/webview_accounts/mod.rs` |
 | Windows: fallback fire-and-forget via `NotificationExt` | `src/webview_accounts/mod.rs` |
@@ -49,7 +49,7 @@ Este arquivo é um checklist de referência rápida: o que está pronto, o que a
 | `notify-rust` adicionado às dependencies Linux | `app/src-tauri/Cargo.toml` |
 | Import `NotificationExt` escopado para `#[cfg(all(feature = "cef", windows))]` | `src/webview_accounts/mod.rs` |
 | `tokio::task::spawn_blocking` substituído por `std::thread::spawn` (corrige panic tokio do thread de callback CEF) | `src/webview_accounts/mod.rs` |
-| Scanner fallback: baseline de unread por canal, síntese de notificação delta-based | `src/slack_scanner/mod.rs` |
+| Scanner fallback: baseline de unread por canal, síntese de notificaçêo delta-based | `src/slack_scanner/mod.rs` |
 
 ---
 
@@ -60,7 +60,7 @@ Este arquivo é um checklist de referência rápida: o que está pronto, o que a
 **Arquivo:** `app/src-tauri/src/lib.rs`
 
 Esse fix já foi aplicado neste PR. `ScannerRegistry` está agora registrado no app
-state do Tauri, então o path de notificação fallback driven by scanner está ativo.
+state do Tauri, entêo o path de notificaçêo fallback driven by scanner está ativo.
 
 O seguinte foi adicionado em `lib.rs` dentro de `tauri::Builder::default()...manage(...)`:
 
@@ -71,8 +71,8 @@ O seguinte foi adicionado em `lib.rs` dentro de `tauri::Builder::default()...man
 
 Com essa mudança:
 - O scanner rastreia unread counts por canal
-- Quando o unread count de um canal aumenta, o scanner sintetiza uma notificação OS nativa
-- Este é o path fallback porque a sessão embutida do Slack não chama `new Notification(...)` para mensagens reais de incoming
+- Quando o unread count de um canal aumenta, o scanner sintetiza uma notificaçêo OS nativa
+- Este é o path fallback porque a sessêo embutida do Slack nêo chama `new Notification(...)` para mensagens reais de incoming
 
 ### 2. Verificar end-to-end com uma mensagem real de Slack incoming
 
@@ -124,9 +124,9 @@ Log esperado:
 [notify-cef][<account_id>] source=Window tag= silent=false title_chars=14 body_chars=13
 ```
 
-E um toast de notificação OS deve aparecer. Se nenhum toast aparece, o bloqueador está em `forward_native_notification` em `webview_accounts/mod.rs`.
+E um toast de notificaçêo OS deve aparecer. Se nenhum toast aparece, o bloqueador está em `forward_native_notification` em `webview_accounts/mod.rs`.
 
-### 5. Limpar a instrumentação de debug (pós-verificação)
+### 5. Limpar a instrumentaçêo de debug (pós-verificaçêo)
 
 Uma vez que notificações estejam funcionando confiavelmente, remova:
 
@@ -140,7 +140,7 @@ Uma vez que notificações estejam funcionando confiavelmente, remova:
 
 ## Como rodar o app corretamente
 
-O app **precisa** ser iniciado com `dev:app`, não `tauri dev` diretamente:
+O app **precisa** ser iniciado com `dev:app`, nêo `tauri dev` diretamente:
 
 ```bash
 cd app && pnpm dev:app
@@ -148,7 +148,7 @@ cd app && pnpm dev:app
 
 `dev:app` seta `CEF_PATH=$HOME/Library/Caches/tauri-cef` e garante que o `cargo-tauri` vendorado esteja instalado. Sem isso, o app dá panic no startup em `cef::library_loader` com `No such file or directory`.
 
-Localização de log live:
+Localizaçêo de log live:
 
 ```bash
 tail -f /tmp/openhuman-dev-app.log | grep --line-buffered "notify-cef\|notify-click\|scanner\|unread\|cef-notify"

@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [agentmemory-backend.md](agentmemory-backend.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [agentmemory-backend.md](agentmemory-backend.md)
 
 ---
 description: >-
@@ -29,15 +29,15 @@ Use o backend agentmemory se:
   coding agents e quer que OpenHuman compartilhe o mesmo durable store.
 - Você quer hybrid BM25 + vector + graph retrieval sem provisionar um
   embedder separado no lado OpenHuman.
-- Você prefere o lifecycle do agentmemory (consolidação, scoring de retenção,
-  auto-forget, extração de graph) ao unified store do OpenHuman.
+- Você prefere o lifecycle do agentmemory (consolidaçêo, scoring de retençêo,
+  auto-forget, extraçêo de graph) ao unified store do OpenHuman.
 
 Mantenha o backend default `sqlite` se:
 
-- Você quer operação single-process self-contained sem dependência de daemon externa.
+- Você quer operaçêo single-process self-contained sem dependência de daemon externa.
 - Você depende de features Memory Tree específicas do OpenHuman (chunking,
   sealing, summary trees) que operam sobre o SQLite store. O pipeline
-  Memory Tree não é afetado pelo trait backend — opera no document store do
+  Memory Tree nêo é afetado pelo trait backend — opera no document store do
   host, ortogonalmente — mas o backend agentmemory é mais valioso quando
   você já padronizou em agentmemory entre outros agents.
 
@@ -79,7 +79,7 @@ sem mudança.
 | `agentmemory_secret` | _none_ | HMAC bearer token opcional. Enviado como `Authorization: Bearer <secret>` |
 | `agentmemory_timeout_ms` | `5000` | Timeout reqwest per-request |
 
-Quando `backend == "agentmemory"`, os seguintes campos `MemoryConfig` existentes são **ignorados** — agentmemory é dono do próprio embedding stack via `~/.agentmemory/.env`:
+Quando `backend == "agentmemory"`, os seguintes campos `MemoryConfig` existentes sêo **ignorados** — agentmemory é dono do próprio embedding stack via `~/.agentmemory/.env`:
 
 - `embedding_provider`
 - `embedding_model`
@@ -87,7 +87,7 @@ Quando `backend == "agentmemory"`, os seguintes campos `MemoryConfig` existentes
 - `sqlite_open_timeout_secs`
 
 Setá-los neste path é no-op. O local-AI Ollama health-gate
-também não roda neste path — o daemon do agentmemory gerencia o próprio
+também nêo roda neste path — o daemon do agentmemory gerencia o próprio
 lifecycle de embedder.
 
 ## Mapeamento de campo
@@ -111,7 +111,7 @@ lifecycle de embedder.
 agentmemory carrega campos adicionais — `concepts` (auto-extraídos),
 `files` (path tags), `strength` (retention score), `version`,
 `supersedes` (a lifecycle chain) — que este backend deixa em
-defaults. São internos à camada de lifecycle do agentmemory e não
+defaults. Sêo internos à camada de lifecycle do agentmemory e nêo
 precisam de round-trip pelo trait do OpenHuman.
 
 ## Trait method → endpoint
@@ -128,8 +128,8 @@ precisam de round-trip pelo trait do OpenHuman.
 | `health_check` | `GET /agentmemory/livez` | |
 
 `RecallOpts.category`, `RecallOpts.session_id` e `RecallOpts.min_score`
-são aplicados como **filtros client-side** na resposta smart-search.
-A REST surface do agentmemory não os expõe como filtros server-side
+sêo aplicados como **filtros client-side** na resposta smart-search.
+A REST surface do agentmemory nêo os expõe como filtros server-side
 hoje. Para janelas de recall muito grandes (limit > 100) prefira emitir uma
 query string mais apertada para reduzir trabalho server-side em vez de
 depender de post-filtering client-side.
@@ -180,13 +180,13 @@ predictable" ganha de "magically tolerant".
 O backend é um proxy REST fino — adiciona um HTTP round-trip por
 chamada de trait. Implicações práticas:
 
-- `store` e `forget` são single-RTT.
-- `recall`, `get`, `list` são single-RTT.
+- `store` e `forget` sêo single-RTT.
+- `recall`, `get`, `list` sêo single-RTT.
 - `forget` contra key unknown é two-RTT (o lookup `get` implícito
-  + uma confirmação no-op). Caller pode short-circuit isso checando
+  + uma confirmaçêo no-op). Caller pode short-circuit isso checando
   o return value de um `list` prévio.
 - A REST do agentmemory é `127.0.0.1` por default — latência same-host é
-  sub-millisecond. Sobre um managed deploy com terminação HTTPS, espere
+  sub-millisecond. Sobre um managed deploy com terminaçêo HTTPS, espere
   ~10–30ms por RTT.
 - O timeout per-request default é 5 segundos. Bumpe
   `agentmemory_timeout_ms` se vir timeouts intermitentes em
@@ -194,9 +194,9 @@ chamada de trait. Implicações práticas:
   após um long idle pode esticar para 3–5s dependendo do persistence
   state.
 
-## Migração: de SQLite para agentmemory
+## Migraçêo: de SQLite para agentmemory
 
-Não há migração in-place hoje. O path recomendado:
+Nêo há migraçêo in-place hoje. O path recomendado:
 
 1. Exporte suas memórias existentes do SQLite store via RPC de export
    existente do OpenHuman (ou por SQL direto).
@@ -207,7 +207,7 @@ Não há migração in-place hoje. O path recomendado:
 
 Um bulk import path dedicado está filed como follow-up.
 
-## Referência de implementação
+## Referência de implementaçêo
 
 Arquivos in-tree:
 
@@ -215,7 +215,7 @@ Arquivos in-tree:
 - [`store/agentmemory/backend.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/backend.rs) — `impl Memory for AgentMemoryBackend`
 - [`store/agentmemory/client.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/client.rs) — wrapper reqwest + plaintext-bearer guard
 - [`store/agentmemory/mapping.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/mapping.rs) — `MemoryEntry` ↔ agentmemory JSON
-- [`tests/agentmemory_backend.rs`](https://github.com/tinyhumansai/openhuman/tree/main/tests/agentmemory_backend.rs) — 12 testes de integração axum-mock
+- [`tests/agentmemory_backend.rs`](https://github.com/tinyhumansai/openhuman/tree/main/tests/agentmemory_backend.rs) — 12 testes de integraçêo axum-mock
 
 Upstream relacionado:
 

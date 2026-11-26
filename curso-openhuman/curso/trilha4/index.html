@@ -99,7 +99,7 @@
             <span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicas Avançadas</span>
           </a>
           <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors">
-            <span class="sm:hidden">T5</span><span class="hidden sm:inline">Operação</span>
+            <span class="sm:hidden">T5</span><span class="hidden sm:inline">Operaçêo</span>
           </a>
           <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
             <span class="sm:hidden">T6</span><span class="hidden sm:inline">Maestria</span>
@@ -125,7 +125,7 @@
       <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">3</div><div class="text-xs text-neutral-400">Módulos</div></div>
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">18</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">~2h30</div><div class="text-xs text-neutral-400">Duração</div></div>
+        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">~2h30</div><div class="text-xs text-neutral-400">Duraçêo</div></div>
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div>
       </div>
     </div>
@@ -186,7 +186,7 @@
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
             <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Cada domínio em <code>src/openhuman/&lt;dom&gt;/</code> declara handlers em <code>rpc.rs</code> e expõe schemas em <code>schemas.rs</code> — registrados num registry central.</p></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a regra única para adicionar um método. Sem isso você não consegue chamar nada do TypeScript nem do CLI.</p></div>
+            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a regra única para adicionar um método. Sem isso você nêo consegue chamar nada do TypeScript nem do CLI.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">ControllerSchema, RegisteredController, all_*_registered_controllers, wiring em src/core/all.rs.</p></div>
           </div></div>
         </div>
@@ -198,9 +198,9 @@
             <div><span class="font-medium">RpcOutcome&lt;T&gt;</span><span class="text-neutral-500 text-sm ml-2">- contrato de resposta uniforme</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Tipo de retorno padrão dos controllers que carrega valor de sucesso OU erro estruturado — sempre serializável para JSON-RPC.</p></div>
+            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Tipo de retorno padrêo dos controllers que carrega valor de sucesso OU erro estruturado — sempre serializável para JSON-RPC.</p></div>
             <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem ele cada handler inventa formato próprio e o frontend explode. RpcOutcome é o "Result" do core.</p></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Variantes Ok/Err, erro tipado, propagação até o renderer, mapeamento em coreRpcClient.</p></div>
+            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Variantes Ok/Err, erro tipado, propagaçêo até o renderer, mapeamento em coreRpcClient.</p></div>
           </div></div>
         </div>
 
@@ -211,8 +211,8 @@
             <div><span class="font-medium">Schemas e registro</span><span class="text-neutral-500 text-sm ml-2">- ControllerSchema, FieldSchema, TypeSchema</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Metadados sobre cada método (campos, tipos, descrição) declarados no schemas.rs e consumidos por CLI e JSON-RPC genéricos.</p></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Permite que adapters não cresçam ramos por domínio — toda exposição é dirigida por dados.</p></div>
+            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Metadados sobre cada método (campos, tipos, descriçêo) declarados no schemas.rs e consumidos por CLI e JSON-RPC genéricos.</p></div>
+            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Permite que adapters nêo cresçam ramos por domínio — toda exposiçêo é dirigida por dados.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">all_controller_schemas(), all_registered_controllers(), ControllerFuture, handle_* fns delegando para rpc.rs.</p></div>
           </div></div>
         </div>
@@ -221,11 +221,11 @@
           <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
             <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
             <span class="text-lg">🌉</span>
-            <div><span class="font-medium">core_rpc_relay</span><span class="text-neutral-500 text-sm ml-2">- por que invoke e não fetch</span></div>
+            <div><span class="font-medium">core_rpc_relay</span><span class="text-neutral-500 text-sm ml-2">- por que invoke e nêo fetch</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
             <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Comando Tauri que roteia chamadas RPC do renderer para <code>http://127.0.0.1:&lt;port&gt;/rpc</code> com bearer auth, evitando preflight CORS.</p></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">fetch() direto força OPTIONS preflight — quebra silenciosamente em produção. invoke contorna isso e ainda autentica.</p></div>
+            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">fetch() direto força OPTIONS preflight — quebra silenciosamente em produçêo. invoke contorna isso e ainda autentica.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">OPENHUMAN_CORE_TOKEN, core_rpc_token, coreRpcClient, IPC nativo vs HTTP do renderer.</p></div>
           </div></div>
         </div>
@@ -250,7 +250,7 @@
             <div><span class="font-medium">NativeRegistry</span><span class="text-neutral-500 text-sm ml-2">- request/response tipado interno</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Dispatch 1-para-1 por método string, zero serialização. Tipos Send + 'static, mas não Serialize — trafega trait objects, Senders, Arcs.</p></div>
+            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Dispatch 1-para-1 por método string, zero serializaçêo. Tipos Send + 'static, mas nêo Serialize — trafega trait objects, Senders, Arcs.</p></div>
             <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Quando dois módulos precisam conversar in-process com handles vivos (mpsc, oneshot), JSON quebra. Native registry resolve.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">register_native_global, request_native_global, NativeRequestError, override em testes.</p></div>
           </div></div>
@@ -283,7 +283,7 @@
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
             <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Chromium Embedded Framework — runtime de browser empacotado no app, em vez do webview nativo do SO.</p></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">WKWebView, WebView2 e WebKitGTK não expõem Chrome DevTools Protocol. Sem CDP, nada de "saber o que tá rolando no Slack/Whatsapp".</p></div>
+            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">WKWebView, WebView2 e WebKitGTK nêo expõem Chrome DevTools Protocol. Sem CDP, nada de "saber o que tá rolando no Slack/Whatsapp".</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Target.getTargets, IndexedDB.requestData, DOMSnapshot, Page.addScriptToEvaluateOnNewDocument, --remote-debugging-port=19222.</p></div>
           </div></div>
         </div>
@@ -292,7 +292,7 @@
           <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
             <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
             <span class="text-lg">🛠️</span>
-            <div><span class="font-medium">Vendored tauri-cli</span><span class="text-neutral-500 text-sm ml-2">- por que não o stock</span></div>
+            <div><span class="font-medium">Vendored tauri-cli</span><span class="text-neutral-500 text-sm ml-2">- por que nêo o stock</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
             <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">CLI customizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code> que empacota Chromium em Contents/Frameworks/.</p></div>
@@ -309,7 +309,7 @@
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
             <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Um módulo Rust por provider (whatsapp, telegram, slack, discord, meet, imessage) com WebSocket para CDP em cadência fixa.</p></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Toda a inteligência de "ler o que está acontecendo lá dentro" mora aqui — não no renderer, não no servidor.</p></div>
+            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Toda a inteligência de "ler o que está acontecendo lá dentro" mora aqui — nêo no renderer, nêo no servidor.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Tick 2s DOM + 30s IDB walk, openhuman.memory_doc_ingest, webview:event payloads.</p></div>
           </div></div>
         </div>
@@ -347,7 +347,7 @@
             <div><span class="font-medium">Audit de plugins Tauri</span><span class="text-neutral-500 text-sm ml-2">- tauri-plugin-opener init-iife</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Plugins Tauri podem injetar init scripts globais por padrão. tauri-plugin-opener instala click listener via init-iife.js.</p></div>
+            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Plugins Tauri podem injetar init scripts globais por padrêo. tauri-plugin-opener instala click listener via init-iife.js.</p></div>
             <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É vetor silencioso: adiciona JS em TODOS os webviews, incluindo os de terceiros. Quebra a regra zero-injection sem aviso.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">js_init_script, .open_js_links_on_click(false), audit ao adicionar plugin em app/src-tauri/src/lib.rs.</p></div>
           </div></div>
@@ -376,11 +376,11 @@
           <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
             <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
             <span class="text-lg">⚠️</span>
-            <div><span class="font-medium">Status experimental</span><span class="text-neutral-500 text-sm ml-2">- não-shipping, em construção</span></div>
+            <div><span class="font-medium">Status experimental</span><span class="text-neutral-500 text-sm ml-2">- nêo-shipping, em construçêo</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Target iOS coexiste no repo mas não é produto entregável. Não roda core Rust on-device — conecta ao desktop.</p></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber o que existe e o que NÃO existe evita expectativas erradas e PRs que tentam shipar o que não está pronto.</p></div>
+            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Target iOS coexiste no repo mas nêo é produto entregável. Nêo roda core Rust on-device — conecta ao desktop.</p></div>
+            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber o que existe e o que NêO existe evita expectativas erradas e PRs que tentam shipar o que nêo está pronto.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">app/src/pages/ios/, components/ios/, dependência do backend #709, sem core local.</p></div>
           </div></div>
         </div>
@@ -392,7 +392,7 @@
             <div><span class="font-medium">LanHttpTransport</span><span class="text-neutral-500 text-sm ml-2">- HTTP direto na LAN</span></div>
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Quando iPhone e desktop estão na mesma rede, vai direto: HTTP ao core na porta dele.</p></div>
+            <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Quando iPhone e desktop estêo na mesma rede, vai direto: HTTP ao core na porta dele.</p></div>
             <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Latência mínima, zero dependência de backend. É o caminho feliz quando a rede coopera.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">ConnectionProfile, descoberta de IP, fallback automático quando LAN falha.</p></div>
           </div></div>
@@ -419,8 +419,8 @@
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
             <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Último recurso: HTTP ao backend cloud quando LAN falha E tunnel está fora do ar.</p></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Garante que o app não fica preto. Cobertura de cenário, mesmo que com features reduzidas.</p></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Backend API endpoints, autenticação por sessionToken, ordem de fallback LAN → Tunnel → Cloud.</p></div>
+            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Garante que o app nêo fica preto. Cobertura de cenário, mesmo que com features reduzidas.</p></div>
+            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Backend API endpoints, autenticaçêo por sessionToken, ordem de fallback LAN → Tunnel → Cloud.</p></div>
           </div></div>
         </div>
 
@@ -432,7 +432,7 @@
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
             <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Plugin Tauri iOS-only em <code>packages/tauri-plugin-ptt/</code> que usa APIs Apple de PushToTalk para áudio com tela bloqueada.</p></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">PTT no iOS exige entitlement especial e ciclo de vida diferente. Não dá pra hackear com microfone genérico.</p></div>
+            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">PTT no iOS exige entitlement especial e ciclo de vida diferente. Nêo dá pra hackear com microfone genérico.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Swift bridge, AVAudioSession, Push to Talk framework, entitlement com.apple.developer.push-to-talk.</p></div>
           </div></div>
         </div>
@@ -445,7 +445,7 @@
           </button>
           <div class="topic-explanation px-6 pb-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
             <div><span class="text-amber-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Desktop gera QR com cid + pairingToken + chave pública. iOS escaneia e abre tunnel ao backend assumindo role:client.</p></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o único momento em que as duas pontas trocam chaves. Errar aqui = sessão sem E2E.</p></div>
+            <div><span class="text-amber-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o único momento em que as duas pontas trocam chaves. Errar aqui = sessêo sem E2E.</p></div>
             <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">channelId, NSCameraUsageDescription, devices RPC domain, dependência backend tinyhumansai/backend#709.</p></div>
           </div></div>
         </div>
@@ -460,7 +460,7 @@
     <!-- NAVEGACAO ENTRE TRILHAS -->
     <div class="flex flex-col sm:flex-row gap-4 mt-12">
       <a href="../trilha3/index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Trilha 3: Domínios</a>
-      <a href="../trilha5/index.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Trilha 5: Operação →</a>
+      <a href="../trilha5/index.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Trilha 5: Operaçêo →</a>
     </div>
 
   </main>

@@ -59,10 +59,10 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuição</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuiçêo</span></a>
           <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshooting</span></a>
           <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
             <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -152,7 +152,7 @@ $ git remote -v
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto">
-<pre class="text-neutral-300"><span class="text-neutral-500"># Workflow padrão antes de qualquer feature</span>
+<pre class="text-neutral-300"><span class="text-neutral-500"># Workflow padrêo antes de qualquer feature</span>
 $ git fetch upstream
 $ git checkout -b feat/cron-jobs-export upstream/main
 
@@ -167,7 +167,7 @@ $ git rebase upstream/main
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Padrão saudável</h4>
+          <h4 class="font-bold text-emerald-400 mb-4">✓ Padrêo saudável</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Branch atômica por feature</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Nome descritivo (<code>feat/...</code>, <code>fix/...</code>)</span></li>
@@ -227,17 +227,17 @@ $ gh pr create \
           <li>• <code>.github/ISSUE_TEMPLATE/bug.md</code> — bug report</li>
           <li>• <code>.github/PULL_REQUEST_TEMPLATE.md</code> — corpo do PR</li>
         </ul>
-        <p class="text-neutral-400 text-xs mt-3">Siga os templates <strong>verbatim</strong>. AI-authored também — não improvise as seções, apenas preencha.</p>
+        <p class="text-neutral-400 text-xs mt-3">Siga os templates <strong>verbatim</strong>. AI-authored também — nêo improvise as seções, apenas preencha.</p>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🎯</span> Boa estrutura de PR</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
           <li>• <strong>Título:</strong> conventional commits (<code>feat(cron): ...</code>, <code>fix(memory): ...</code>)</li>
-          <li>• <strong>Resumo:</strong> o que muda e por quê (não como)</li>
+          <li>• <strong>Resumo:</strong> o que muda e por quê (nêo como)</li>
           <li>• <strong>Tests:</strong> liste o que foi adicionado / atualizado</li>
           <li>• <strong>Screenshots/GIFs:</strong> para mudanças de UI</li>
-          <li>• <strong>Breaking changes:</strong> seção dedicada se houver</li>
+          <li>• <strong>Breaking changes:</strong> seçêo dedicada se houver</li>
         </ul>
       </div>
 
@@ -276,16 +276,16 @@ $ git push origin feat/cron-jobs-export
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Quando usar --no-verify</h3>
-        <p class="text-neutral-300 text-sm mb-3"><strong>Apenas</strong> quando o hook falha em código <em>não relacionado</em> ao seu PR — ex: main atual já está quebrada por motivo alheio.</p>
+        <p class="text-neutral-300 text-sm mb-3"><strong>Apenas</strong> quando o hook falha em código <em>nêo relacionado</em> ao seu PR — ex: main atual já está quebrada por motivo alheio.</p>
         <ul class="space-y-1 text-neutral-300 text-sm">
-          <li>• Se falha no <em>seu</em> código → conserte, não pule.</li>
+          <li>• Se falha no <em>seu</em> código → conserte, nêo pule.</li>
           <li>• Se falha em código pré-existente → use <code>--no-verify</code> + mencione no corpo do PR.</li>
           <li>• Nunca pule hook como atalho preguiçoso. CI vai pegar e PR vai voltar.</li>
         </ul>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Otimização</h3>
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Otimizaçêo</h3>
         <p class="text-neutral-300 text-sm">Configure seu editor pra rodar Prettier on-save e ESLint inline. A maior parte do que o hook checa já estará verde quando você for pushar.</p>
       </div>
 
@@ -301,17 +301,17 @@ $ git push origin feat/cron-jobs-export
     <section id="topico-5" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">🌍 i18n parity: 12 locales, sem exceção</h2>
+        <h2 class="text-2xl font-bold">🌍 i18n parity: 12 locales, sem exceçêo</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Toda string visível ao usuário em <code>app/src/**</code> passa por <code class="text-teal-400">useT()</code>. Chave nova vai
-        em <code>en.ts</code> <strong>e</strong> no chunk correspondente <code>en-N.ts</code> <strong>e</strong> na mesma posição em
+        em <code>en.ts</code> <strong>e</strong> no chunk correspondente <code>en-N.ts</code> <strong>e</strong> na mesma posiçêo em
         todos os 12 locales. CI bloqueia merge se faltar qualquer chave.
       </p>
 
       <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">🗂️</span> Estrutura de chunks</h3>
-        <p class="text-neutral-300 text-sm mb-3">Source of truth são os <strong>chunks</strong> em <code>app/src/lib/i18n/chunks/</code>:</p>
+        <p class="text-neutral-300 text-sm mb-3">Source of truth sêo os <strong>chunks</strong> em <code>app/src/lib/i18n/chunks/</code>:</p>
         <ul class="space-y-1 text-neutral-300 text-sm font-mono">
           <li>• <code>en.ts</code> + <code>en-1.ts</code>, <code>en-2.ts</code>, ..., <code>en-5.ts</code></li>
           <li>• <code>pt-1.ts</code>...<code>pt-5.ts</code>, <code>es-1.ts</code>...<code>es-5.ts</code>, etc.</li>
@@ -322,7 +322,7 @@ $ git push origin feat/cron-jobs-export
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Padrão correto</h4>
+          <h4 class="font-bold text-emerald-400 mb-4">✓ Padrêo correto</h4>
           <div class="bg-dark-900/50 rounded p-3 font-mono text-xs text-neutral-300 mb-3 overflow-x-auto">
 <pre>const t = useT();
 &lt;button label={t('cron.export.button')}&gt;</pre>
@@ -335,7 +335,7 @@ $ git push origin feat/cron-jobs-export
 <pre>&lt;button label="Export JSON"&gt;
 &lt;button aria-label="Exportar"&gt;</pre>
           </div>
-          <p class="text-neutral-300 text-sm">Hard-coded em JSX, <code>label=</code>, <code>placeholder=</code>, <code>aria-label=</code>. Não passa lint nem revisão.</p>
+          <p class="text-neutral-300 text-sm">Hard-coded em JSX, <code>label=</code>, <code>placeholder=</code>, <code>aria-label=</code>. Nêo passa lint nem revisêo.</p>
         </div>
       </div>
 
@@ -367,7 +367,7 @@ $ pnpm i18n:check
         <h2 class="text-2xl font-bold">✅ CI checks: rode antes, mergee depois</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Conhecer os gates de CI = não ter PR vermelho por surpresa. Tudo que CI checa, você pode rodar local.
+        Conhecer os gates de CI = nêo ter PR vermelho por surpresa. Tudo que CI checa, você pode rodar local.
         A diferença é só tempo de feedback.
       </p>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 2.3: Primeira execução | OpenHuman Mastery</title>
+  <title>Módulo 2.3: Primeira execuçêo | OpenHuman Mastery</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
@@ -67,7 +67,7 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Arquitetura</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Domínios</span></a>
           <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Testes</span></a>
@@ -92,7 +92,7 @@
   <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.3</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚀 Primeira execução</h1>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🚀 Primeira execuçêo</h1>
       <p class="text-lg text-neutral-400 max-w-3xl">Boot da Tauri shell, debug runners bounded, mock API e os quality checks que evitam PR vermelho.</p>
       <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
         <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
@@ -113,7 +113,7 @@
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Dois comandos, dois propósitos. Confundi-los faz você passar minutos achando que algo "não funciona" quando na verdade você não subiu o core Rust.
+        Dois comandos, dois propósitos. Confundi-los faz você passar minutos achando que algo "nêo funciona" quando na verdade você nêo subiu o core Rust.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -147,13 +147,13 @@ pnpm dev
 # Desktop completo (RECOMENDADO)
 pnpm dev:app
 
-# Build de produção da UI
+# Build de produçêo da UI
 pnpm build</code></pre>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra prática</h3>
-        <p class="text-neutral-300">99% do tempo você quer <code>pnpm dev:app</code>. Só use <code>pnpm dev</code> quando estiver iterando em CSS/UI pura e não precisa de invocar RPC do core.</p>
+        <p class="text-neutral-300">99% do tempo você quer <code>pnpm dev:app</code>. Só use <code>pnpm dev</code> quando estiver iterando em CSS/UI pura e nêo precisa de invocar RPC do core.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -172,7 +172,7 @@ pnpm build</code></pre>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Desde PR #1061 <strong class="text-blue-400">não existe mais sidecar binário</strong>. O core roda como tokio task dentro do mesmo processo do Tauri host. Entender o boot ajuda a debugar.
+        Desde PR #1061 <strong class="text-blue-400">nêo existe mais sidecar binário</strong>. O core roda como tokio task dentro do mesmo processo do Tauri host. Entender o boot ajuda a debugar.
       </p>
 
       <div class="space-y-6 mb-6">
@@ -213,14 +213,14 @@ pnpm build</code></pre>
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2">CoreStateProvider snapshot</h4>
             <p class="text-sm text-neutral-400 mb-3">Auth e core state</p>
-            <p class="text-neutral-300 text-sm">Chama <code>fetchCoreAppSnapshot()</code> — auth tokens vivem no core, não no redux-persist.</p>
+            <p class="text-neutral-300 text-sm">Chama <code>fetchCoreAppSnapshot()</code> — auth tokens vivem no core, nêo no redux-persist.</p>
           </div>
         </div>
       </div>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Sidecar não existe mais</h3>
-        <p class="text-neutral-300"><code>pnpm core:stage</code> é <strong>no-op</strong> hoje — só ecoa mensagem. <code>scripts/stage-core-sidecar.mjs</code> foi removido. Não fique procurando processo separado de core.</p>
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Sidecar nêo existe mais</h3>
+        <p class="text-neutral-300"><code>pnpm core:stage</code> é <strong>no-op</strong> hoje — só ecoa mensagem. <code>scripts/stage-core-sidecar.mjs</code> foi removido. Nêo fique procurando processo separado de core.</p>
       </div>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
@@ -315,7 +315,7 @@ pnpm debug logs last --tail 100</code></pre>
           <li><code>GET /__admin/health</code> — alive check</li>
           <li><code>POST /__admin/reset</code> — limpa estado entre testes</li>
           <li><code>POST /__admin/behavior</code> — injeta comportamento (latência, erro, payload custom)</li>
-          <li><code>GET /__admin/requests</code> — lista requests recebidas (asserção)</li>
+          <li><code>GET /__admin/requests</code> — lista requests recebidas (asserçêo)</li>
         </ul>
       </div>
 
@@ -344,7 +344,7 @@ bash scripts/test-rust-with-mock.sh --test json_rpc_e2e</code></pre>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
           <h4 class="font-bold text-red-400 mb-4">✗ Limitações</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Não cobre mudanças do backend real</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Nêo cobre mudanças do backend real</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Precisa atualizar mock quando contratos mudam</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Lógica de negócio fica fora — só shape de payload</span></li>
           </ul>
@@ -360,7 +360,7 @@ bash scripts/test-rust-with-mock.sh --test json_rpc_e2e</code></pre>
       </div>
 
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Os mesmos comandos que rodam no CI estão disponíveis localmente. Rodar antes de empurrar evita PR vermelho e <strong class="text-blue-400">economiza ciclos de review</strong>.
+        Os mesmos comandos que rodam no CI estêo disponíveis localmente. Rodar antes de empurrar evita PR vermelho e <strong class="text-blue-400">economiza ciclos de review</strong>.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -387,13 +387,13 @@ pnpm rust:check      # cargo check do shell</code></pre>
         <p class="text-neutral-300 text-sm mb-3">O hook automático roda <code>pnpm rust:check</code> antes de qualquer push. Falha:</p>
         <ul class="space-y-2 text-neutral-300 text-sm">
           <li>• Você quebrou o Tauri shell → <strong>conserte</strong> e empurre novo commit</li>
-          <li>• Algo pré-existente quebrado e não tocado por você → <code>--no-verify</code> e nota no PR body</li>
+          <li>• Algo pré-existente quebrado e nêo tocado por você → <code>--no-verify</code> e nota no PR body</li>
         </ul>
       </div>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Coverage gate</h3>
-        <p class="text-neutral-300">CI exige <strong>≥80% nas linhas alteradas</strong> via <code>.github/workflows/coverage.yml</code>. <code>diff-cover</code> mistura lcov do Vitest e do <code>cargo-llvm-cov</code>. Abaixo do limite, o PR não mergeia. <strong>Adicione testes para o que você mudou</strong>, não só happy path.</p>
+        <p class="text-neutral-300">CI exige <strong>≥80% nas linhas alteradas</strong> via <code>.github/workflows/coverage.yml</code>. <code>diff-cover</code> mistura lcov do Vitest e do <code>cargo-llvm-cov</code>. Abaixo do limite, o PR nêo mergeia. <strong>Adicione testes para o que você mudou</strong>, nêo só happy path.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -432,7 +432,7 @@ cargo install --locked \
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2">Porta 7788 ocupada</h4>
             <p class="text-sm text-neutral-400 mb-3">Sintoma: core falha ao bindar; erro <code>EADDRINUSE</code></p>
-            <p class="text-neutral-300 text-sm mb-3"><strong>Causa:</strong> outro processo (talvez um core órfão) já escuta.</p>
+            <p class="text-neutral-300 text-sm mb-3"><strong>Causa:</strong> outro processo (talvez um core órfêo) já escuta.</p>
             <pre class="code-box text-xs text-neutral-300 bg-dark-900 rounded p-3 overflow-x-auto"><code># Achar o processo
 lsof -i :7788
 # Mata
@@ -461,14 +461,14 @@ bash scripts/print-core-token.sh
         <ul class="space-y-2 text-neutral-300 text-sm">
           <li><strong>"Sidecar binary not found":</strong> docs antiga — sidecar foi removido em #1061; ignore</li>
           <li><strong>Vite recompila infinitamente:</strong> verifique se algum arquivo do Tauri está sendo gravado por linter em loop</li>
-          <li><strong>Cargo build não termina:</strong> primeira vez é 5-15 min — aguarde</li>
-          <li><strong>Erro de TypeScript em produção mas não local:</strong> <code>pnpm typecheck</code> usa <code>tsc --noEmit</code> — confira</li>
+          <li><strong>Cargo build nêo termina:</strong> primeira vez é 5-15 min — aguarde</li>
+          <li><strong>Erro de TypeScript em produçêo mas nêo local:</strong> <code>pnpm typecheck</code> usa <code>tsc --noEmit</code> — confira</li>
         </ul>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica final</h3>
-        <p class="text-neutral-300">Quando travar, vá para <code>gitbooks/developing/architecture.md</code> e <code>gitbooks/developing/cef.md</code>. São as fontes narrativas mais completas. <code>CLAUDE.md</code> resume; gitbooks aprofundam.</p>
+        <p class="text-neutral-300">Quando travar, vá para <code>gitbooks/developing/architecture.md</code> e <code>gitbooks/developing/cef.md</code>. Sêo as fontes narrativas mais completas. <code>CLAUDE.md</code> resume; gitbooks aprofundam.</p>
       </div>
     </section>
 
@@ -478,11 +478,11 @@ bash scripts/print-core-token.sh
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📚</span> Resumo do módulo</h2>
         <div class="space-y-4 mb-8">
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">dev vs dev:app:</strong> <span class="text-neutral-400">o segundo sobe o core; o primeiro é só Vite</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Boot in-process:</strong> <span class="text-neutral-400">não existe mais sidecar; core é tokio task</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Boot in-process:</strong> <span class="text-neutral-400">nêo existe mais sidecar; core é tokio task</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">RPC via core_rpc_relay:</strong> <span class="text-neutral-400">nunca <code>fetch()</code> direto — evita CORS</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Debug runners bounded:</strong> <span class="text-neutral-400"><code>pnpm debug unit/e2e/rust/logs</span></code></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Mock API compartilhado:</strong> <span class="text-neutral-400">unit, E2E e Rust usam o mesmo</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Coverage gate ≥80%:</strong> <span class="text-neutral-400">linhas alteradas, não só happy path</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Coverage gate ≥80%:</strong> <span class="text-neutral-400">linhas alteradas, nêo só happy path</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">3 falhas comuns:</strong> <span class="text-neutral-400">CEF panic, porta, token mismatch</span></div></div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">

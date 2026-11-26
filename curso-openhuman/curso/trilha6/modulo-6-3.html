@@ -84,10 +84,10 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuição</span></a>
+          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuiçêo</span></a>
           <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshooting</span></a>
           <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
             <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -134,7 +134,7 @@
         <h2 class="text-2xl font-bold">🌍 i18n strict — parity em 12 locales</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Toda string visível no app passa por <code>useT()</code>. <strong class="text-rose-400">Não existe</strong>
+        Toda string visível no app passa por <code>useT()</code>. <strong class="text-rose-400">Nêo existe</strong>
         string hard-coded em JSX, <code>label=</code>, <code>placeholder=</code> ou <code>aria-label=</code>.
         Adicionar uma chave é mais trabalhoso do que parece — e o CI vai pegar se você esquecer.
       </p>
@@ -145,7 +145,7 @@
           <li>Adicionar em <code>app/src/lib/i18n/en.ts</code> (source of truth)</li>
           <li>Adicionar no chunk correspondente <code>en-N.ts</code> (1 a 5)</li>
           <li>Adicionar a MESMA chunk em TODOS os 12 locales (<code>pt-N.ts</code>, <code>es-N.ts</code>, …)</li>
-          <li>Pode usar valor inglês como placeholder em locales não-inglês — tradutores ajustam depois</li>
+          <li>Pode usar valor inglês como placeholder em locales nêo-inglês — tradutores ajustam depois</li>
         </ol>
         <p class="text-neutral-300 text-sm mt-3"><strong>Esqueceu um locale?</strong> <code>pnpm i18n:check</code> falha no CI.</p>
       </div>
@@ -197,11 +197,11 @@
     <section id="topico-2" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">🚫 NO dynamic imports em produção</h2>
+        <h2 class="text-2xl font-bold">🚫 NO dynamic imports em produçêo</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        <code>import()</code>, <code>React.lazy(() =&gt; import(...))</code> e <code>await import(...)</code> são
-        <strong class="text-rose-400">banidos</strong> em <code>app/src</code> de produção. Bundle precisa ser
+        <code>import()</code>, <code>React.lazy(() =&gt; import(...))</code> e <code>await import(...)</code> sêo
+        <strong class="text-rose-400">banidos</strong> em <code>app/src</code> de produçêo. Bundle precisa ser
         previsível — sem chunk loading runtime que pode falhar offline.
       </p>
 
@@ -251,15 +251,15 @@ import type { Foo } from './types';</pre>
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🤔</span> Por que essa regra existe</h3>
         <p class="text-neutral-300 text-sm">
-          O app é desktop (Tauri). Não tem CDN para chunk lazy. Se a chunk não carregar (corrupção, FS issue), a feature
+          O app é desktop (Tauri). Nêo tem CDN para chunk lazy. Se a chunk nêo carregar (corrupçêo, FS issue), a feature
           quebra silenciosamente. Static bundle = previsibilidade. Trade-off: bundle maior, comportamento determinístico.
         </p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Banido</div><div class="text-neutral-400 text-xs">import() / lazy()</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Razão</div><div class="text-neutral-400 text-xs">Bundle previsível</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Exceção</div><div class="text-neutral-400 text-xs">tests + .d.ts + config</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Razêo</div><div class="text-neutral-400 text-xs">Bundle previsível</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Exceçêo</div><div class="text-neutral-400 text-xs">tests + .d.ts + config</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Sempre OK</div><div class="text-neutral-400 text-xs">import type</div></div>
       </div>
     </section>
@@ -276,7 +276,7 @@ import type { Foo } from './types';</pre>
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-rose-400 mb-4">🔧 Padrão de divisão por domínio Rust</h3>
+        <h3 class="text-lg font-semibold text-rose-400 mb-4">🔧 Padrêo de divisêo por domínio Rust</h3>
         <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">src/openhuman/memory/
 ├── mod.rs        # só declara módulos + re-exports (light!)
 ├── types.rs      # structs, enums, traits
@@ -293,7 +293,7 @@ import type { Foo } from './types';</pre>
           <ul class="space-y-2 text-sm text-neutral-300">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>200-400 linhas por arquivo</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Cada arquivo tem 1 responsabilidade nomeável</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você abre o arquivo certo sem hesitação</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você abre o arquivo certo sem hesitaçêo</span></li>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
@@ -309,7 +309,7 @@ import type { Foo } from './types';</pre>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Alvo</div><div class="text-neutral-400 text-xs">≤500 linhas</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Filosofia</div><div class="text-neutral-400 text-xs">Unix small + sharp</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Divisão</div><div class="text-neutral-400 text-xs">ops/store/types</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Divisêo</div><div class="text-neutral-400 text-xs">ops/store/types</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Sinal</div><div class="text-neutral-400 text-xs">Crescimento orgânico</div></div>
       </div>
     </section>
@@ -322,7 +322,7 @@ import type { Foo } from './types';</pre>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Para expor features ao CLI e JSON-RPC, registre via <strong class="text-rose-400">controller registry</strong>.
-        Branches manuais em <code>src/core/cli.rs</code> ou <code>src/core/jsonrpc.rs</code> são <strong>proibidos</strong> —
+        Branches manuais em <code>src/core/cli.rs</code> ou <code>src/core/jsonrpc.rs</code> sêo <strong>proibidos</strong> —
         reintroduzem o acoplamento que controllers vieram resolver.
       </p>
 
@@ -354,7 +354,7 @@ pub use schemas::{
       </div>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> NÃO faça isso</h3>
+        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> NêO faça isso</h3>
         <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">// src/core/dispatch.rs
 match method {
     "openhuman.cron_list" =&gt; handle_cron_list(...),  // ❌ NUNCA
@@ -381,7 +381,7 @@ match method {
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Regra: <code>mod.rs</code> declara módulos e re-exports. <strong class="text-rose-400">Nada mais.</strong>
         Lógica vai em <code>ops.rs</code>, <code>store.rs</code>, <code>types.rs</code>. Novos arquivos em
-        <code>src/openhuman/</code> root também são proibidos — tudo em subdiretório dedicado.
+        <code>src/openhuman/</code> root também sêo proibidos — tudo em subdiretório dedicado.
       </p>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
@@ -423,8 +423,8 @@ async fn do_thing() { ... }  // ❌
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Layout obrigatório</h3>
         <p class="text-neutral-300 text-sm">
           Nova funcionalidade vai em <strong>subdiretório dedicado</strong>: <code>openhuman/&lt;domain&gt;/mod.rs</code> + siblings.
-          Não criar <code>*.rs</code> standalone em <code>src/openhuman/</code> root. <code>dev_paths.rs</code> e
-          <code>util.rs</code> são grandfathered — não viram template.
+          Nêo criar <code>*.rs</code> standalone em <code>src/openhuman/</code> root. <code>dev_paths.rs</code> e
+          <code>util.rs</code> sêo grandfathered — nêo viram template.
         </p>
       </div>
 
@@ -440,12 +440,12 @@ async fn do_thing() { ... }  // ❌
     <section id="topico-6" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">📨 Event bus — owned types, não borrows</h2>
+        <h2 class="text-2xl font-bold">📨 Event bus — owned types, nêo borrows</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Tipos passados pelo event bus precisam ser <code>Send + 'static</code> e <strong class="text-rose-400">owned</strong> —
-        <code>Arc</code>, <code>mpsc::Sender</code>, <code>oneshot::Sender</code>, owned fields. Não <code>Serialize</code> (é
-        in-process, não JSON-RPC), não borrows (lifetimes não vivem em canal).
+        <code>Arc</code>, <code>mpsc::Sender</code>, <code>oneshot::Sender</code>, owned fields. Nêo <code>Serialize</code> (é
+        in-process, nêo JSON-RPC), nêo borrows (lifetimes nêo vivem em canal).
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -483,8 +483,8 @@ let result = rx.await?;</pre>
           <ul class="space-y-2 text-sm text-neutral-300">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>&amp;str</code>, <code>&amp;[T]</code> — borrows</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Qualquer lifetime <code>'a</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Tipos não-Send (Rc, RefCell)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Esperar <code>Serialize</code> (não é JSON)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Tipos nêo-Send (Rc, RefCell)</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Esperar <code>Serialize</code> (nêo é JSON)</span></li>
           </ul>
         </div>
       </div>
@@ -502,7 +502,7 @@ let result = rx.await?;</pre>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Trait</div><div class="text-neutral-400 text-xs">Send + 'static</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Naming</div><div class="text-neutral-400 text-xs">domain.verb</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Reply</div><div class="text-neutral-400 text-xs">oneshot::Sender</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Não</div><div class="text-neutral-400 text-xs">Serialize / borrows</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Nêo</div><div class="text-neutral-400 text-xs">Serialize / borrows</div></div>
       </div>
     </section>
 
@@ -514,7 +514,7 @@ let result = rx.await?;</pre>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Webviews CEF que carregam origens de terceiros (whatsapp, slack, telegram, discord, browserscan)
-        <strong class="text-rose-400">não recebem nenhum JavaScript novo</strong>. Tudo via CDP nativo. Esta regra é
+        <strong class="text-rose-400">nêo recebem nenhum JavaScript novo</strong>. Tudo via CDP nativo. Esta regra é
         intencional — surface de ataque + fragilidade de scraping.
       </p>
 
@@ -524,7 +524,7 @@ let result = rx.await?;</pre>
           <li>• Novos arquivos <code>.js</code> em <code>app/src-tauri/src/webview_accounts/</code></li>
           <li>• Append em <code>build_init_script</code> ou <code>RUNTIME_JS</code></li>
           <li>• Scripts via CDP <code>Page.addScriptToEvaluateOnNewDocument</code> ou <code>Runtime.evaluate</code></li>
-          <li>• Plugins que injetam JS por padrão (ex.: <code>tauri-plugin-opener</code> com <code>init-iife.js</code>)</li>
+          <li>• Plugins que injetam JS por padrêo (ex.: <code>tauri-plugin-opener</code> com <code>init-iife.js</code>)</li>
         </ul>
       </div>
 
@@ -551,16 +551,16 @@ tauri::Builder::default()
             .build()
     )</pre>
         <p class="text-neutral-300 text-sm mt-3">
-          Qualquer plugin novo: audite se chama <code>js_init_script</code>. Se sim — configure pra não injetar.
+          Qualquer plugin novo: audite se chama <code>js_init_script</code>. Se sim — configure pra nêo injetar.
         </p>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Limite real, não excessivo</h3>
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Limite real, nêo excessivo</h3>
         <p class="text-neutral-300 text-sm">
-          Se uma feature <em>realmente</em> não dá pra fazer sem injetar (ex.: interceptar clique que o JS da página
-          preventDefaulta), o correto é <strong>surface da limitação</strong> — não shippar init script. Legado em
-          <code>gmail</code>/<code>linkedin</code>/<code>google-meet</code> é grandfathered: deve <strong>encolher</strong>, não crescer.
+          Se uma feature <em>realmente</em> nêo dá pra fazer sem injetar (ex.: interceptar clique que o JS da página
+          preventDefaulta), o correto é <strong>surface da limitaçêo</strong> — nêo shippar init script. Legado em
+          <code>gmail</code>/<code>linkedin</code>/<code>google-meet</code> é grandfathered: deve <strong>encolher</strong>, nêo crescer.
         </p>
       </div>
 
@@ -568,7 +568,7 @@ tauri::Builder::default()
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Regra</div><div class="text-neutral-400 text-xs">zero JS novo</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Via</div><div class="text-neutral-400 text-xs">CDP nativo</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Audite</div><div class="text-neutral-400 text-xs">plugins Tauri</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Legado</div><div class="text-neutral-400 text-xs">encolhe, não cresce</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Legado</div><div class="text-neutral-400 text-xs">encolhe, nêo cresce</div></div>
       </div>
     </section>
 
@@ -589,7 +589,7 @@ tauri::Builder::default()
           <h3 class="font-semibold text-rose-400 mb-2">🎉 Trilha 6 completa!</h3>
           <p class="text-neutral-300">
             Você passou pelo bestiário, dominou debug logging e absorveu as dicas avançadas. Agora você
-            sabe troubleshoot OpenHuman — e mais importante, sabe <em>como não cair</em> nas mesmas armadilhas.
+            sabe troubleshoot OpenHuman — e mais importante, sabe <em>como nêo cair</em> nas mesmas armadilhas.
           </p>
         </div>
         <div class="flex flex-col sm:flex-row gap-4">

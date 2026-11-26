@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [architecture.md](architecture.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [architecture.md](architecture.md)
 
 ---
 description: Referência profunda de arquitetura para a codebase OpenHuman — repo layout, runtime scope, dual-socket sync, RPC flow.
@@ -9,7 +9,7 @@ icon: code-branch
 
 **AI-powered super assistant para comunidades crypto, construído em Rust.**
 
-OpenHuman é uma plataforma cross-platform de comunicação e automação feita sob medida para o ecossistema cryptocurrency. Uma única codebase React + Rust (Tauri) pode targetar múltiplas plataformas; **o que documentamos e shipamos para usuários hoje é desktop apenas** — **Windows, macOS e Linux**. Android, iOS e web **não** são suportados em docs ou releases atuais. O stack inclui um runtime Node.js gerenciado para skills tool-capable, infraestrutura WebSocket persistente Rust-native, e um AI tool protocol que deixa language models invocarem qualquer serviço conectado em tempo real.
+OpenHuman é uma plataforma cross-platform de comunicaçêo e automaçêo feita sob medida para o ecossistema cryptocurrency. Uma única codebase React + Rust (Tauri) pode targetar múltiplas plataformas; **o que documentamos e shipamos para usuários hoje é desktop apenas** — **Windows, macOS e Linux**. Android, iOS e web **nêo** sêo suportados em docs ou releases atuais. O stack inclui um runtime Node.js gerenciado para skills tool-capable, infraestrutura WebSocket persistente Rust-native, e um AI tool protocol que deixa language models invocarem qualquer serviço conectado em tempo real.
 
 ---
 
@@ -18,7 +18,7 @@ OpenHuman é uma plataforma cross-platform de comunicação e automação feita 
 | Path                    | Conteúdo                                                                                                                                                            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`app/`**              | Workspace Yarn **`openhuman-app`**: UI Vite/React (`app/src/`), Tauri shell (`app/src-tauri/`), testes Vitest                                                       |
-| **`src/`** (raiz)       | Library Rust **`openhuman_core`** + binário CLI **`openhuman-core`** — core server, JSON-RPC, runtime JavaScript first-class (`src/openhuman/javascript/`) backed por uma implementação Node.js gerenciada, channels, memory etc. |
+| **`src/`** (raiz)       | Library Rust **`openhuman_core`** + binário CLI **`openhuman-core`** — core server, JSON-RPC, runtime JavaScript first-class (`src/openhuman/javascript/`) backed por uma implementaçêo Node.js gerenciada, channels, memory etc. |
 | **`Cargo.toml`** (raiz) | Builda o binário `openhuman-core` (`cargo build --bin openhuman-core`) staged em `app/src-tauri/binaries/` para o bundle desktop                                    |
 | **`skills/`**           | Skill packages consumidos pelo runtime                                                                                                                              |
 | **`docs/`**             | Este book + guias per-tree (`docs/src/`, `docs/src-tauri/`)                                                                                                         |
@@ -31,7 +31,7 @@ A **WebView** do app desktop carrega a UI de `app/`; RPC pesado e skills rodam n
 
 **Suportado hoje (usuários finais):** desktop. Windows, macOS, Linux (installers nativos).
 
-**Não suportado ainda:** Android, iOS, cliente web standalone (podem existir como targets experimentais no repo; não trate como product-ready).
+**Nêo suportado ainda:** Android, iOS, cliente web standalone (podem existir como targets experimentais no repo; nêo trate como product-ready).
 
 ```
                         OpenHuman (shipping)
@@ -43,7 +43,7 @@ A **WebView** do app desktop carrega a UI de `app/`; RPC pesado e skills rodam n
                ARM64    ARM64   ARM64
 ```
 
-Tauri v2 compila o Rust core em binários nativos per plataforma, embarcando o React frontend como WebView leve. Builds desktop produzem installers `.dmg`, `.msi`, `.AppImage` e `.deb`. Targets adicionais (mobile, web) estão fora de escopo até explicitamente documentados como suportados.
+Tauri v2 compila o Rust core em binários nativos per plataforma, embarcando o React frontend como WebView leve. Builds desktop produzem installers `.dmg`, `.msi`, `.AppImage` e `.deb`. Targets adicionais (mobile, web) estêo fora de escopo até explicitamente documentados como suportados.
 
 ---
 
@@ -80,7 +80,7 @@ Tauri v2 compila o Rust core em binários nativos per plataforma, embarcando o R
      (Socket.io Server)        (Telegram, etc.)
 ```
 
-O frontend comunica com o Rust core **openhuman** de duas maneiras: **Tauri IPC** para um pequeno set de shell commands (janelas, AI file helpers, **`core_rpc_relay`**) e **HTTP JSON-RPC** para o processo core para business logic e skills. O core é dono de conexões persistentes onde aplicável, trabalho criptográfico para memory/features, e execução sandboxed de skill via **QuickJS**.
+O frontend comunica com o Rust core **openhuman** de duas maneiras: **Tauri IPC** para um pequeno set de shell commands (janelas, AI file helpers, **`core_rpc_relay`**) e **HTTP JSON-RPC** para o processo core para business logic e skills. O core é dono de conexões persistentes onde aplicável, trabalho criptográfico para memory/features, e execuçêo sandboxed de skill via **QuickJS**.
 
 ---
 
@@ -95,17 +95,17 @@ OpenHuman escolheu Tauri + Rust em vez de Electron por razões fundamentais de p
 | Cold startup                  | Sub-500ms                                                 | 2-5 segundos                 |
 | Garbage collection pauses     | None (Rust ownership model)                               | V8 GC pauses                 |
 | Memory safety                 | Compile-time guaranteed                                   | Runtime exceptions           |
-| Implementação TLS             | rustls (sem dependência OpenSSL)                          | BoringSSL do Chromium        |
+| Implementaçêo TLS             | rustls (sem dependência OpenSSL)                          | BoringSSL do Chromium        |
 
-**Por que isto importa para uma plataforma crypto**: traders e analystas rodam OpenHuman ao lado de tools resource-intensive — charting software, múltiplas browser tabs, trading terminals. Um binário nativo com startup sub-500ms significa que o app parece nativo e fica fora do caminho. Zero GC pauses significa que feeds de preço em tempo real e alertas nunca são atrasados por memory management.
+**Por que isto importa para uma plataforma crypto**: traders e analystas rodam OpenHuman ao lado de tools resource-intensive — charting software, múltiplas browser tabs, trading terminals. Um binário nativo com startup sub-500ms significa que o app parece nativo e fica fora do caminho. Zero GC pauses significa que feeds de preço em tempo real e alertas nunca sêo atrasados por memory management.
 
-O **Tokio async runtime** dirige todo I/O. Conexões WebSocket, requisições HTTP, file operations e comunicação inter-skill como tasks non-blocking num thread pool. Milhares de operações concorrentes (skill executions, cron jobs, socket events) compartilham um set fixo pequeno de threads do SO.
+O **Tokio async runtime** dirige todo I/O. Conexões WebSocket, requisições HTTP, file operations e comunicaçêo inter-skill como tasks non-blocking num thread pool. Milhares de operações concorrentes (skill executions, cron jobs, socket events) compartilham um set fixo pequeno de threads do SO.
 
 ---
 
 ## Infraestrutura Socket Real-Time
 
-OpenHuman implementa uma **arquitetura dual-socket**: um WebSocket client Rust-native no desktop e um JavaScript Socket.io client no web. A implementação Rust sobrevive a app backgrounding, opera independente do WebView e lida com TLS via rustls.
+OpenHuman implementa uma **arquitetura dual-socket**: um WebSocket client Rust-native no desktop e um JavaScript Socket.io client no web. A implementaçêo Rust sobrevive a app backgrounding, opera independente do WebView e lida com TLS via rustls.
 
 ```
 Desktop Mode:                          Web Mode:
@@ -129,10 +129,10 @@ Desktop Mode:                          Web Mode:
 
 - **Handshake**: WebSocket connect, Engine.IO OPEN (extrai `sid`, `pingInterval`, `pingTimeout`), Socket.IO CONNECT com JWT auth, CONNECT ACK
 - **Keep-alive**: Responde Engine.IO PING com PONG; timeout threshold = `pingInterval + pingTimeout + 5s` (default: 50 segundos)
-- **Reconnection**: Exponential backoff de 1 segundo a 30 segundos máx. Reseta para 1s depois que uma conexão bem-sucedida é perdida; continua crescendo se conexão nunca foi estabelecida
+- **Reconnection**: Exponential backoff de 1 segundo a 30 segundos máx. Reseta para 1s depois que uma conexêo bem-sucedida é perdida; continua crescendo se conexêo nunca foi estabelecida
 - **CORS bypass**: O HTTP client `reqwest` do Rust faz chamadas de API externas diretamente, sem restrições de CORS de browser
 
-A conexão socket é **shared entre todas as skills**. Quando eventos chegam, o socket manager roteia para a skill apropriada via async message channels. Isto elimina overhead de conexão per-skill inteiramente.
+A conexêo socket é **shared entre todas as skills**. Quando eventos chegam, o socket manager roteia para a skill apropriada via async message channels. Isto elimina overhead de conexêo per-skill inteiramente.
 
 **Protocolo `tool:sync`**: a cada socket connect e mudança de lifecycle de skill, o client emite um evento `tool:sync` contendo a lista completa de tools disponíveis com seu connection status. Isto mantém o backend AI system ciente de todas as capabilities em tempo real.
 
@@ -140,7 +140,7 @@ A conexão socket é **shared entre todas as skills**. Quando eventos chegam, o 
 
 ## Skills Runtime Engine
 
-A capability definidora do OpenHuman é seu **sandboxed JavaScript execution engine** rodando dentro do processo Rust. Skills são scripts de automação leves que estendem a plataforma com tools custom, integrações e tasks agendadas.
+A capability definidora do OpenHuman é seu **sandboxed JavaScript execution engine** rodando dentro do processo Rust. Skills sêo scripts de automaçêo leves que estendem a plataforma com tools custom, integrações e tasks agendadas.
 
 ```
 +---------------------------------------------------------------+
@@ -165,7 +165,7 @@ A capability definidora do OpenHuman é seu **sandboxed JavaScript execution eng
 +---------------------------------------------------------------+
 ```
 
-**Node.js Runtime**: o core resolve um system `node` compatível quando possível e caso contrário instala uma distribuição gerenciada no cache do OpenHuman. Skills primariamente expõem tool metadata e usam o runtime bridge para listar e executar tools em vez de rodar VMs QuickJS isoladas dentro do core.
+**Node.js Runtime**: o core resolve um system `node` compatível quando possível e caso contrário instala uma distribuiçêo gerenciada no cache do OpenHuman. Skills primariamente expõem tool metadata e usam o runtime bridge para listar e executar tools em vez de rodar VMs QuickJS isoladas dentro do core.
 
 | Parâmetro              | Valor |
 | ---------------------- | ----- |
@@ -198,9 +198,9 @@ A capability definidora do OpenHuman é seu **sandboxed JavaScript execution eng
 | `allowed-tools`    | Guidance de allowlist de tool |
 | bundled resources  | scripts, references, assets |
 
-Skills são sincronizadas de um repositório GitHub e descobertas em runtime. Execução não é mais modelada como uma VM QuickJS embarcada por skill; comportamento JavaScript flui pelo shared runtime bridge em vez.
+Skills sêo sincronizadas de um repositório GitHub e descobertas em runtime. Execuçêo nêo é mais modelada como uma VM QuickJS embarcada por skill; comportamento JavaScript flui pelo shared runtime bridge em vez.
 
-**Cron scheduler**: um loop de tick de 5 segundos checa todos os schedules registrados contra UTC time, usando o crate `cron` para parse de expressão. Quando um schedule dispara, o scheduler envia mensagem `CronTrigger` para o channel da skill, invocando o handler `onCronTrigger()` da skill.
+**Cron scheduler**: um loop de tick de 5 segundos checa todos os schedules registrados contra UTC time, usando o crate `cron` para parse de expressêo. Quando um schedule dispara, o scheduler envia mensagem `CronTrigger` para o channel da skill, invocando o handler `onCronTrigger()` da skill.
 
 ---
 
@@ -236,13 +236,13 @@ AI Model (Backend)
 AI Response ao User
 ```
 
-**Transport**: timeout de 30 segundos por request, prefixo de evento `mcp:`, IDs de request rastreados num pending response map. Tool names são namespaceados como `skillId__toolName` para roteamento sem ambiguidade.
+**Transport**: timeout de 30 segundos por request, prefixo de evento `mcp:`, IDs de request rastreados num pending response map. Tool names sêo namespaceados como `skillId__toolName` para roteamento sem ambiguidade.
 
-**Tool sync**: o evento `tool:sync` broadcasta o inventário completo de tools — skill ID, name, connection status e tool list — a cada socket connect e mudança de skill state. O backend AI system sempre tem visão atualizada das capabilities disponíveis.
+**Tool sync**: o evento `tool:sync` broadcasta o inventário completo de tools — skill ID, name, connection status e tool list — a cada socket connect e mudança de skill state. O backend AI system sempre tem visêo atualizada das capabilities disponíveis.
 
 **AI Memory System**:
 
-| Feature            | Implementação                                          |
+| Feature            | Implementaçêo                                          |
 | ------------------ | ------------------------------------------------------ |
 | Encryption at rest | AES-256-GCM com Argon2id key derivation                |
 | Chunking           | 512 tokens por chunk, 64-token overlap                 |
@@ -251,7 +251,7 @@ AI Response ao User
 | Knowledge graph    | Neo4j via REST API para relações de entidade           |
 | Sessions           | Transcripts JSONL com compaction e tool compression    |
 
-Memory encryption keys derivam de user credentials via Argon2id, garantindo arquivos de memory ilegíveis sem autenticação. A busca hybrid combina entendimento semântico (vector similarity) com precisão de keyword (SQLite FTS5) para recall confiável.
+Memory encryption keys derivam de user credentials via Argon2id, garantindo arquivos de memory ilegíveis sem autenticaçêo. A busca hybrid combina entendimento semântico (vector similarity) com precisêo de keyword (SQLite FTS5) para recall confiável.
 
 ---
 
@@ -275,13 +275,13 @@ Memory encryption keys derivam de user credentials via Argon2id, garantindo arqu
 +-------------------------------------------------------------------+
 ```
 
-- **Credential storage**: integração com OS keychain via crate `keyring` (macOS Keychain, Windows Credential Manager, Linux Secret Service) — desktop only
+- **Credential storage**: integraçêo com OS keychain via crate `keyring` (macOS Keychain, Windows Credential Manager, Linux Secret Service) — desktop only
 - **Memory encryption**: AES-256-GCM com Argon2id key derivation. Toda AI memory é encriptada em rest
 - **Skill sandboxing**: cada instância QuickJS tem memory limits impostos (64 MB default) e stack limits (512 KB). Sem cross-skill memory access
-- **Auth handoff**: autenticação web-to-desktop usa single-use login tokens com TTL de 5 minutos, trocados via Rust HTTP client (bypassa CORS)
+- **Auth handoff**: autenticaçêo web-to-desktop usa single-use login tokens com TTL de 5 minutos, trocados via Rust HTTP client (bypassa CORS)
 - **Network TLS**: todas as conexões WebSocket e HTTP usam rustls — sem dependência do OpenSSL da plataforma
 - **State management**: dados sensíveis vivem em Redux (memória) e OS keychain (persistente). Sem localStorage para credenciais ou tokens
-- **Prompt injection guard**: user prompts são normalizados/scored e enforced server-side (`allow | review | block`) antes de execução de model/tool. Veja [`docs/PROMPT_INJECTION_GUARD.md`](../../docs/PROMPT_INJECTION_GUARD.md)
+- **Prompt injection guard**: user prompts sêo normalizados/scored e enforced server-side (`allow | review | block`) antes de execuçêo de model/tool. Veja [`docs/PROMPT_INJECTION_GUARD.md`](../../docs/PROMPT_INJECTION_GUARD.md)
 
 ---
 
@@ -348,7 +348,7 @@ Toda camada é async e non-blocking. O Rust core processa milhares de skill exec
 | **Encryption** | aes-gcm + argon2                | AES-256-GCM encryption, Argon2id key derivation          |
 | **Scheduling** | cron crate + custom scheduler   | Standard cron expressions, 5-second resolution           |
 | **Telegram**   | Removed                         | Telegram integration removed                             |
-| **Realtime**   | Socket.io (client)              | Comunicação bidirecional event-based                     |
+| **Realtime**   | Socket.io (client)              | Comunicaçêo bidirecional event-based                     |
 | **AI**         | MCP (JSON-RPC 2.0)              | Standardized tool protocol para LLM integration          |
 | **Search**     | OpenAI embeddings + SQLite FTS5 | Hybrid semantic + keyword search                         |
 | **Graph**      | Neo4j                           | Entity relationship knowledge graph                      |
@@ -403,4 +403,4 @@ Transport é selecionado por `ConnectionProfile` armazenado em secure storage. N
 
 ### Dependência backend
 
-`tinyhumansai/backend#709` implementa o protocolo socket.io `tunnel:register` / `tunnel:connect` / `tunnel:frame`. Pairing end-to-end não funciona até essa PR ser merged e deployed.
+`tinyhumansai/backend#709` implementa o protocolo socket.io `tunnel:register` / `tunnel:connect` / `tunnel:frame`. Pairing end-to-end nêo funciona até essa PR ser merged e deployed.

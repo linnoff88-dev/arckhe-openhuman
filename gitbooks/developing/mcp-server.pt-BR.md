@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [mcp-server.md](mcp-server.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [mcp-server.md](mcp-server.md)
 
 ---
 description: Rode o OpenHuman Core como um Model Context Protocol server stdio read-only.
@@ -14,22 +14,22 @@ Claude Desktop, Cursor ou Zed.
 openhuman-core mcp
 ```
 
-O comando não inicia o HTTP JSON-RPC server. Lê mensagens JSON-RPC 2.0 delimitadas por newline
-do stdin e escreve respostas MCP no stdout. Logs vão para
+O comando nêo inicia o HTTP JSON-RPC server. Lê mensagens JSON-RPC 2.0 delimitadas por newline
+do stdin e escreve respostas MCP no stdout. Logs vêo para
 stderr; adicione `--verbose` para output de debug.
 
 ## Proveniência do client
 
 Durante `initialize`, o MCP server captura `params.clientInfo.name` para a
-sessão stdio. O nome é normalizado removendo whitespace à frente e atrás,
+sessêo stdio. O nome é normalizado removendo whitespace à frente e atrás,
 convertendo para lowercase, substituindo cada sequência de
-caracteres não-ASCII-alfanuméricos por um único hífen, e depois removendo hífens à frente
+caracteres nêo-ASCII-alfanuméricos por um único hífen, e depois removendo hífens à frente
 e atrás. Por exemplo, `Claude Desktop` vira `claude-desktop`,
 `Cursor` vira `cursor`, e `Windsurf` vira `windsurf`.
 
 Se o client omite `clientInfo.name`, manda valor vazio ou manda um nome
-que normaliza para nada, a sessão cai no label de source bare `mcp`.
-Tools MCP write-capable devem usar este label de source da sessão para proveniência
+que normaliza para nada, a sessêo cai no label de source bare `mcp`.
+Tools MCP write-capable devem usar este label de source da sessêo para proveniência
 de memória para clients antigos manterem o comportamento `mcp` existente e clients
 identificáveis poderem escrever como `mcp:<client>`.
 
@@ -81,14 +81,14 @@ OPENHUMAN_SEARXNG_TIMEOUT_SECONDS=10
 ## Tool Registry
 
 O HTTP JSON-RPC server também expõe um global tool registry read-only para
-agentes e dashboards que precisam de metadata de discovery sem abrir uma sessão MCP stdio:
+agentes e dashboards que precisam de metadata de discovery sem abrir uma sessêo MCP stdio:
 
 | RPC method | Propósito |
 | --- | --- |
 | `openhuman.tool_registry_list` | Lista tools MCP stdio e controller-backed com `tool_id` estável, route, version, input/output schemas, allowed agents, tags, enabled state e health. |
 | `openhuman.tool_registry_get` | Retorna uma entry de registry por `tool_id`, por exemplo `memory.search` ou `tools.web_search`. |
 
-A registry é discovery-only. Não muda dispatch de tool nem checagens de permissão;
+A registry é discovery-only. Nêo muda dispatch de tool nem checagens de permissêo;
 chamadas MCP ainda passam por `tools/call`, e tools controller-backed
 ainda roteam pelos seus métodos JSON-RPC existentes.
 
@@ -105,7 +105,7 @@ printf '%s\n' \
 A resposta deve incluir `capabilities.tools` de `initialize` e os
 nomes curados de tool de `tools/list`. Um run bem-sucedido escreve exatamente duas linhas de resposta
 JSON compactas no stdout; a mensagem `notifications/initialized` é uma
-notification e não tem resposta.
+notification e nêo tem resposta.
 
 ```text
 {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{}},"serverInfo":{"name":"openhuman-core","version":"<crate version>"},"instructions":"..."}}

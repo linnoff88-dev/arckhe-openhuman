@@ -63,7 +63,7 @@
           <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Domínios</span></a>
           <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicas Avançadas</span></a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Operação</span></a>
+          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Operaçêo</span></a>
           <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Maestria</span></a>
           <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
             <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -104,7 +104,7 @@
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span>
         <h2 class="text-2xl font-bold">🌐 CEF vs WebKit/WebView2</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Tauri padrão usa o webview <strong class="text-amber-400">nativo do sistema</strong>: WKWebView no macOS, WebView2 no Windows, WebKitGTK no Linux. Funciona bem para renderizar o app. Tem uma limitação fatal: <strong class="text-red-400">nenhum deles expõe Chrome DevTools Protocol</strong>. Sem CDP, todo o "OpenHuman sabe o que tá acontecendo no Slack" morre.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Tauri padrêo usa o webview <strong class="text-amber-400">nativo do sistema</strong>: WKWebView no macOS, WebView2 no Windows, WebKitGTK no Linux. Funciona bem para renderizar o app. Tem uma limitaçêo fatal: <strong class="text-red-400">nenhum deles expõe Chrome DevTools Protocol</strong>. Sem CDP, todo o "OpenHuman sabe o que tá acontecendo no Slack" morre.</p>
 
       <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O que CDP destrava</h3>
@@ -149,7 +149,7 @@
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span>
         <h2 class="text-2xl font-bold">🛠️ Vendored tauri-cli</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">CEF não chega no app por mágica. O <code>cargo-tauri</code> stock <strong class="text-red-400">NÃO sabe</strong> empacotar Chromium em <code>Contents/Frameworks/</code>. Resultado: bundle quebrado, panic em <code>cef::library_loader::LibraryLoader::new</code>. Por isso o repo vendoriza uma CLI customizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code>.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">CEF nêo chega no app por mágica. O <code>cargo-tauri</code> stock <strong class="text-red-400">NêO sabe</strong> empacotar Chromium em <code>Contents/Frameworks/</code>. Resultado: bundle quebrado, panic em <code>cef::library_loader::LibraryLoader::new</code>. Por isso o repo vendoriza uma CLI customizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code>.</p>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Sintoma quando você usa stock CLI</h3>
@@ -172,14 +172,14 @@ cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</p
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por que [patch.crates-io]</h3>
-        <p class="text-neutral-300">Em <code>app/src-tauri/Cargo.toml</code> todo crate Tauri é apontado para o fork via <code>[patch.crates-io]</code>. Sem isso, <code>cargo</code> baixaria os crates upstream e o CEF runtime não bateria com o que a CLI bundla.</p>
+        <p class="text-neutral-300">Em <code>app/src-tauri/Cargo.toml</code> todo crate Tauri é apontado para o fork via <code>[patch.crates-io]</code>. Sem isso, <code>cargo</code> baixaria os crates upstream e o CEF runtime nêo bateria com o que a CLI bundla.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Stock CLI quebra bundle</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">ensure-tauri-cli.sh</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">[patch.crates-io]</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">iOS NÃO usa CEF CLI</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">iOS NêO usa CEF CLI</div></div>
       </div>
     </section>
 
@@ -189,7 +189,7 @@ cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</p
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span>
         <h2 class="text-2xl font-bold">🔍 Scanners por provider</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Cada provider que roda como webview embedded tem um <strong class="text-amber-400">scanner Rust</strong> com WebSocket de longa duração para o CDP em <code>:19222</code>. Tick em cadência fixa, lê o que precisa via CDP, posta direto no core como <code>openhuman.memory_doc_ingest</code>. A memória cresce mesmo com a janela do app fechada.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Cada provider que roda como webview embedded tem um <strong class="text-amber-400">scanner Rust</strong> com WebSocket de longa duraçêo para o CDP em <code>:19222</code>. Tick em cadência fixa, lê o que precisa via CDP, posta direto no core como <code>openhuman.memory_doc_ingest</code>. A memória cresce mesmo com a janela do app fechada.</p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden mb-6">
         <table class="w-full text-sm">
@@ -210,11 +210,11 @@ cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</p
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
         <h3 class="text-lg font-semibold mb-3 text-neutral-100">Por que isolamento por account</h3>
         <p class="text-neutral-300 text-sm mb-3">Cada account ganha um diretório próprio em <code>{app_local_data_dir}/webview_accounts/{id}/</code>. Dois workspaces Slack = dois browser profiles separados. Cookies, IndexedDB, service workers — tudo isolado.</p>
-        <p class="text-neutral-300 text-sm">Sem isso, logar duas contas Slack faria as duas competirem pelo mesmo storage e a sessão pulava aleatoriamente. Código: <code>app/src-tauri/src/webview_accounts/mod.rs</code>.</p>
+        <p class="text-neutral-300 text-sm">Sem isso, logar duas contas Slack faria as duas competirem pelo mesmo storage e a sessêo pulava aleatoriamente. Código: <code>app/src-tauri/src/webview_accounts/mod.rs</code>.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">WebSocket longa duração</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">WebSocket longa duraçêo</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">memory_doc_ingest direto</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">webview:event payload</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Account isolation por dir</div></div>
@@ -227,7 +227,7 @@ cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</p
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span>
         <h2 class="text-2xl font-bold">🚫 Regra zero-injection</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">A regra mais importante deste módulo. Os webviews <code>acct_*</code> carregando origens de terceiros (web.telegram.org, slack.com, web.whatsapp.com, discord.com, browserscan) <strong class="text-red-400">não devem crescer NENHUM novo JavaScript injetado</strong>. Os providers migrados rodam com ZERO JS injetado sob CEF, por design.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">A regra mais importante deste módulo. Os webviews <code>acct_*</code> carregando origens de terceiros (web.telegram.org, slack.com, web.whatsapp.com, discord.com, browserscan) <strong class="text-red-400">nêo devem crescer NENHUM novo JavaScript injetado</strong>. Os providers migrados rodam com ZERO JS injetado sob CEF, por design.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
@@ -235,17 +235,17 @@ cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</p
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Comportamento novo nos <strong>CEF handlers</strong>: <code>on_navigation</code>, <code>on_new_window</code>, <code>LoadHandler::OnLoadStart</code>, <code>CefRequestHandler</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>CDP do scanner</strong>: <code>Network.*</code>, <code>Emulation.*</code>, <code>Input.*</code>, <code>Page.*</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Hooks Rust de notificação/IPC — nunca cruzar para o renderer</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quando não der pra fazer assim, <strong>levantar a limitação</strong>, não shipar init script</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Hooks Rust de notificaçêo/IPC — nunca cruzar para o renderer</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quando nêo der pra fazer assim, <strong>levantar a limitaçêo</strong>, nêo shipar init script</span></li>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NÃO fazer</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Criar <code>.js</code> novo em <code>app/src-tauri/src/webview_accounts/</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Acrescentar bloco a <code>build_init_script</code> / <code>RUNTIME_JS</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Disparar script via CDP <code>Page.addScriptToEvaluateOnNewDocument</code> ou <code>Runtime.evaluate</code> nesses webviews</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Só esse caso vai ser exceção" — não vai, vira norma</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Só esse caso vai ser exceçêo" — nêo vai, vira norma</span></li>
           </ul>
         </div>
       </div>
@@ -255,21 +255,21 @@ cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</p
         <p class="text-neutral-300 mb-2">Qualquer script controlado pelo host que roda dentro de origem terceira é:</p>
         <ul class="space-y-1 text-neutral-300 text-sm">
           <li>→ <strong>Superfície de ataque</strong>: bug nosso vira XSS no Slack do usuário.</li>
-          <li>→ <strong>Estado contaminado</strong>: page state muda em runtime de forma não-determinística.</li>
-          <li>→ <strong>Quebra de garantia</strong>: o usuário acha que tá num Slack puro. Não está.</li>
+          <li>→ <strong>Estado contaminado</strong>: page state muda em runtime de forma nêo-determinística.</li>
+          <li>→ <strong>Quebra de garantia</strong>: o usuário acha que tá num Slack puro. Nêo está.</li>
           <li>→ <strong>Detectável</strong>: providers fingerprintam scripts injetados e bloqueiam contas.</li>
         </ul>
       </div>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
         <h3 class="text-lg font-semibold mb-3 text-neutral-100">Grandfathering</h3>
-        <p class="text-neutral-300 text-sm">Providers <code>gmail</code>, <code>linkedin</code> e <code>google-meet</code> têm injeção legacy (recipe files + <code>runtime.js</code> bridge). Está <strong>grandfathered</strong>: pode existir, deve <strong>encolher</strong>, nunca crescer. PRs que adicionarem aí vão pegar review pesado.</p>
+        <p class="text-neutral-300 text-sm">Providers <code>gmail</code>, <code>linkedin</code> e <code>google-meet</code> têm injeçêo legacy (recipe files + <code>runtime.js</code> bridge). Está <strong>grandfathered</strong>: pode existir, deve <strong>encolher</strong>, nunca crescer. PRs que adicionarem aí vêo pegar review pesado.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Zero JS = design choice</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">CEF handlers + CDP only</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Limitação > workaround</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Limitaçêo > workaround</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Legacy só pode encolher</div></div>
       </div>
     </section>
@@ -306,7 +306,7 @@ Emulation.setTimezoneOverride { timezoneId: <span class="text-amber-400">"Americ
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">I</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
             <h4 class="font-semibold text-white mb-1">Input</h4>
-            <p class="text-sm text-neutral-400 mb-2">Sintetizar mouse/teclado direto no renderer. O usuário não vê.</p>
+            <p class="text-sm text-neutral-400 mb-2">Sintetizar mouse/teclado direto no renderer. O usuário nêo vê.</p>
             <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Input.dispatchMouseEvent { type: <span class="text-amber-400">"mousePressed"</span>, x, y, button: <span class="text-amber-400">"left"</span> }
 Input.dispatchKeyEvent   { type: <span class="text-amber-400">"keyDown"</span>, text: <span class="text-amber-400">"a"</span> }</pre>
           </div>
@@ -315,7 +315,7 @@ Input.dispatchKeyEvent   { type: <span class="text-amber-400">"keyDown"</span>, 
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">P</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
             <h4 class="font-semibold text-white mb-1">Page</h4>
-            <p class="text-sm text-neutral-400 mb-2">Ciclo de vida da página: navegação, recarregar, screenshot.</p>
+            <p class="text-sm text-neutral-400 mb-2">Ciclo de vida da página: navegaçêo, recarregar, screenshot.</p>
             <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Page.navigate { url }
 Page.captureScreenshot { format: <span class="text-amber-400">"png"</span> }
 Page.lifecycleEvent → DOMContentLoaded / load</pre>
@@ -337,11 +337,11 @@ Page.lifecycleEvent → DOMContentLoaded / load</pre>
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span>
         <h2 class="text-2xl font-bold">🔌 Audit de plugins Tauri</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">A regra zero-injection morre se você adiciona um plugin Tauri sem auditar. Vários plugins oficiais <strong class="text-red-400">injetam JS por padrão</strong> em todos os webviews — incluindo os de terceiros. O caso famoso é <code>tauri-plugin-opener</code>.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">A regra zero-injection morre se você adiciona um plugin Tauri sem auditar. Vários plugins oficiais <strong class="text-red-400">injetam JS por padrêo</strong> em todos os webviews — incluindo os de terceiros. O caso famoso é <code>tauri-plugin-opener</code>.</p>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> A pegadinha do tauri-plugin-opener</h3>
-        <p class="text-neutral-300 mb-3 text-sm">Por padrão, este plugin instala <code>init-iife.js</code>: um listener global de click que chama <code>plugin:opener|open_url</code> via HTTP-IPC. Adiciona-se em TODOS os webviews registrados no app.</p>
+        <p class="text-neutral-300 mb-3 text-sm">Por padrêo, este plugin instala <code>init-iife.js</code>: um listener global de click que chama <code>plugin:opener|open_url</code> via HTTP-IPC. Adiciona-se em TODOS os webviews registrados no app.</p>
         <pre class="font-mono text-xs text-neutral-300 overflow-x-auto bg-dark-900 p-3 rounded">// init-iife.js (injetado em CADA webview)
 (function() {
   document.addEventListener('click', (e) => {
@@ -355,7 +355,7 @@ Page.lifecycleEvent → DOMContentLoaded / load</pre>
       </div>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">A correção</h3>
+        <h3 class="text-lg font-semibold mb-3 text-neutral-100">A correçêo</h3>
         <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">// app/src-tauri/src/lib.rs
 .plugin(
     tauri_plugin_opener::Builder::new()
@@ -369,8 +369,8 @@ Page.lifecycleEvent → DOMContentLoaded / load</pre>
         <ul class="space-y-2 text-neutral-300 text-sm">
           <li>1. Leia o source: procure por <code>js_init_script</code>, <code>init-iife.js</code>, <code>build_init_script</code>.</li>
           <li>2. Se houver, ache a flag de opt-out (geralmente <code>.no_*</code> ou <code>.disable_*</code>).</li>
-          <li>3. Se não houver opt-out, considere <strong>não usar o plugin</strong> e reimplementar à mão.</li>
-          <li>4. Documente no PR: "plugin X auditado, JS init: SIM/NÃO, opt-out aplicado: SIM".</li>
+          <li>3. Se nêo houver opt-out, considere <strong>nêo usar o plugin</strong> e reimplementar à mêo.</li>
+          <li>4. Documente no PR: "plugin X auditado, JS init: SIM/NêO, opt-out aplicado: SIM".</li>
         </ul>
       </div>
 

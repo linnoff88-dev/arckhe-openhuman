@@ -1,10 +1,10 @@
-> 🇧🇷 Tradução pt-BR. Original: [whatsapp-data-flow.md](whatsapp-data-flow.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [whatsapp-data-flow.md](whatsapp-data-flow.md)
 
 # Fluxo de dados do WhatsApp — scanner, store, agent
 
 **Issue:** [#1341](https://github.com/tinyhumansai/openhuman/issues/1341)
 
-Este documento descreve como dados do WhatsApp Web capturados pelo scanner do desktop ficam disponíveis para o agent. Existe para esclarecer a confusão mais comum: há **dois** caminhos locais de armazenamento e eles são intencionais, não duplicatas — cada um suporta uma capacidade diferente do agent.
+Este documento descreve como dados do WhatsApp Web capturados pelo scanner do desktop ficam disponíveis para o agent. Existe para esclarecer a confusêo mais comum: há **dois** caminhos locais de armazenamento e eles sêo intencionais, nêo duplicatas — cada um suporta uma capacidade diferente do agent.
 
 ## Pipeline em alto nível
 
@@ -40,7 +40,7 @@ Este documento descreve como dados do WhatsApp Web capturados pelo scanner do de
 └──────────────────────┘ └──────────────────────────┘
 ```
 
-Ambos os endpoints de ingest disparam a cada scan tick; ambos são `tokio::spawn` fire-and-forget, então o scanner nunca bloqueia em nenhuma das chamadas HTTP.
+Ambos os endpoints de ingest disparam a cada scan tick; ambos sêo `tokio::spawn` fire-and-forget, entêo o scanner nunca bloqueia em nenhuma das chamadas HTTP.
 
 ## Por que dois caminhos
 
@@ -58,23 +58,23 @@ Se um caminho falha (blip de rede, race de init do store), o outro ainda progrid
 
 ## Boundary read-only
 
-Os RPCs do write-path do scanner são registrados como **internal-only** em [`src/core/all.rs`](../src/core/all.rs) sob `build_internal_only_controllers`. Eles são alcançáveis via JSON-RPC mas invisíveis ao catálogo de tools do agent e ao schema discovery (`all_controller_schemas`). O agent **não** tem como chamar `whatsapp_data_ingest` ou `memory_doc_ingest` — nem acidentalmente nem por outra via.
+Os RPCs do write-path do scanner sêo registrados como **internal-only** em [`src/core/all.rs`](../src/core/all.rs) sob `build_internal_only_controllers`. Eles sêo alcançáveis via JSON-RPC mas invisíveis ao catálogo de tools do agent e ao schema discovery (`all_controller_schemas`). O agent **nêo** tem como chamar `whatsapp_data_ingest` ou `memory_doc_ingest` — nem acidentalmente nem por outra via.
 
-As superfícies do agent são exclusivamente read-only:
+As superfícies do agent sêo exclusivamente read-only:
 
 - [`src/openhuman/tools/impl/whatsapp_data/`](../src/openhuman/tools/impl/whatsapp_data/) — `whatsapp_data_list_chats`, `whatsapp_data_list_messages`, `whatsapp_data_search_messages`. As três envelopam suas contrapartes RPC e emitem uma tag `"provider": "whatsapp"` na resposta, para que o agent possa citar o WhatsApp como fonte.
-- [`src/openhuman/memory/query/`](../src/openhuman/memory/query/) — tools genéricas `memory_tree_*`. Filtre por `source_kind: "chat"` ou consulte direto; transcripts dia-a-dia de chat do WhatsApp são tagueados `whatsapp`, então aparecem em fluxos cross-source.
+- [`src/openhuman/memory/query/`](../src/openhuman/memory/query/) — tools genéricas `memory_tree_*`. Filtre por `source_kind: "chat"` ou consulte direto; transcripts dia-a-dia de chat do WhatsApp sêo tagueados `whatsapp`, entêo aparecem em fluxos cross-source.
 
 ## Por que o orchestrator lista só três dessas
 
-O `agent.toml` do orchestrator expõe as três tools diretas do WhatsApp ao lado da família genérica `memory_tree_*`. Essa escolha é deliberada — adicionar mais tools específicas de provider competiria com as tools do memory-tree pelas mesmas intents e fragmentaria o roteamento. A combinação satisfaz os três formatos reais de pedido sobre WhatsApp:
+O `agent.toml` do orchestrator expõe as três tools diretas do WhatsApp ao lado da família genérica `memory_tree_*`. Essa escolha é deliberada — adicionar mais tools específicas de provider competiria com as tools do memory-tree pelas mesmas intents e fragmentaria o roteamento. A combinaçêo satisfaz os três formatos reais de pedido sobre WhatsApp:
 
 1. **Exact lookup** ("qual foi minha última mensagem com o Bob") → `whatsapp_data_list_messages` após `whatsapp_data_list_chats`.
 2. **Keyword search** ("alguém mencionou `Q3` no WhatsApp") → `whatsapp_data_search_messages`.
-3. **Sumarização / action items / cross-source** ("o que apareceu entre WhatsApp e email esta semana") → `memory_tree_query_source { source_kind: "chat" }` ou `memory_tree_query_global`.
+3. **Sumarizaçêo / action items / cross-source** ("o que apareceu entre WhatsApp e email esta semana") → `memory_tree_query_source { source_kind: "chat" }` ou `memory_tree_query_global`.
 
-Se uma intent futura não couber em nenhum desses, o movimento certo geralmente é um novo primitivo de retrieval do memory-tree, não uma nova tool específica de provider.
+Se uma intent futura nêo couber em nenhum desses, o movimento certo geralmente é um novo primitivo de retrieval do memory-tree, nêo uma nova tool específica de provider.
 
 ## O que este fix mudou (#1341)
 
-Antes do #1341, os controllers RPC read-only existiam e eram chamáveis via JSON-RPC, mas nenhum impl de `Tool` os envelopava e o orchestrator não os listava — então o agent só enxergava os dados do WhatsApp através do memory tree. Isso funcionava para sumarizações, mas falhava em intents de exact-lookup porque a granularidade dia-a-dia do transcript do memory tree perde a estrutura sobre a qual o usuário pergunta (sender JID, `chat_id` exato, timestamp por mensagem). Adicionar as três tools diretas fechou essa lacuna sem adicionar nenhum novo caminho de ingest.
+Antes do #1341, os controllers RPC read-only existiam e eram chamáveis via JSON-RPC, mas nenhum impl de `Tool` os envelopava e o orchestrator nêo os listava — entêo o agent só enxergava os dados do WhatsApp através do memory tree. Isso funcionava para sumarizações, mas falhava em intents de exact-lookup porque a granularidade dia-a-dia do transcript do memory tree perde a estrutura sobre a qual o usuário pergunta (sender JID, `chat_id` exato, timestamp por mensagem). Adicionar as três tools diretas fechou essa lacuna sem adicionar nenhum novo caminho de ingest.

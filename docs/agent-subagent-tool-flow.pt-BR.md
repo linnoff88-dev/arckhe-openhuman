@@ -1,16 +1,16 @@
-> 🇧🇷 Tradução pt-BR. Original: [agent-subagent-tool-flow.md](agent-subagent-tool-flow.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [agent-subagent-tool-flow.md](agent-subagent-tool-flow.md)
 
 # Agent / Subagent / Tool Flow
 
 Este documento explica o fluxo de runtime atual em torno do agent harness, com ênfase em:
 
 - como o turn do main agent executa
-- como tools são expostas e executadas
+- como tools sêo expostas e executadas
 - como `spawn_subagent` funciona
 - como subagents typed vs fork diferem
 - onde olhar quando debugar issues de harness e delegation
 
-Escopo: implementação Rust atual sob `src/openhuman/agent/` e `src/openhuman/tools/`.
+Escopo: implementaçêo Rust atual sob `src/openhuman/agent/` e `src/openhuman/tools/`.
 
 ## Por que isso existe
 
@@ -40,7 +40,7 @@ Se você só ler um arquivo, o sistema parece mais simples do que é. O path rea
 - `src/openhuman/agent/harness/session/builder.rs`
   Constrói um `Agent`, escolhe dispatcher, aplica filtragem de tool visíveis, sintetiza tools de delegation.
 - `src/openhuman/agent/harness/session/turn.rs`
-  Main turn lifecycle, execução de tool, setup de contexto parent/fork, persistência de transcript, hooks pós-turn.
+  Main turn lifecycle, execuçêo de tool, setup de contexto parent/fork, persistência de transcript, hooks pós-turn.
 
 ### Subagent path
 
@@ -49,7 +49,7 @@ Se você só ler um arquivo, o sistema parece mais simples do que é. O path rea
 - `src/openhuman/agent/harness/fork_context.rs`
   Contexto task-local de parent e fork.
 - `src/openhuman/agent/harness/subagent_runner.rs`
-  Execução typed/fork de subagent, inner loop, filtragem de tools, escritas de transcript, handoff de result grande.
+  Execuçêo typed/fork de subagent, inner loop, filtragem de tools, escritas de transcript, handoff de result grande.
 
 ### Generic tool loop / bus path
 
@@ -60,16 +60,16 @@ Se você só ler um arquivo, o sistema parece mais simples do que é. O path rea
 
 ## Modelo de alto nível
 
-Existem dois tiers de execução relacionados mas distintos:
+Existem dois tiers de execuçêo relacionados mas distintos:
 
 1. `Agent::turn`
    Este é o runtime stateful de session. Ele owns conversation history, reuso de system prompt, loading de memory, hooks, resume de transcript e o parent context que subagents precisam.
 
 2. `run_subagent`
-   Este é um delegated run isolado. Não vira uma session `Agent` completa aninhada. Roda um inner loop menor e retorna um único result de texto compacto ao parent como um tool result normal.
+   Este é um delegated run isolado. Nêo vira uma session `Agent` completa aninhada. Roda um inner loop menor e retorna um único result de texto compacto ao parent como um tool result normal.
    Todo typed subagent prompt agora também appenda um suffix compartilhado "Sub-agent Role Contract" que explicitamente declara expectativas de role de sub-agent e exige outputs concisos e synthesis-ready.
 
-Essa distinção importa ao debugar. Um subagent não é uma segunda cópia do session runtime completo.
+Essa distinçêo importa ao debugar. Um subagent nêo é uma segunda cópia do session runtime completo.
 
 ## Diagrama de fluxo
 
@@ -229,7 +229,7 @@ Agents built-in vivem sob `src/openhuman/agent/agents/*/` como:
 
 O `AgentDefinitionRegistry` global é inicializado no startup. `spawn_subagent` depende dele. Se o registry estiver ausente, a tool retorna um erro claro em vez de tentar rodar.
 
-Consequência importante: agent delegation é data-driven. O runtime não hardcoda um enum de agents built-in.
+Consequência importante: agent delegation é data-driven. O runtime nêo hardcoda um enum de agents built-in.
 
 ## Como uma Main Agent Session é construída
 
@@ -257,7 +257,7 @@ Para agents com `subagents = [...]` em sua definition, o builder sintetiza tools
 - `SubagentEntry::AgentId("researcher")` vira um `ArchetypeDelegationTool`
 - `SubagentEntry::Skills({ skills = "*" })` expande para um `SkillDelegationTool` por connected integration
 
-Essas tools são adicionadas à surface model-visible no build time. São wrappers em torno de delegation, não business logic standalone.
+Essas tools sêo adicionadas à surface model-visible no build time. Sêo wrappers em torno de delegation, nêo business logic standalone.
 
 ## Main Turn Flow
 
@@ -273,11 +273,11 @@ Em uma session fresca:
 - builda o system prompt uma vez
 - armazena esse system prompt como a primeira mensagem
 
-Em turns posteriores, deliberadamente não rebuilda o system prompt. Byte stability é tratada como runtime invariant para prefix caching de backend.
+Em turns posteriores, deliberadamente nêo rebuilda o system prompt. Byte stability é tratada como runtime invariant para prefix caching de backend.
 
-### 2. Injeção de memory context
+### 2. Injeçêo de memory context
 
-Por turn, ele pede ao memory loader contexto relevante e preprenda esse contexto à user message. Esse é parent-session behavior. Subagents não rodam o mesmo memory lookup path.
+Por turn, ele pede ao memory loader contexto relevante e preprenda esse contexto à user message. Esse é parent-session behavior. Subagents nêo rodam o mesmo memory lookup path.
 
 ### 3. Parent execution context é capturado
 
@@ -295,31 +295,31 @@ Esse contexto carrega os dados que subagents precisam:
 - tool call format
 - session / transcript lineage
 
-Sem esse task-local, `spawn_subagent` não pode funcionar.
+Sem esse task-local, `spawn_subagent` nêo pode funcionar.
 
 ### 4. Loop iterativo de provider
 
-Para cada iteração:
+Para cada iteraçêo:
 
 - context reduction roda primeiro
 - o dispatcher converte history em provider messages
 - o provider é chamado
-- texto de response e tool calls são parseados
-- tool calls são executadas
-- tool results são appended ao history
+- texto de response e tool calls sêo parseados
+- tool calls sêo executadas
+- tool results sêo appended ao history
 - o loop repete até nenhuma tool call restar
 
 Este é o parent loop completo. Também emite progress events e drives post-turn hooks.
 
 ## Tool Execution no Parent Loop
 
-O parent loop especial-casa delegation mas senão trata tools genericamente.
+O parent loop especial-casa delegation mas senêo trata tools genericamente.
 
 Comportamentos core:
 
 - tools desconhecidas ou filtered-out viram resultados de erro estruturados
-- tools `CliRpcOnly` são bloqueadas no loop autônomo
-- tools approval-gated podem ser negadas antes da execução
+- tools `CliRpcOnly` sêo bloqueadas no loop autônomo
+- tools approval-gated podem ser negadas antes da execuçêo
 - outputs bem-sucedidos podem ser scrubbed / compactados / sumarizados
 
 O history do parent preserva:
@@ -328,7 +328,7 @@ O history do parent preserva:
 - tool results
 - final assistant response
 
-Esse formato de history é do que a próxima iteração raciocina.
+Esse formato de history é do que a próxima iteraçêo raciocina.
 
 ## Onde `spawn_subagent` entra
 
@@ -339,7 +339,7 @@ Seu flow é:
 1. parsea `agent_id`, `prompt`, `context` opcional, `toolkit` opcional, `mode` opcional
 2. requer o `AgentDefinitionRegistry` global
 3. resolve a target definition
-4. roda validação pre-flight para `integrations_agent`
+4. roda validaçêo pre-flight para `integrations_agent`
 5. publica `DomainEvent::SubagentSpawned`
 6. chama `run_subagent(...)`
 7. publica event completed ou failed
@@ -358,7 +358,7 @@ Default path. Implementado por `run_typed_mode(...)`.
 Behavior:
 
 - resolve model da definition
-- filtra as tools do parent para o que o child tem permissão de usar
+- filtra as tools do parent para o que o child tem permissêo de usar
 - builda um novo system prompt narrow
 - opcionalmente injeta inherited memory context
 - roda um isolated inner tool loop
@@ -367,7 +367,7 @@ Este é o path normal de specialist-agent.
 
 ### Fork mode
 
-Path de otimização. Implementado por `run_fork_mode(...)`.
+Path de otimizaçêo. Implementado por `run_fork_mode(...)`.
 
 Behavior:
 
@@ -377,11 +377,11 @@ Behavior:
 - appenda só o novo fork task prompt
 - roda o mesmo inner loop
 
-Este é para reuso de prefix-cache, não para isolation mais estrito. É deliberadamente byte-stable e closely coupled ao shape do parent request.
+Este é para reuso de prefix-cache, nêo para isolation mais estrito. É deliberadamente byte-stable e closely coupled ao shape do parent request.
 
 ## Como a Tool Filtering funciona para Subagents
 
-Typed subagents não ganham um tool registry clonado. Em vez disso o runner filtra a tool list do parent por index.
+Typed subagents nêo ganham um tool registry clonado. Em vez disso o runner filtra a tool list do parent por index.
 
 Inputs de filtragem:
 
@@ -399,19 +399,19 @@ Regras adicionais de runtime:
 
 Os tool names permitidos viram tanto:
 
-- a allowlist de execução
+- a allowlist de execuçêo
 - o tool catalog visível no prompt
 
 Se o model emitir uma tool call fora dessa allowlist, o runner feeds back um result de erro e continua.
 
-## Construção de Prompt para Typed Subagents
+## Construçêo de Prompt para Typed Subagents
 
-Typed mode cria um `PromptContext` e então faz uma de:
+Typed mode cria um `PromptContext` e entêo faz uma de:
 
 - `PromptSource::Dynamic`: chama o Rust prompt builder diretamente
 - `PromptSource::Inline` ou `PromptSource::File`: load raw body, depois envelopa com `render_subagent_system_prompt(...)`
 
-Flags da definition controlam quais sections standard são omitidas:
+Flags da definition controlam quais sections standard sêo omitidas:
 
 - `omit_identity`
 - `omit_memory_context`
@@ -424,7 +424,7 @@ Esta é uma das principais alavancas de token-saving no harness.
 
 ## O Subagent Inner Loop
 
-A execução delegada real acontece em `run_inner_loop(...)`.
+A execuçêo delegada real acontece em `run_inner_loop(...)`.
 
 É um tool loop slim-down:
 
@@ -442,7 +442,7 @@ Retorna:
 - iteration count
 - aggregated usage
 
-Diferente do parent `Agent::turn`, não owns o broader session lifecycle.
+Diferente do parent `Agent::turn`, nêo owns o broader session lifecycle.
 
 ## Special cases do Integrations Agent
 
@@ -454,9 +454,9 @@ Se `agent_id == "integrations_agent"`:
 
 - `toolkit` é mandatório
 - o toolkit precisa existir na allowlist
-- se existe mas não está conectado, a tool retorna uma success message explicando que authorization é required
+- se existe mas nêo está conectado, a tool retorna uma success message explicando que authorization é required
 
-Isso intencionalmente não é sempre tratado como uma hard tool failure, porque integrations desconectadas são um state user-facing, não necessariamente um runtime error.
+Isso intencionalmente nêo é sempre tratado como uma hard tool failure, porque integrations desconectadas sêo um state user-facing, nêo necessariamente um runtime error.
 
 ### Override de text-mode
 
@@ -468,10 +468,10 @@ Por quê:
 
 O que muda:
 
-- tool specs são omitidas do API payload
-- instruções estilo XML de tool são injetadas no system prompt
+- tool specs sêo omitidas do API payload
+- instruções estilo XML de tool sêo injetadas no system prompt
 - o runner parsea blocos `<tool_call>...</tool_call>` de plain text
-- tool results em text mode são fed back como uma user message contendo tags `<tool_result>`
+- tool results em text mode sêo fed back como uma user message contendo tags `<tool_result>`
 
 Se um delegated integration run parece diferente de native-tool runs, geralmente é por isso.
 
@@ -479,9 +479,9 @@ Se um delegated integration run parece diferente de native-tool runs, geralmente
 
 Para runs de `integrations_agent` toolkit-scoped, tool results oversized podem ser substituídos por placeholders e stashed em um `ResultHandoffCache` in-memory.
 
-O child pode então chamar `extract_from_result(result_id, query)` para fazer follow-up questions targeted contra o payload cached.
+O child pode entêo chamar `extract_from_result(result_id, query)` para fazer follow-up questions targeted contra o payload cached.
 
-Isso não é o mesmo que generic payload summarization. É um path de progressive-disclosure específico para delegated tool outputs oversized.
+Isso nêo é o mesmo que generic payload summarization. É um path de progressive-disclosure específico para delegated tool outputs oversized.
 
 ## Shape de Result Parent -> Subagent -> Parent
 
@@ -492,9 +492,9 @@ Conceitualmente o data flow é:
 3. subagent finaliza com um final text output
 4. `spawn_subagent` retorna esse text como seu tool result
 5. parent history recebe o tool result
-6. parent model ganha outra iteração e sintetiza a answer user-facing
+6. parent model ganha outra iteraçêo e sintetiza a answer user-facing
 
-O parent não absorve o trace de reasoning interno do child nem o full message history. Só o compact final output cruza a boundary.
+O parent nêo absorve o trace de reasoning interno do child nem o full message history. Só o compact final output cruza a boundary.
 
 ## Bus Path vs Session Path
 
@@ -515,7 +515,7 @@ Suporta:
 - per-turn extra tools
 - progress streaming
 
-Mas não cria um full `Agent` session object. Se você está debugando channel-dispatch behavior, essa distinção importa.
+Mas nêo cria um full `Agent` session object. Se você está debugando channel-dispatch behavior, essa distinçêo importa.
 
 ## Checklist de Debug
 
@@ -528,7 +528,7 @@ Pergunte primeiro:
 - explicit `spawn_subagent` tool?
 - synthesised `delegate_*` tool levando a `spawn_subagent`?
 
-Se você confundir esses, logs vão parecer contraditórios.
+Se você confundir esses, logs vêo parecer contraditórios.
 
 ### 2. Cheque registry state
 
@@ -536,7 +536,7 @@ Se delegation falha muito cedo, confirme:
 
 - `AgentDefinitionRegistry::init_global(...)` rodou no startup
 - o target agent id existe
-- workspace overrides não shadowou a expected built-in definition
+- workspace overrides nêo shadowou a expected built-in definition
 
 ### 3. Cheque task-local availability
 
@@ -545,7 +545,7 @@ Se `run_subagent` errora com missing context:
 - `NoParentContext` significa que a tool rodou fora de um parent turn
 - `NoForkContext` significa que fork mode foi requested mas o fork snapshot nunca foi instalado
 
-Esses são wiring issues, não prompt issues.
+Esses sêo wiring issues, nêo prompt issues.
 
 ### 4. Cheque tool visibility vs tool execution
 
@@ -561,9 +561,9 @@ Se o model diz "Unknown tool" ou "not available to this sub-agent", inspecione f
 
 ### 5. Cheque transcript artifacts
 
-Subagents persistem transcripts por iteração usando o parent session lineage mais uma child session key. Isso é útil para debugar partial runs e crashes durante tool execution.
+Subagents persistem transcripts por iteraçêo usando o parent session lineage mais uma child session key. Isso é útil para debugar partial runs e crashes durante tool execution.
 
-Parent sessions e subagents não escrevem identical transcript shapes, então compare like with like.
+Parent sessions e subagents nêo escrevem identical transcript shapes, entêo compare like with like.
 
 ### 6. Cheque o provider mode
 
@@ -577,7 +577,7 @@ O parser e message shape diferem.
 
 ## Log Prefixes úteis
 
-Esses prefixes são as âncoras de grep mais úteis:
+Esses prefixes sêo as âncoras de grep mais úteis:
 
 - `[agent_loop]`
 - `[agent]`
@@ -604,7 +604,7 @@ Para runner behavior em isolation:
 
 - tests de `src/openhuman/agent/harness/subagent_runner.rs`
   - typed mode retorna texto
-  - inclusão/omissão de memory-context
+  - inclusêo/omissêo de memory-context
   - tool filtering
   - one-tool execution
   - blocked tool recovery
@@ -625,19 +625,19 @@ Para generic parent loop behavior:
 
 Geralmente um de:
 
-- registry não inicializado
+- registry nêo inicializado
 - `agent_id` inválido
 - missing parent context
 - missing fork context
 
-### Subagent inicia mas não consegue chamar tools esperadas
+### Subagent inicia mas nêo consegue chamar tools esperadas
 
 Geralmente um de:
 
 - tool filtered out por definition scope
 - `skill_filter` ou toolkit override estreitou demais
 - tool é `CliRpcOnly`
-- dynamic integration tools não foram injetadas porque o toolkit/client state estava ausente
+- dynamic integration tools nêo foram injetadas porque o toolkit/client state estava ausente
 
 ### Integrations agent se comporta diferente de outros agents
 
@@ -652,9 +652,9 @@ Esperado. Só o final output do child é retornado para o parent. Internal child
 O modelo mental mais seguro é:
 
 - o parent session é o durable conversation runtime
-- tools são a execution boundary
-- subagents são implementações de tool que por acaso rodam seu próprio mini LLM loop
-- fork mode é um path de cache-optimization, não uma feature diferente de produto
+- tools sêo a execution boundary
+- subagents sêo implementações de tool que por acaso rodam seu próprio mini LLM loop
+- fork mode é um path de cache-optimization, nêo uma feature diferente de produto
 - `integrations_agent` é um delegated runtime especial com extra provider e payload safeguards
 
 Se você debugar a partir desse modelo, o codebase atual faz muito mais sentido.

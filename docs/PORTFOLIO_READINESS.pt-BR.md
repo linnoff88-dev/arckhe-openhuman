@@ -1,8 +1,8 @@
-> 🇧🇷 Tradução pt-BR. Original: [PORTFOLIO_READINESS.md](PORTFOLIO_READINESS.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [PORTFOLIO_READINESS.md](PORTFOLIO_READINESS.md)
 
 # Portfolio Readiness
 
-Esta nota é para review de engenharia e handoff de portfolio. Não muda
+Esta nota é para review de engenharia e handoff de portfolio. Nêo muda
 a superfície do produto nem o README de marketing.
 
 ## O que este repo demonstra
@@ -11,10 +11,10 @@ a superfície do produto nem o README de marketing.
   Rust/Tauri e uma superfície de core Python/Rust-adjacent.
 - Arquitetura de produto heavy em integrações: memória local, conectores de
   conta, comandos de desktop shell, tools nativas e services testáveis do app.
-- Largura real de validação: TypeScript compile, ESLint, Vitest e testes Rust
+- Largura real de validaçêo: TypeScript compile, ESLint, Vitest e testes Rust
   com mock-backed rodam todos localmente.
 
-## Evidência atual de validação
+## Evidência atual de validaçêo
 
 Rode da raiz do repo:
 
@@ -29,7 +29,7 @@ cargo check --manifest-path app/src-tauri/Cargo.toml
 git diff --check
 ```
 
-Última execução de portfolio-readiness em branch limpa:
+Última execuçêo de portfolio-readiness em branch limpa:
 
 - `pnpm run typecheck`: passou.
 - `pnpm run lint`: passou com 35 warnings. A família de warning remanescente é
@@ -49,12 +49,12 @@ git diff --check
 - Removi dead state de reset de sidebar label agora que labels de conversation
   usam um modelo fixo de tab.
 - Ignorei o output local de index `.cocoindex_code/` para que experimentos de
-  code-index não sujem o repo.
-- Registrei evidência de validação em `CODEX_WORKPAD.md`.
+  code-index nêo sujem o repo.
+- Registrei evidência de validaçêo em `CODEX_WORKPAD.md`.
 
-## Débito de apresentação restante
+## Débito de apresentaçêo restante
 
-- O output de lint ainda não está apresentação-limpo porque 35 warnings de
+- O output de lint ainda nêo está apresentaçêo-limpo porque 35 warnings de
   React compiler permanecem.
 - A maioria dos warnings é updates síncronos de state dentro de effects. Alguns
   podem ser padrões legados inofensivos, mas devem ser refatorados ou
@@ -68,12 +68,12 @@ git diff --check
 
 Seguro afirmar:
 
-- O repositório tem ampla validação local entre TypeScript, lint, testes JS
+- O repositório tem ampla validaçêo local entre TypeScript, lint, testes JS
   e testes Rust.
 - O cleanup atual reduziu ruído genérico de lint sem mudar comportamento de
   produto.
 
-Não afirmar ainda:
+Nêo afirmar ainda:
 
 - "Lint-clean" ou "warning-free."
 - Readiness completo de runtime de UI em todo fluxo Tauri/desktop.

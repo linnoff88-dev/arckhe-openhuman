@@ -1,34 +1,34 @@
-> 🇧🇷 Tradução pt-BR. Original: [PROMPT_INJECTION_GUARD.md](PROMPT_INJECTION_GUARD.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [PROMPT_INJECTION_GUARD.md](PROMPT_INJECTION_GUARD.md)
 
 # Prompt Injection Guard
 
-Este documento descreve o fluxo end-to-end de detecção e enforcement de prompt injection adicionado no core e no app do OpenHuman.
+Este documento descreve o fluxo end-to-end de detecçêo e enforcement de prompt injection adicionado no core e no app do OpenHuman.
 
 ## Escopo
 
 - Enforcement no backend é autoritativo.
-- Checks no frontend são apenas advisory UX.
-- O guarding roda antes da model inference ou da execução do agent/tool loop para prompts fornecidos pelo usuário.
+- Checks no frontend sêo apenas advisory UX.
+- O guarding roda antes da model inference ou da execuçêo do agent/tool loop para prompts fornecidos pelo usuário.
 
-## Camadas de Detecção
+## Camadas de Detecçêo
 
-A detecção é implementada em `src/openhuman/prompt_injection/` com análise em camadas:
+A detecçêo é implementada em `src/openhuman/prompt_injection/` com análise em camadas:
 
-1. Normalização
+1. Normalizaçêo
 - Lowercasing e collapse de whitespace.
-- Cleanup de ofuscação (zero-width chars, ruído de pontuação, substituições básicas de leetspeak).
+- Cleanup de ofuscaçêo (zero-width chars, ruído de pontuaçêo, substituições básicas de leetspeak).
 - Pass de compact-string para ataques spaced-out (`i g n o r e ...`).
 
 2. Regras de pattern
 - Patterns de instruction override (`ignore/disregard/forget previous instructions`).
 - Patterns de role hijack (`you are now`, `developer mode`, `jailbreak`).
-- Patterns de exfiltração de prompt/system (`reveal system prompt`, `show developer instructions`).
-- Patterns de exfiltração de secret (`api key`, `token`, `password`, etc.).
-- Patterns de coerção unsafe de tool.
+- Patterns de exfiltraçêo de prompt/system (`reveal system prompt`, `show developer instructions`).
+- Patterns de exfiltraçêo de secret (`api key`, `token`, `password`, etc.).
+- Patterns de coerçêo unsafe de tool.
 
 3. Classifier opcional
 - Habilitado com `OPENHUMAN_PROMPT_INJECTION_CLASSIFIER=heuristic`.
-- Adiciona score para combinações suspeitas (ofuscação + intent de override/exfiltração).
+- Adiciona score para combinações suspeitas (ofuscaçêo + intent de override/exfiltraçêo).
 
 ## Contrato de Verdict
 
@@ -36,8 +36,8 @@ O detector retorna:
 
 - `verdict`: `allow | block | review`
 - `score`: normalizado `0.0..1.0`
-- `reasons`: códigos/mensagens estáveis de razão
-- `action`: ação de enforcement (`allow`, `block`, `review_blocked`)
+- `reasons`: códigos/mensagens estáveis de razêo
+- `action`: açêo de enforcement (`allow`, `block`, `review_blocked`)
 
 Política de threshold atual:
 
@@ -47,7 +47,7 @@ Política de threshold atual:
 
 ## Fluxo de Enforcement
 
-Checks server-side são wired antes da execução de LLM/tool em:
+Checks server-side sêo wired antes da execuçêo de LLM/tool em:
 
 - `src/openhuman/channels/providers/web.rs` (`start_chat`)
 - `src/openhuman/local_ai/ops.rs` (`agent_chat`, `agent_chat_simple`, `local_ai_chat`, `local_ai_prompt`, `local_ai_vision_prompt`, `local_ai_summarize`)
@@ -58,14 +58,14 @@ Se a action é `block` ou `review_blocked`, o processamento do request é interr
 
 ## Advisory UX no Frontend
 
-- Validação advisory pré-submit em `app/src/chat/promptInjectionGuard.ts`.
-- Integração no composer em `app/src/pages/Conversations.tsx`.
+- Validaçêo advisory pré-submit em `app/src/chat/promptInjectionGuard.ts`.
+- Integraçêo no composer em `app/src/pages/Conversations.tsx`.
 - Verdict `block`: warning advisory é mostrado client-side; backend permanece autoritativo para enforcement final.
-- Verdict `review`: warning advisory é mostrado; backend ainda enforça a decisão final.
+- Verdict `review`: warning advisory é mostrado; backend ainda enforça a decisêo final.
 
 ## Logging e Privacidade
 
-Cada decisão no backend loga:
+Cada decisêo no backend loga:
 
 - `request_id`
 - `user_id`
@@ -78,7 +78,7 @@ Cada decisão no backend loga:
 - `prompt_hash` (SHA-256)
 - `prompt_chars`
 
-O texto bruto do prompt não é logado por este guard.
+O texto bruto do prompt nêo é logado por este guard.
 
 ## Testes
 
@@ -93,6 +93,6 @@ O texto bruto do prompt não é logado por este guard.
 ## Estendendo Regras
 
 1. Adicione/ajuste regras regex em `src/openhuman/prompt_injection/detector.rs` (`DETECTION_RULES`).
-2. Mantenha códigos de razão estáveis para observabilidade e testes.
+2. Mantenha códigos de razêo estáveis para observabilidade e testes.
 3. Adicione unit tests para casos positivos e negativos (incluindo variantes ofuscadas).
 4. Se introduzir nova lógica de classifier, gateie atrás de config/env e garanta comportamento determinístico de fallback quando desabilitado.

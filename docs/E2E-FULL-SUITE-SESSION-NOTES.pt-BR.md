@@ -1,13 +1,13 @@
-> 🇧🇷 Tradução pt-BR. Original: [E2E-FULL-SUITE-SESSION-NOTES.md](E2E-FULL-SUITE-SESSION-NOTES.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [E2E-FULL-SUITE-SESSION-NOTES.md](E2E-FULL-SUITE-SESSION-NOTES.md)
 
-# E2E full-suite hardening — notas de handoff de sessão
+# E2E full-suite hardening — notas de handoff de sessêo
 
 Branch: `ci/full-e2e-run-2026-05-23` em `senamakel/openhuman` (fork).
 Data: 2026-05-23 → 2026-05-24.
 
 Este é o snapshot do que foi feito, do que se sabe e do que pegar
 em seguida. Pareie isso com `gitbooks/developing/e2e-testing.md` (o
-doc E2E existente) — este arquivo documenta o push multi-sessão para deixar
+doc E2E existente) — este arquivo documenta o push multi-sessêo para deixar
 a suite **completa** (todos os ~87 specs) confiavelmente verde no Linux + reproduzível
 localmente em Docker.
 
@@ -21,7 +21,7 @@ localmente em Docker.
 | Dois shards 100% verdes | **commerce (11/0)** + **webhooks (9/0)** |
 | Runs locais em Docker no mesmo layout de 6 shards | `bash app/scripts/e2e-run-shards.sh` |
 | Local + CI concordam em shard pass/fail | Sim (contagens per-spec diferem dentro de shards falhando; veja *instabilidade do CEF* abaixo) |
-| macOS / Windows full-suite | Não validado ainda nesta sessão — sharded jobs existem no workflow mas só Linux foi iterado |
+| macOS / Windows full-suite | Nêo validado ainda nesta sessêo — sharded jobs existem no workflow mas só Linux foi iterado |
 
 SHA do branch no handoff: `2bad1f046` (`revert: drop Escape press in openConnectorModal`).
 
@@ -95,14 +95,14 @@ commerce     = payments,settings               (~11 specs)
 ```
 
 O 6º shard (`webhooks` recortado do original `integrations`)
-foi adicionado porque qualquer coisa acima de ~18-20 specs em uma sessão CEF
+foi adicionado porque qualquer coisa acima de ~18-20 specs em uma sessêo CEF
 compartilhada fica instável no Linux. A suite `connectors` é sua própria
-categoria em `e2e-run-all-flows.sh` pela mesma razão.
+categoria em `e2e-run-all-flows.sh` pela mesma razêo.
 
 ### Equivalente local
 
 `app/scripts/e2e-run-shards.sh` é o mirror local da matriz de CI.
-Roda cada shard como uma invocação fresca de `e2e-run-all-flows.sh --suite=…`,
+Roda cada shard como uma invocaçêo fresca de `e2e-run-all-flows.sh --suite=…`,
 para que cada shard ganhe um processo CEF fresco.
 
 ```bash
@@ -125,12 +125,12 @@ session"). Per-spec relaunch custava ~15-30s de cold-start CEF
 `--suite=` agora aceita lista separada por vírgula (`--suite=auth,navigation,system`).
 
 slack-flow está explicitamente **comentado out** no orchestrator — ele
-crashou a sessão CEF mid-spec consistentemente. Investigue antes de
+crashou a sessêo CEF mid-spec consistentemente. Investigue antes de
 re-habilitar.
 
 ---
 
-## Loopback auth bypass (fidelity de produção)
+## Loopback auth bypass (fidelity de produçêo)
 
 Per PR #2550 o fluxo real de OAuth login usa um RFC 8252 loopback
 listener (`http://127.0.0.1:53824/auth?state=…`) em vez do deep-link
@@ -141,7 +141,7 @@ que agora é o path legacy fallback.
 Trocado em `app/test/e2e/helpers/loopback-auth-helpers.ts` +
 `reset-app.ts`:
 
-1. WebView chama o `startLoopbackOauthListener()` de produção (exposto
+1. WebView chama o `startLoopbackOauthListener()` de produçêo (exposto
    em `window.__startLoopbackOauthListener` quando a flag de build E2E
    `VITE_OPENHUMAN_E2E_RESTART_APP_AS_RELOAD === 'true'` está setada em
    `app/src/utils/loopbackOauthListener.ts`).
@@ -149,7 +149,7 @@ Trocado em `app/test/e2e/helpers/loopback-auth-helpers.ts` +
    URL de callback seja reescrita `http://127.0.0.1:…/auth?…` →
    `openhuman://auth?…` e dispatched pelo handler de deep-link existente —
    mirroring exatamente o que `OAuthProviderButton.tsx` faz em
-   produção.
+   produçêo.
 3. `fetch()` node-side bate na URL de loopback com o bypass JWT +
    state nonce append; o listener Rust aceita, valida state,
    emite `loopback-oauth-callback`.
@@ -157,9 +157,9 @@ Trocado em `app/test/e2e/helpers/loopback-auth-helpers.ts` +
 Isso significa que o `resetApp()` de todo spec agora exercita o mesmo Rust HTTP
 server + state nonce check + Tauri event emit que vai para os usuários.
 
-`triggerAuthDeepLink` / `triggerAuthDeepLinkBypass` são ainda mantidos para
+`triggerAuthDeepLink` / `triggerAuthDeepLinkBypass` sêo ainda mantidos para
 deep links oauth-success (ex.: callbacks de connector do mega-flow) que
-o path de loopback não cobre.
+o path de loopback nêo cobre.
 
 ---
 
@@ -169,15 +169,15 @@ o path de loopback não cobre.
 
 | Spec | Causa | Dificuldade |
 |---|---|---|
-| `onboarding-modes` (Phase B) | Depois que Phase A chega a `/home`, `resetOnboardingFlagAndReload` resetta `onboarding_completed=false` + reload, mas o click no Custom-card no Phase B não registra (data-testid achado mas o click é interceptado ou stale). Precisa de inspeção do DOM do wizard re-mount. | médio |
+| `onboarding-modes` (Phase B) | Depois que Phase A chega a `/home`, `resetOnboardingFlagAndReload` resetta `onboarding_completed=false` + reload, mas o click no Custom-card no Phase B nêo registra (data-testid achado mas o click é interceptado ou stale). Precisa de inspeçêo do DOM do wizard re-mount. | médio |
 | `runtime-picker-login` | `resetApp(skipAuth: true)` deveria pousar na Welcome screen, mas o renderer re-hydrata de um snapshot persisted e pousa em /home. `resetApp` já pollea pelo Welcome heading + re-replaces `#/` por até 10s; insuficiente. Provavelmente precisa esperar `snapshot.sessionToken` ser limpo (via `fetchCoreAppSnapshot`) antes de considerar o reset feito. | médio |
 
 ### Chat (3 failing)
 
 | Spec | Causa |
 |---|---|
-| `chat-harness-subagent` | Orchestrator do agent não produz a string canary esperada. Comportamento real de produto/agent — não é bug de teste. |
-| `chat-harness-wallet-flow` | Crypto agent não produz wallet quote. Comportamento real de produto. |
+| `chat-harness-subagent` | Orchestrator do agent nêo produz a string canary esperada. Comportamento real de produto/agent — nêo é bug de teste. |
+| `chat-harness-wallet-flow` | Crypto agent nêo produz wallet quote. Comportamento real de produto. |
 | `chat-multi-tool-round` | T2.1 (`agent calls tool 1 (file_read); timeline shows it`) — `expect.toBe(true)` falha. Pode ser timing ou mudança real de produto. |
 
 `chat-conversation-history` H1.4 foi fixed antes — root cause foi
@@ -189,7 +189,7 @@ o id anterior, espere por `selectedThreadId !== priorThreadId`.
 
 `conversations-web-channel-flow`, `telegram-channel-flow`,
 `whatsapp-flow` — provavelmente a mesma instabilidade shared-CEF-session
-batendo nos specs late-shard. Vale re-checar após qualquer redução de shard adicional.
+batendo nos specs late-shard. Vale re-checar após qualquer reduçêo de shard adicional.
 
 ### Connectors (7 failing — todos batem no subtest "expired auth")
 
@@ -219,18 +219,18 @@ Empiricamente, o debug build shared-CEF fica unreliable depois de
 Mitigações aplicadas:
 
 - Shard para que nenhum shard rode mais que ~16 specs (e os dois mais ocupados —
-  foundation 21, chat 19 — estão no limite do que funciona).
-- Rode cada shard como uma invocação fresca de `e2e-run-session.sh` localmente
+  foundation 21, chat 19 — estêo no limite do que funciona).
+- Rode cada shard como uma invocaçêo fresca de `e2e-run-session.sh` localmente
   (mirrora isolamento de matrix de CI).
 
-O que pode fixar de vez (não tentado nesta sessão):
+O que pode fixar de vez (nêo tentado nesta sessêo):
 
 - Bump `specFileRetries` do WDIO para que uma perda de session reinicie o spec
   falho.
 - `openhuman.test_reset` + reload periódico em uma cadência fixa (a cada
   10 specs?) para limpar leaks in-process.
-- Buildar o test binary em `--release` para reduzir pressão de memória per-process
-  (debug CEF + builds tauri são pesados).
+- Buildar o test binary em `--release` para reduzir pressêo de memória per-process
+  (debug CEF + builds tauri sêo pesados).
 
 ---
 
@@ -246,7 +246,7 @@ settings cleanup") moveu um monte de surfaces de settings. Testes fixed:
   `settings-account-preferences` dropou a assertion pós-recovery-phrase
   de wallet status; `navigation-settings-panels` N2.2
   `.skip`-ed com ponteiro para o PR.
-- "Notification Routing" não é mais entry top-level de Developer Options
+- "Notification Routing" nêo é mais entry top-level de Developer Options
   — movida para uma tab em `/settings/notifications#routing`.
   `settings-advanced-config` navega para `/settings/notifications`
   e clica na tab Routing.
@@ -269,9 +269,9 @@ const syncReq = getRequestLog().find(
 expect(syncReq).toBeDefined();  // sempre falhava
 ```
 
-`/composio/sync` não existe no mock router e o RPC
+`/composio/sync` nêo existe no mock router e o RPC
 `composio_sync` short-circuita com "no native provider
-registered" para qualquer connector sem um provider Rust-side, então nenhum
+registered" para qualquer connector sem um provider Rust-side, entêo nenhum
 HTTP request é logado. A assertion estilo-probe nunca teve chance.
 
 O intent real (per a mensagem de log `PASS:` do spec: "sync does not
@@ -297,7 +297,7 @@ Mesmo fix para `composio_execute` / `/composio/execute`.
 
 ---
 
-## Prioridades sugeridas para a próxima sessão
+## Prioridades sugeridas para a próxima sessêo
 
 1. **Foundation Phase B onboarding + runtime-picker Welcome.**
    `resetApp(skipAuth)` está perto — pollea pelo Welcome heading,
@@ -316,8 +316,8 @@ Mesmo fix para `composio_execute` / `/composio/execute`.
    talvez 5-8 das failures late-shard.
 
 4. **Validar macOS + Windows full-suite.** Workflow já tem a
-   estrutura de shard para ambos, mas eles não foram exercitados nesta
-   sessão (foco Linux). Re-dispatch com `-f run_macos=true
+   estrutura de shard para ambos, mas eles nêo foram exercitados nesta
+   sessêo (foco Linux). Re-dispatch com `-f run_macos=true
    -f run_windows=true -f full=true` e triage.
 
 5. **Re-habilitar slack-flow uma vez que o fix de stability do CEF aterrisse.** É
@@ -334,7 +334,7 @@ Mesmo fix para `composio_execute` / `/composio/execute`.
 - Build script: `app/scripts/e2e-build.sh`
 - WDIO config: `app/test/wdio.conf.ts`
 - Helper de loopback auth: `app/test/e2e/helpers/loopback-auth-helpers.ts`
-- Loopback de produção (expõe `__startLoopbackOauthListener` para
+- Loopback de produçêo (expõe `__startLoopbackOauthListener` para
   E2E): `app/src/utils/loopbackOauthListener.ts`
 - Helper reset-app: `app/test/e2e/helpers/reset-app.ts`
 - Helper Composio: `app/test/e2e/helpers/composio-helpers.ts`
@@ -345,7 +345,7 @@ Mesmo fix para `composio_execute` / `/composio/execute`.
 ## Cheatsheet de comandos úteis
 
 ```bash
-# CI: dispatch de um full run Linux-only no fork (só run_macos / run_windows são inputs)
+# CI: dispatch de um full run Linux-only no fork (só run_macos / run_windows sêo inputs)
 gh workflow run E2E --repo senamakel/openhuman \
   --ref ci/full-e2e-run-2026-05-23 \
   -f run_macos=false -f run_windows=false -f full=true

@@ -1,4 +1,4 @@
-> 🇧🇷 Tradução pt-BR. Original: [browser-and-computer.md](browser-and-computer.md)
+> 🇧🇷 Traduçêo pt-BR. Original: [browser-and-computer.md](browser-and-computer.md)
 
 ---
 description: Abrir URLs, tirar screenshots, clicar, digitar e mover o mouse — nativamente.
@@ -7,7 +7,7 @@ icon: display
 
 # Controle de Browser e Computador
 
-Quando o agente precisa *usar* sua máquina da maneira que uma pessoa usaria — abrir uma página, fazer screenshot, clicar num botão, digitar uma frase — estas ferramentas são como ele faz isso.
+Quando o agente precisa *usar* sua máquina da maneira que uma pessoa usaria — abrir uma página, fazer screenshot, clicar num botêo, digitar uma frase — estas ferramentas sêo como ele faz isso.
 
 ## Browser
 
@@ -21,15 +21,15 @@ A superfície de browser roda via CEF (Chromium Embedded Framework) e inclui uma
 
 * **Mouse** — mover, clicar, arrastar.
 * **Teclado** — digitar texto, enviar combinações de teclas.
-* **Human path** — movimentos e cliques seguem trajetórias humanas em vez de teletransportar, então não disparam detecção ingênua de bot.
+* **Human path** — movimentos e cliques seguem trajetórias humanas em vez de teletransportar, entêo nêo disparam detecçêo ingênua de bot.
 
 ## Para que serve
 
-* Operar sites que não têm API nem [integração nativa](../integrations/README.md).
-* Fluxos de UI de múltiplas etapas em que um único screenshot não basta.
+* Operar sites que nêo têm API nem [integraçêo nativa](../integrations/README.md).
+* Fluxos de UI de múltiplas etapas em que um único screenshot nêo basta.
 * Automatizar apps locais a partir de um chat.
 
 ## Veja também
 
-* [Web Scraper](web-scraper.md) — quando você só precisa do artigo, não da página inteira.
+* [Web Scraper](web-scraper.md) — quando você só precisa do artigo, nêo da página inteira.
 * [Chromium Embedded Framework](../../developing/cef.md) — a camada de runtime do browser.

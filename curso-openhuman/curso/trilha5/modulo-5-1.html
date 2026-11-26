@@ -59,10 +59,10 @@
         </div>
         <div class="flex items-center space-x-1 sm:space-x-2">
           <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a>
+          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
           <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
           <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuição</span></a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuiçêo</span></a>
           <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshooting</span></a>
           <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
             <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
@@ -109,7 +109,7 @@
         <h2 class="text-2xl font-bold">🧩 Filosofia Unix-style</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        OpenHuman não é um monolito grande — é um <strong class="text-teal-400">conjunto de domínios pequenos</strong>
+        OpenHuman nêo é um monolito grande — é um <strong class="text-teal-400">conjunto de domínios pequenos</strong>
         que conversam por fronteiras explícitas. Domain logic vive em <code>src/openhuman/&lt;dominio&gt;/</code>,
         transporte vive em <code>src/core/</code>, e ninguém invade ninguém.
       </p>
@@ -127,14 +127,14 @@
         <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
           <h4 class="font-bold text-emerald-400 mb-4">✓ Faz</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Novo domínio em <code>src/openhuman/&lt;dom&gt;/mod.rs</code> + irmãos</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Novo domínio em <code>src/openhuman/&lt;dom&gt;/mod.rs</code> + irmêos</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Controller no registry, schemas em <code>schemas.rs</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>mod.rs só exporta; lógica em <code>ops.rs</code>/<code>store.rs</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Arquivos ≤500 linhas; quebra quando crescer</span></li>
           </ul>
         </div>
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Não faz</h4>
+          <h4 class="font-bold text-red-400 mb-4">✗ Nêo faz</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Novo <code>*.rs</code> standalone no root de <code>src/openhuman/</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Branches por domínio em <code>src/core/cli.rs</code> ou <code>jsonrpc.rs</code></span></li>
@@ -159,7 +159,7 @@
         <h2 class="text-2xl font-bold">📐 Os 6 passos do workflow</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        A sequência <strong class="text-teal-400">não é negociável</strong>. Pular um passo (ex: ir direto pra UI) gera
+        A sequência <strong class="text-teal-400">nêo é negociável</strong>. Pular um passo (ex: ir direto pra UI) gera
         retrabalho garantido — porque a UI estará chamando uma RPC que nunca foi validada.
       </p>
 
@@ -201,7 +201,7 @@
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2">App unit tests (Vitest)</h4>
             <p class="text-sm text-neutral-400 mb-3">Comportamento de componentes e hooks</p>
-            <p class="text-neutral-300 text-sm">Co-localizados com o código, focados em comportamento visível ao usuário, não em internals.</p>
+            <p class="text-neutral-300 text-sm">Co-localizados com o código, focados em comportamento visível ao usuário, nêo em internals.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -209,7 +209,7 @@
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2">App E2E (WDIO)</h4>
             <p class="text-sm text-neutral-400 mb-3">Fluxo end-to-end no app empacotado</p>
-            <p class="text-neutral-300 text-sm">Spec em <code>app/test/e2e/specs/</code>. Asserta efeito visível e estado do mock. Não é testável? Spec está incompleta.</p>
+            <p class="text-neutral-300 text-sm">Spec em <code>app/test/e2e/specs/</code>. Asserta efeito visível e estado do mock. Nêo é testável? Spec está incompleta.</p>
           </div>
         </div>
       </div>
@@ -265,7 +265,7 @@
           <span>providers</span><span>credentials</span><span>billing</span><span>config</span>
           <span>people</span><span>threads</span><span>notifications</span><span>security</span>
         </div>
-        <p class="text-neutral-400 text-xs mt-3">+ ~30 outros. Total: ~50 domínios. Reuso &gt; criação.</p>
+        <p class="text-neutral-400 text-xs mt-3">+ ~30 outros. Total: ~50 domínios. Reuso &gt; criaçêo.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -284,7 +284,7 @@
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         O contrato RPC é a <strong class="text-teal-400">fronteira mais frágil</strong> do projeto: TypeScript de um lado,
-        Rust do outro, serialização no meio. Bug aqui é silencioso até virar runtime error no usuário.
+        Rust do outro, serializaçêo no meio. Bug aqui é silencioso até virar runtime error no usuário.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto">
@@ -324,7 +324,7 @@ $ pnpm debug rust json_rpc_e2e
         <h2 class="text-2xl font-bold">🖥️ Surfando na UI sem virar peso</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        A UI <strong class="text-teal-400">não decide</strong> — orquestra. Toda regra de negócio fica no core.
+        A UI <strong class="text-teal-400">nêo decide</strong> — orquestra. Toda regra de negócio fica no core.
         A UI faz três coisas: chamar RPC, apresentar resultado e capturar input do usuário.
       </p>
 
@@ -344,14 +344,14 @@ $ pnpm debug rust json_rpc_e2e
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Regra de negócio em TS (vai duplicar com o core)</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>localStorage</code> ad-hoc em vez de Redux persist</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>String hardcoded em <code>label=</code> ou <code>aria-label=</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>React.lazy(() =&gt; import(...))</code> em produção</span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>React.lazy(() =&gt; import(...))</code> em produçêo</span></li>
           </ul>
         </div>
       </div>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🔑</span> Por que <code>core_rpc_relay</code>?</h3>
-        <p class="text-neutral-300 text-sm">O <code>fetch()</code> dispararia CORS preflight contra o servidor local. <code>invoke('core_rpc_relay', ...)</code> passa pela ponte IPC do Tauri — sem preflight, com bearer já injetado, e funciona idêntico em dev e produção.</p>
+        <p class="text-neutral-300 text-sm">O <code>fetch()</code> dispararia CORS preflight contra o servidor local. <code>invoke('core_rpc_relay', ...)</code> passa pela ponte IPC do Tauri — sem preflight, com bearer já injetado, e funciona idêntico em dev e produçêo.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -371,7 +371,7 @@ $ pnpm debug rust json_rpc_e2e
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Quando a feature adiciona, remove ou renomeia algo visível ao usuário, <strong class="text-teal-400">atualize o
         capability catalog</strong> no mesmo PR. É o índice central das capacidades do app — sem isso, agentes e
-        documentação ficam desatualizados em silêncio.
+        documentaçêo ficam desatualizados em silêncio.
       </p>
 
       <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
@@ -390,10 +390,10 @@ $ pnpm debug rust json_rpc_e2e
         <ul class="space-y-1 text-neutral-300 text-sm">
           <li>• Happy path</li>
           <li>• Failure modes (rede, auth, dados inválidos)</li>
-          <li>• Auth gates (usuário sem credencial, sessão expirada)</li>
+          <li>• Auth gates (usuário sem credencial, sessêo expirada)</li>
           <li>• Regressões conhecidas do domínio</li>
         </ul>
-        <p class="text-neutral-300 text-sm mt-3"><strong>Se não dá pra testar end-to-end, a spec está incompleta ou o cut está grande demais.</strong> Quebre o PR.</p>
+        <p class="text-neutral-300 text-sm mt-3"><strong>Se nêo dá pra testar end-to-end, a spec está incompleta ou o cut está grande demais.</strong> Quebre o PR.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
