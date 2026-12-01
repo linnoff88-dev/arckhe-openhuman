@@ -291,9 +291,9 @@ const pt5: TranslationMap = {
   'skills.create.name': 'Nome',
   'skills.create.namePlaceholder': 'ex.: Trade Journal',
   'skills.create.scope': 'Escopo',
-  'skills.create.scopeProjectHint': '/.openhuman/skills/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/skills/',
   'skills.create.scopeUserHint':
-    'Escrito em ~/.openhuman/skills/<slug>/SKILL.md — disponível em todos os espaços de trabalho.',
+    'Escrito em ~/.arckhe-openhuman/skills/<slug>/SKILL.md — disponível em todos os espaços de trabalho.',
   'skills.create.slugLabel': 'Rótulo do slug',
   'skills.create.subtitle': 'SKILL.md',
   'skills.create.tags': 'Tags',
@@ -697,7 +697,7 @@ const pt5: TranslationMap = {
     'Somente links diretos `.md` funcionam. Para GitHub, link para um arquivo (github.com/owner/repo/blob/.../SKILL.md) - as raízes da árvore e do repositório nêo estêo instaladas.',
   'skills.install.errors.unsupportedUrlTitle': 'Formulário URL nêo suportado',
   'skills.install.errors.writeFailedHint':
-    'O diretório de habilidades do espaço de trabalho nêo era gravável. Verifique as permissões do sistema de arquivos para `<workspace>/.openhuman/skills/`.',
+    'O diretório de habilidades do espaço de trabalho nêo era gravável. Verifique as permissões do sistema de arquivos para `<workspace>/.arckhe-openhuman/skills/`.',
   'skills.install.errors.writeFailedTitle': 'Nêo foi possível gravar SKILL.md',
   'skills.install.fetchingPrefix': 'Buscando',
   'skills.install.fetchingSuffix': 'isso pode levar até o tempo limite que você configurou.',

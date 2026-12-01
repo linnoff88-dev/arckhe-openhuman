@@ -3,7 +3,7 @@ description: Desktop Companion 领域 —— Clicky 风格的交互循环，将�
 icon: robot
 ---
 
-# Desktop Companion (`src/openhuman/desktop_companion/`)
+# Desktop Companion (`src/arckhe-openhuman/desktop_companion/`)
 
 Desktop Companion 编排一个 Clicky 风格的交互循环：热键激活、麦克风捕获、屏幕上下文、LLM 推理、语音合成和视觉指向。它复用现有构建块，而非重新实现它们。
 
@@ -11,17 +11,17 @@ Desktop Companion 编排一个 Clicky 风格的交互循环：热键激活、麦
 
 | 模块 | 提供的能力 | 路径 |
 |--------|-----------------|------|
-| **screen_intelligence** | 权限门控的捕获会话、`capture_now()`、`VisionSummary`、`AppContextInfo` | `src/openhuman/screen_intelligence/` |
-| **voice** | 热键监听器（push/tap）、音频捕获、云端 STT（Whisper）、TTS (`reply_speech`) | `src/openhuman/voice/` |
-| **meet_agent** | LLM 编排模式（STT -> LLM -> TTS）、WAV 打包 | `src/openhuman/meet_agent/` |
-| **overlay** | 浮动 UI 表面、注意力事件、打字机气泡 | `src/openhuman/overlay/` |
-| **provider_surfaces** | 连接应用事件队列 (`ingest_event`, `list_queue`) | `src/openhuman/provider_surfaces/` |
-| **accessibility** | 前台应用上下文 (`foreground_context()`) | `src/openhuman/accessibility/` |
+| **screen_intelligence** | 权限门控的捕获会话、`capture_now()`、`VisionSummary`、`AppContextInfo` | `src/arckhe-openhuman/screen_intelligence/` |
+| **voice** | 热键监听器（push/tap）、音频捕获、云端 STT（Whisper）、TTS (`reply_speech`) | `src/arckhe-openhuman/voice/` |
+| **meet_agent** | LLM 编排模式（STT -> LLM -> TTS）、WAV 打包 | `src/arckhe-openhuman/meet_agent/` |
+| **overlay** | 浮动 UI 表面、注意力事件、打字机气泡 | `src/arckhe-openhuman/overlay/` |
+| **provider_surfaces** | 连接应用事件队列 (`ingest_event`, `list_queue`) | `src/arckhe-openhuman/provider_surfaces/` |
+| **accessibility** | 前台应用上下文 (`foreground_context()`) | `src/arckhe-openhuman/accessibility/` |
 
 ## 模块布局
 
 ```text
-src/openhuman/desktop_companion/
+src/arckhe-openhuman/desktop_companion/
   mod.rs          — 模块导出（轻量）
   types.rs        — CompanionState enum、CompanionConfig、ConversationTurn、会话 param/result 类型
   session.rs      — 单例会话生命周期、状态机、TTL、对话历史

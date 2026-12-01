@@ -39,7 +39,7 @@ TokenJuice (classify → match rule → reduce)
 LLM context
 ```
 
-Implementaçêo: `src/openhuman/tokenjuice/` (`classify.rs`, `reduce.rs`, `rules/compiler.rs`, `tool_integration.rs`).
+Implementaçêo: `src/arckhe-openhuman/tokenjuice/` (`classify.rs`, `reduce.rs`, `rules/compiler.rs`, `tool_integration.rs`).
 
 ## Inspecionando e sobrescrevendo
 

@@ -20,7 +20,7 @@ Nêo é um notetaker. Um notetaker senta em silêncio e produz um transcript. Um
 
 O mascot entra na reuniêo por uma webview embarcada, do mesmo jeito que uma pessoa entra pelo browser. Há um nome, uma face e um tile no grid. Outros participantes veem e ouvem do jeito que veriam e ouviriam qualquer outro participante — sem bot de calendário, sem número de dial-in, sem banner "esta reuniêo está sendo gravada por…".
 
-Por baixo, o cérebro de meeting mora em `src/openhuman/meet_agent/brain.rs`, e o lado webview é a mesma child window CEF que o OpenHuman usa para outros providers embarcados.
+Por baixo, o cérebro de meeting mora em `src/arckhe-openhuman/meet_agent/brain.rs`, e o lado webview é a mesma child window CEF que o OpenHuman usa para outros providers embarcados.
 
 ### 2. Ouve todo mundo na sala
 
@@ -82,8 +82,8 @@ O resultado, na prática, é que participantes param de tratá-lo como bot e com
 
 Curioso como isto é plugado:
 
-- Brain — `src/openhuman/meet_agent/brain.rs` (turnos LLM, decisões speak/no-speak, chamadas de tool).
-- Encanamento de voz — `src/openhuman/voice/` (STT in, TTS out, filtro de alucinaçêo, postprocess). Veja [Native Voice](../native-tools/voice.md).
+- Brain — `src/arckhe-openhuman/meet_agent/brain.rs` (turnos LLM, decisões speak/no-speak, chamadas de tool).
+- Encanamento de voz — `src/arckhe-openhuman/voice/` (STT in, TTS out, filtro de alucinaçêo, postprocess). Veja [Native Voice](../native-tools/voice.md).
 - Canvas do mascot como câmera de saída — `app/src/features/meet/MascotFrameProducer.tsx` e a janela Tauri-side `mascot_native_window.rs`.
 - Webview Meet embarcada — veja [Chromium Embedded Framework](../../developing/cef.md). A child webview Meet vem com **zero JavaScript injetado**; tudo do lado host roda nativo via CDP.
 - Commits notáveis para ler por contexto — `0bc74575` (live note-taking), `f1203479` (turnos LLM reais + TTS tunado), `b6d05cb4` (canvas do mascot como câmera de saída), `f5dce783` (pipeline de frame do mascot + off-screen meet window).

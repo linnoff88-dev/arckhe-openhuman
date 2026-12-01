@@ -62,8 +62,8 @@ gh pr checks <PR#> --repo tinyhumansai/openhuman --json name,state,link,descript
 3. Check CodeRabbit PR review comments and issue comments:
 
 ```bash
-gh api repos/tinyhumansai/openhuman/pulls/<PR#>/comments --paginate
-gh api repos/tinyhumansai/openhuman/issues/<PR#>/comments --paginate
+gh api repos/tinyhumansai/arckhe-openhuman/pulls/<PR#>/comments --paginate
+gh api repos/tinyhumansai/arckhe-openhuman/issues/<PR#>/comments --paginate
 ```
 
 4. Apply correct in-scope suggestions. If a suggestion is wrong or out of scope, reply in-thread with a short dismissal reason before resolving it.

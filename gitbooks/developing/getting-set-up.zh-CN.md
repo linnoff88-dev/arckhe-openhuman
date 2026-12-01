@@ -80,7 +80,7 @@ pnpm --filter openhuman-app dev:app
 主要安装命令：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.sh | bash
 ```
 
 安装器行为：
@@ -95,7 +95,7 @@ curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts
 
 ```bash
 # 预览操作而不写入文件
-curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.sh | bash -s -- --dry-run
+curl -fsSL https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.sh | bash -s -- --dry-run
 ```
 
 ## Windows（最新稳定版）
@@ -103,7 +103,7 @@ curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts
 使用 PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.ps1 | iex
 ```
 
 Windows 安装器行为：
@@ -180,7 +180,7 @@ ARM 构建需要 GTK 在 Tauri 创建系统托盘之前初始化。这在 `vendo
 全平台手动下载链接：
 
 - 网站：https://tinyhuman.ai/openhuman
-- 最新发布：https://github.com/tinyhumansai/openhuman/releases/latest
+- 最新发布：https://github.com/tinyhumansai/arckhe-openhuman/releases/latest
 
 ## 故障排除
 

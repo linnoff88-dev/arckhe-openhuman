@@ -61,7 +61,7 @@ scripts/print-core-token.sh             # 完整值（直接管道到客户端�
 - `POST /rpc`，受 bearer 保护的 JSON-RPC 入口。
 - `GET /events`、`GET /ws/dictation`，公共流式通道。
 
-`OPENHUMAN_WORKSPACE` 目录（容器内为 `/home/openhuman/.openhuman`）保存核心的配置、sqlite 数据库和技能状态。**在每个生产部署中将其挂载到持久卷**，否则重启时会丢失数据。
+`OPENHUMAN_WORKSPACE` 目录（容器内为 `/home/arckhe-openhuman/.openhuman`）保存核心的配置、sqlite 数据库和技能状态。**在每个生产部署中将其挂载到持久卷**，否则重启时会丢失数据。
 
 ---
 
@@ -69,7 +69,7 @@ scripts/print-core-token.sh             # 完整值（直接管道到客户端�
 
 点击下面的按钮，从本仓库的 [`.do/app.yaml`](../../.do/app.yaml) 创建一个新的 App Platform 应用：
 
-[![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/tinyhumansai/openhuman/tree/main)
+[![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/tinyhumansai/arckhe-openhuman/tree/main)
 
 然后，在 App Platform UI 中，**在首次部署完成之前**：
 
@@ -129,7 +129,7 @@ docker run -d --name openhuman-core -p 7788:7788 \
   -e OPENHUMAN_CORE_TOKEN="$(openssl rand -hex 32)" \
   -e BACKEND_URL=https://api.tinyhumans.ai \
   -e OPENHUMAN_APP_ENV=production \
-  -v openhuman-workspace:/home/openhuman/.openhuman \
+  -v openhuman-workspace:/home/arckhe-openhuman/.openhuman \
   ghcr.io/tinyhumansai/openhuman-core:latest
 ```
 
@@ -157,7 +157,7 @@ curl -fsS http://localhost:7788/health
 
 ### 无 Docker 的 Headless 安装
 
-如果主机无法运行 Docker，抓取附在最新 [GitHub Release](https://github.com/tinyhumansai/openhuman/releases/latest) 中的独立 CLI tarball：
+如果主机无法运行 Docker，抓取附在最新 [GitHub Release](https://github.com/tinyhumansai/arckhe-openhuman/releases/latest) 中的独立 CLI tarball：
 
 ```bash
 # 选择匹配你主机架构的 tarball。
@@ -168,7 +168,7 @@ case "$ARCH" in
   *) echo "Unsupported arch: $ARCH"; exit 1 ;;
 esac
 VERSION=1.2.4   # 设置为你想要的版本
-curl -fsSL "https://github.com/tinyhumansai/openhuman/releases/download/v${VERSION}/openhuman-core-${VERSION}-${TARGET}.tar.gz" \
+curl -fsSL "https://github.com/tinyhumansai/arckhe-openhuman/releases/download/v${VERSION}/openhuman-core-${VERSION}-${TARGET}.tar.gz" \
   | tar -xz -C /usr/local/bin
 openhuman-core --version
 ```
@@ -336,12 +336,12 @@ primary_region = '<your-region>'
 [env]
   OPENHUMAN_CORE_HOST = "0.0.0.0"
   OPENHUMAN_CORE_PORT = "7788"
-  OPENHUMAN_WORKSPACE = "/home/openhuman/.openhuman"
+  OPENHUMAN_WORKSPACE = "/home/arckhe-openhuman/.openhuman"
   RUST_LOG = "info"
 
 [[mounts]]
   source = "openhuman_workspace"
-  destination = "/home/openhuman/.openhuman"
+  destination = "/home/arckhe-openhuman/.openhuman"
 
 [http_service]
   internal_port = 7788
@@ -478,7 +478,7 @@ fly logs --config .fly/fly.toml
 
 ```bash
 fly ssh console --config .fly/fly.toml
-chown -R openhuman:openhuman /home/openhuman/.openhuman/
+chown -R openhuman:openhuman /home/arckhe-openhuman/.arckhe-openhuman/
 exit
 fly machine restart --config .fly/fly.toml
 ```
@@ -492,7 +492,7 @@ fly machine restart --config .fly/fly.toml
 该 workflow 包含两个 job：
 
 - **`docker-image`**——设置 `OPENHUMAN_CORE_TOKEN` 且不挂载卷。保护 DigitalOcean App Platform 路径（`.do/app.yaml`），其中 token 始终预置且不挂载持久卷。
-- **`docker-volume-permissions`**——省略 `OPENHUMAN_CORE_TOKEN` 并在 `/home/openhuman/.openhuman` 挂载一个新的匿名卷。复现 issue #2065 的确切失败模式，并断言 `/health` 返回 200 且日志中不存在 `Permission denied (os error 13)`。
+- **`docker-volume-permissions`**——省略 `OPENHUMAN_CORE_TOKEN` 并在 `/home/arckhe-openhuman/.openhuman` 挂载一个新的匿名卷。复现 issue #2065 的确切失败模式，并断言 `/health` 返回 200 且日志中不存在 `Permission denied (os error 13)`。
 
 要在本地运行相同的检查：
 
@@ -509,7 +509,7 @@ docker rm -f oh-smoke
 # Fresh-volume / no-token 路径（Docker Compose、VPS）：
 docker volume create oh-vol-test
 docker run -d --name oh-vol-smoke -p 7789:7788 \
-  -v oh-vol-test:/home/openhuman/.openhuman \
+  -v oh-vol-test:/home/arckhe-openhuman/.openhuman \
   openhuman-core:smoke
 curl -fsS http://localhost:7789/health
 docker rm -f oh-vol-smoke

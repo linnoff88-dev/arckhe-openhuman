@@ -106,9 +106,9 @@ Each tick:
    - fix any locally reproduced failure immediately
    - commit and push as soon as the fix is validated
 5. Fetch PR review comments:
-   - `gh api repos/tinyhumansai/openhuman/pulls/<pr-number>/comments --paginate`
+   - `gh api repos/tinyhumansai/arckhe-openhuman/pulls/<pr-number>/comments --paginate`
 6. Fetch issue-level PR comments:
-   - `gh api repos/tinyhumansai/openhuman/issues/<pr-number>/comments --paginate`
+   - `gh api repos/tinyhumansai/arckhe-openhuman/issues/<pr-number>/comments --paginate`
 7. Inspect review threads via GraphQL, not just flat comments, so unresolved discussions do not slip through:
    - query `reviewThreads` with pagination until `hasNextPage` is false
 8. Specifically inspect bot feedback from `coderabbitai` and `coderabbitai[bot]`, but also check for human actionable review comments.

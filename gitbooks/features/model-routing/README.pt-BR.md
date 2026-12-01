@@ -19,7 +19,7 @@ O parâmetro model em qualquer chat call pode tomar uma de duas formas:
 - **Prefixo de hint** — ex.: `hint:reasoning`. Procura o hint na route table e resolve para um par `(provider, model)`.
 
 ```rust
-// src/openhuman/providers/router.rs
+// src/arckhe-openhuman/providers/router.rs
 fn resolve(&self, model: &str) -> (usize, String) {
     if let Some(hint) = model.strip_prefix("hint:") {
         if let Some((idx, resolved_model)) = self.routes.get(hint) {
@@ -50,7 +50,7 @@ Routing acontece atrás de uma única subscription OpenHuman. Você nêo carrega
 
 ## Sobrescrevendo routes
 
-- **Globalmente** — config TOML (struct `Config` em `src/openhuman/config/schema/types.rs`) pode fornecer uma route table custom no startup.
+- **Globalmente** — config TOML (struct `Config` em `src/arckhe-openhuman/config/schema/types.rs`) pode fornecer uma route table custom no startup.
 - **Por chamada** — passe um nome concreto de modelo (sem prefixo `hint:`) e o router cai no provider default com aquele modelo exato.
 - **Para uma skill** — skills podem pinar um hint ou um modelo no seu manifest.
 

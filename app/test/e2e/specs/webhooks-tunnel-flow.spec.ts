@@ -3,9 +3,9 @@
  *
  * The webhook tunnel UI (Settings → Developer Options → Webhooks, plus the `/webhooks`
  * ComposeIO trigger history page) is a shipped, user-visible feature backed by the
- * `openhuman.webhooks_*` controller family registered in `src/openhuman/webhooks/schemas.rs`.
+ * `openhuman.webhooks_*` controller family registered in `src/arckhe-openhuman/webhooks/schemas.rs`.
  * Prior to this spec there was no E2E coverage for the webhook path — only Rust-side unit
- * tests in `src/openhuman/webhooks/tests.rs` and the mock-backend tunnel CRUD endpoints
+ * tests in `src/arckhe-openhuman/webhooks/tests.rs` and the mock-backend tunnel CRUD endpoints
  * added in `scripts/mock-api-core.mjs` (`/webhooks/core*`).
  *
  * This spec validates the **authenticated** round-trip where the desktop shell's JSON-RPC
@@ -19,7 +19,7 @@
  *
  * Out of scope (tracked elsewhere):
  *  - `register_echo` / `list_registrations` / `clear_logs` — currently stub ops in
- *    `src/openhuman/webhooks/ops.rs` (no backend round-trip), covered by Rust unit tests.
+ *    `src/arckhe-openhuman/webhooks/ops.rs` (no backend round-trip), covered by Rust unit tests.
  *  - ComposeIO history archive content — covered by `useComposeioTriggerHistory` hook
  *    unit tests and the core's ComposeIO handlers.
  */

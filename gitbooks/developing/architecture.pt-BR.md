@@ -18,7 +18,7 @@ OpenHuman é uma plataforma cross-platform de comunicaçêo e automaçêo feita 
 | Path                    | Conteúdo                                                                                                                                                            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`app/`**              | Workspace Yarn **`openhuman-app`**: UI Vite/React (`app/src/`), Tauri shell (`app/src-tauri/`), testes Vitest                                                       |
-| **`src/`** (raiz)       | Library Rust **`openhuman_core`** + binário CLI **`openhuman-core`** — core server, JSON-RPC, runtime JavaScript first-class (`src/openhuman/javascript/`) backed por uma implementaçêo Node.js gerenciada, channels, memory etc. |
+| **`src/`** (raiz)       | Library Rust **`openhuman_core`** + binário CLI **`openhuman-core`** — core server, JSON-RPC, runtime JavaScript first-class (`src/arckhe-openhuman/javascript/`) backed por uma implementaçêo Node.js gerenciada, channels, memory etc. |
 | **`Cargo.toml`** (raiz) | Builda o binário `openhuman-core` (`cargo build --bin openhuman-core`) staged em `app/src-tauri/binaries/` para o bundle desktop                                    |
 | **`skills/`**           | Skill packages consumidos pelo runtime                                                                                                                              |
 | **`docs/`**             | Este book + guias per-tree (`docs/src/`, `docs/src-tauri/`)                                                                                                         |
@@ -385,7 +385,7 @@ Transport é selecionado por `ConnectionProfile` armazenado em secure storage. N
 
 | Path | Propósito |
 | --- | --- |
-| `src/openhuman/devices/` | Devices domain Rust (pairing, store, crypto, event bus) |
+| `src/arckhe-openhuman/devices/` | Devices domain Rust (pairing, store, crypto, event bus) |
 | `app/src/services/transport/` | Estratégias de transport TS + manager |
 | `app/src/lib/tunnel/` | Tunnel crypto TS (X25519 + XChaCha20-Poly1305) |
 | `app/src/pages/ios/` | Telas iOS-specific (PairScreen, MascotScreen) |

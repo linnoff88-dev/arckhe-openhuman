@@ -58,8 +58,8 @@ A UI desktop do OpenHuman é um app **React 19** (`app/src/`) que:
 
 * Usa **Redux Toolkit** com persistência para state relacionado a session
 * Conecta ao backend com **REST** (`apiClient`) e **Socket.io** (`socketService`)
-* Chama o processo **Rust core** via HTTP via **`coreRpcClient`** / Tauri **`core_rpc_relay`** (métodos JSON-RPC implementados em `src/openhuman/` na raiz do repo, expostos via `core_server`)
-* Carrega **AI prompts** de `src/openhuman/agent/prompts` bundled (raiz do repo) e de Tauri **`ai_get_config`** quando empacotado
+* Chama o processo **Rust core** via HTTP via **`coreRpcClient`** / Tauri **`core_rpc_relay`** (métodos JSON-RPC implementados em `src/arckhe-openhuman/` na raiz do repo, expostos via `core_server`)
+* Carrega **AI prompts** de `src/arckhe-openhuman/agent/prompts` bundled (raiz do repo) e de Tauri **`ai_get_config`** quando empacotado
 * Usa uma camada helper **MCP-style minimal** sob `lib/mcp/` (transport, validation) — nêo um in-repo Telegram MCP tool bundle grande
 
 ### Entry points

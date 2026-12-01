@@ -2,7 +2,7 @@
 
 Operator playbook for running 15–20 [Cursor Cloud Agents](https://docs.cursor.com/agents/cloud) in parallel against OpenHuman. Companion to [`codex-pr-checklist.md`](codex-pr-checklist.md); the same merge gates apply.
 
-This doc closes [`tinyhumansai/openhuman#1480`](https://github.com/tinyhumansai/openhuman/issues/1480).
+This doc closes [`tinyhumansai/openhuman#1480`](https://github.com/tinyhumansai/arckhe-openhuman/issues/1480).
 
 ## TL;DR
 
@@ -40,7 +40,7 @@ A batch is a JSON file living under `docs/agent-workflows/batches/` (gitignored 
       "issue": 1234,
       "title": "short slug for the branch name",
       "branch": "cursor/a01-1234-short-slug",
-      "owned_paths": ["app/src/features/foo/", "src/openhuman/foo/"],
+      "owned_paths": ["app/src/features/foo/", "src/arckhe-openhuman/foo/"],
       "allowed_shared_paths": ["docs/TEST-COVERAGE-MATRIX.md"],
       "labels": ["cursor-agent", "pilot"]
     }
@@ -65,7 +65,7 @@ Field rules:
 
 ### Why prefixes, not globs
 
-A glob ownership model (`app/src/components/**`) is tempting but makes overlap detection ambiguous: does `app/src/**/*.test.ts` collide with `app/src/components/Foo/`? With prefixes the answer is mechanical: prefix containment in either direction = collision. CI files like `.github/workflows/*.yml`, the capability catalog at `src/openhuman/about_app/`, and similar shared surfaces should be assigned to **one** agent for the batch (or to no agent — the batch should be designed not to need them).
+A glob ownership model (`app/src/components/**`) is tempting but makes overlap detection ambiguous: does `app/src/**/*.test.ts` collide with `app/src/components/Foo/`? With prefixes the answer is mechanical: prefix containment in either direction = collision. CI files like `.github/workflows/*.yml`, the capability catalog at `src/arckhe-openhuman/about_app/`, and similar shared surfaces should be assigned to **one** agent for the batch (or to no agent — the batch should be designed not to need them).
 
 ## Branch & PR conventions
 

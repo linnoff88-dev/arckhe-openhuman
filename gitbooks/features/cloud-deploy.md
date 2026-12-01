@@ -129,7 +129,7 @@ Endpoints exposed by the running container:
 - `POST /rpc`, bearer-protected JSON-RPC entrypoint.
 - `GET /events`, `GET /ws/dictation`, public streaming channels.
 
-The `OPENHUMAN_WORKSPACE` directory (`/home/openhuman/.openhuman` inside the
+The `OPENHUMAN_WORKSPACE` directory (`/home/arckhe-openhuman/.openhuman` inside the
 container) holds the core's config, sqlite databases, and skill state. **Mount
 it on a persistent volume** in every production deploy or you will lose data on
 restart.
@@ -141,7 +141,7 @@ restart.
 Click the button below to create a new App Platform application from this
 repository's [`.do/app.yaml`](../../.do/app.yaml):
 
-[![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/tinyhumansai/openhuman/tree/main)
+[![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/tinyhumansai/arckhe-openhuman/tree/main)
 
 Then, in the App Platform UI, **before the first deploy completes**:
 
@@ -213,7 +213,7 @@ docker run -d --name openhuman-core -p 7788:7788 \
   -e OPENHUMAN_CORE_TOKEN="$(openssl rand -hex 32)" \
   -e BACKEND_URL=https://api.tinyhumans.ai \
   -e OPENHUMAN_APP_ENV=production \
-  -v openhuman-workspace:/home/openhuman/.openhuman \
+  -v openhuman-workspace:/home/arckhe-openhuman/.openhuman \
   ghcr.io/tinyhumansai/openhuman-core:latest
 ```
 
@@ -244,7 +244,7 @@ curl -fsS http://localhost:7788/health
 ### Headless install without Docker
 
 If you can't run Docker on the host, grab the standalone CLI tarball
-attached to the latest [GitHub Release](https://github.com/tinyhumansai/openhuman/releases/latest):
+attached to the latest [GitHub Release](https://github.com/tinyhumansai/arckhe-openhuman/releases/latest):
 
 ```bash
 # Pick the tarball that matches your host arch.
@@ -255,7 +255,7 @@ case "$ARCH" in
   *) echo "Unsupported arch: $ARCH"; exit 1 ;;
 esac
 VERSION=1.2.4   # set to the release you want
-curl -fsSL "https://github.com/tinyhumansai/openhuman/releases/download/v${VERSION}/openhuman-core-${VERSION}-${TARGET}.tar.gz" \
+curl -fsSL "https://github.com/tinyhumansai/arckhe-openhuman/releases/download/v${VERSION}/openhuman-core-${VERSION}-${TARGET}.tar.gz" \
   | tar -xz -C /usr/local/bin
 openhuman-core --version
 ```
@@ -466,12 +466,12 @@ primary_region = '<your-region>'
 [env]
   OPENHUMAN_CORE_HOST = "0.0.0.0"
   OPENHUMAN_CORE_PORT = "7788"
-  OPENHUMAN_WORKSPACE = "/home/openhuman/.openhuman"
+  OPENHUMAN_WORKSPACE = "/home/arckhe-openhuman/.openhuman"
   RUST_LOG = "info"
 
 [[mounts]]
   source = "openhuman_workspace"
-  destination = "/home/openhuman/.openhuman"
+  destination = "/home/arckhe-openhuman/.openhuman"
 
 [http_service]
   internal_port = 7788
@@ -620,7 +620,7 @@ Fix by SSH-ing in and re-owning the workspace:
 
 ```bash
 fly ssh console --config .fly/fly.toml
-chown -R openhuman:openhuman /home/openhuman/.openhuman/
+chown -R openhuman:openhuman /home/arckhe-openhuman/.arckhe-openhuman/
 exit
 fly machine restart --config .fly/fly.toml
 ```
@@ -640,7 +640,7 @@ The workflow contains two jobs:
   Protects the DigitalOcean App Platform path (`.do/app.yaml`) where the
   token is always pre-set and no persistent volume is used.
 - **`docker-volume-permissions`** — omits `OPENHUMAN_CORE_TOKEN` and mounts
-  a fresh anonymous volume at `/home/openhuman/.openhuman`. Reproduces the
+  a fresh anonymous volume at `/home/arckhe-openhuman/.openhuman`. Reproduces the
   exact failure mode of issue #2065 and asserts that `/health` returns 200
   and that `Permission denied (os error 13)` is absent from the logs.
 
@@ -663,7 +663,7 @@ docker rm -f oh-smoke
 # Fresh-volume / no-token path (Docker Compose, VPS):
 docker volume create oh-vol-test
 docker run -d --name oh-vol-smoke -p 7789:7788 \
-  -v oh-vol-test:/home/openhuman/.openhuman \
+  -v oh-vol-test:/home/arckhe-openhuman/.openhuman \
   openhuman-core:smoke
 curl -fsS http://localhost:7789/health
 docker rm -f oh-vol-smoke

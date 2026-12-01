@@ -15,7 +15,7 @@ TEMPLATE_PATH="$REPO_ROOT/packages/homebrew-core/openhuman.rb.in"
 TAG="${1:?Usage: render-homebrew-core-formula.sh <tag> [output_path]}"
 OUT="${2:-$REPO_ROOT/packages/homebrew-core/openhuman.rb}"
 VERSION="${TAG#v}"
-SOURCE_URL="https://github.com/tinyhumansai/openhuman/archive/refs/tags/${TAG}.tar.gz"
+SOURCE_URL="https://github.com/tinyhumansai/arckhe-openhuman/archive/refs/tags/${TAG}.tar.gz"
 
 TMPDIR="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR"' EXIT

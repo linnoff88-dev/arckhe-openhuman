@@ -12,7 +12,7 @@ The desktop host for OpenHuman: Tauri v2 + WebView, IPC commands, window managem
 1. **Web UI**. Load the Vite build from `app/dist` (or dev server on port 1420).
 2. **IPC**. Expose a small, explicit set of Tauri commands (see [Commands](#tauri-ipc-commands-app-src-tauri)).
 3. **Core lifecycle**. Start the in-process core server and proxy JSON-RPC via `core_rpc_relay`.
-4. **AI prompts on disk**. Resolve bundled `src/openhuman/agent/prompts` from resources / dev cwd for `ai_get_config` / `write_ai_config_file`.
+4. **AI prompts on disk**. Resolve bundled `src/arckhe-openhuman/agent/prompts` from resources / dev cwd for `ai_get_config` / `write_ai_config_file`.
 5. **Window + tray**. Desktop window behavior and system tray (see `lib.rs`).
 
 ## Core process model
@@ -75,13 +75,13 @@ React (invoke)
 
 ### Bundled resources
 
-`tauri.conf.json` bundles **`../../skills/skills`** and **`../../src/openhuman/agent/prompts`** so skills and prompt markdown ship with the app.
+`tauri.conf.json` bundles **`../../skills/skills`** and **`../../src/arckhe-openhuman/agent/prompts`** so skills and prompt markdown ship with the app.
 
 ### Related
 
 - IPC surface: see the [Commands](#tauri-ipc-commands-app-src-tauri) section below
 - HTTP bridge: see the [Core bridge & helpers](#core-bridge-helpers-app-src-tauri) section below
-- Rust domains (implementation): repo root `src/openhuman/`, `src/core_server/`
+- Rust domains (implementation): repo root `src/arckhe-openhuman/`, `src/core_server/`
 
 ## Tauri IPC commands (`app/src-tauri`)
 
@@ -97,9 +97,9 @@ All commands are registered in **`app/src-tauri/src/lib.rs`** inside `tauri::gen
 
 | Command                | Purpose                                                                                                   |
 | ---------------------- | --------------------------------------------------------------------------------------------------------- |
-| `ai_get_config`        | Build `AIPreview` from resolved `SOUL.md` / `TOOLS.md` under bundled or dev `src/openhuman/agent/prompts` |
+| `ai_get_config`        | Build `AIPreview` from resolved `SOUL.md` / `TOOLS.md` under bundled or dev `src/arckhe-openhuman/agent/prompts` |
 | `ai_refresh_config`    | Same read path as `ai_get_config` (refresh hook)                                                          |
-| `write_ai_config_file` | Write a single `.md` under repo `src/openhuman/agent/prompts` (dev / safe filename checks)                |
+| `write_ai_config_file` | Write a single `.md` under repo `src/arckhe-openhuman/agent/prompts` (dev / safe filename checks)                |
 
 ### Core JSON-RPC relay
 
@@ -207,7 +207,7 @@ This document replaces the old “SessionService / SocketService” split. The T
 
 ### `utils/dev_paths.rs`
 
-- Resolves **`src/openhuman/agent/prompts`** for development and bundled resource paths for AI preview.
+- Resolves **`src/arckhe-openhuman/agent/prompts`** for development and bundled resource paths for AI preview.
 
 ### `utils/tauriSocket.ts` (frontend)
 

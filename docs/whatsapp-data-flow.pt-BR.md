@@ -2,7 +2,7 @@
 
 # Fluxo de dados do WhatsApp — scanner, store, agent
 
-**Issue:** [#1341](https://github.com/tinyhumansai/openhuman/issues/1341)
+**Issue:** [#1341](https://github.com/tinyhumansai/arckhe-openhuman/issues/1341)
 
 Este documento descreve como dados do WhatsApp Web capturados pelo scanner do desktop ficam disponíveis para o agent. Existe para esclarecer a confusêo mais comum: há **dois** caminhos locais de armazenamento e eles sêo intencionais, nêo duplicatas — cada um suporta uma capacidade diferente do agent.
 
@@ -62,8 +62,8 @@ Os RPCs do write-path do scanner sêo registrados como **internal-only** em [`sr
 
 As superfícies do agent sêo exclusivamente read-only:
 
-- [`src/openhuman/tools/impl/whatsapp_data/`](../src/openhuman/tools/impl/whatsapp_data/) — `whatsapp_data_list_chats`, `whatsapp_data_list_messages`, `whatsapp_data_search_messages`. As três envelopam suas contrapartes RPC e emitem uma tag `"provider": "whatsapp"` na resposta, para que o agent possa citar o WhatsApp como fonte.
-- [`src/openhuman/memory/query/`](../src/openhuman/memory/query/) — tools genéricas `memory_tree_*`. Filtre por `source_kind: "chat"` ou consulte direto; transcripts dia-a-dia de chat do WhatsApp sêo tagueados `whatsapp`, entêo aparecem em fluxos cross-source.
+- [`src/arckhe-openhuman/tools/impl/whatsapp_data/`](../src/arckhe-openhuman/tools/impl/whatsapp_data/) — `whatsapp_data_list_chats`, `whatsapp_data_list_messages`, `whatsapp_data_search_messages`. As três envelopam suas contrapartes RPC e emitem uma tag `"provider": "whatsapp"` na resposta, para que o agent possa citar o WhatsApp como fonte.
+- [`src/arckhe-openhuman/memory/query/`](../src/arckhe-openhuman/memory/query/) — tools genéricas `memory_tree_*`. Filtre por `source_kind: "chat"` ou consulte direto; transcripts dia-a-dia de chat do WhatsApp sêo tagueados `whatsapp`, entêo aparecem em fluxos cross-source.
 
 ## Por que o orchestrator lista só três dessas
 

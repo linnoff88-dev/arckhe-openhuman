@@ -7,7 +7,7 @@
  * Sealed-handshake format (device → core, first frame):
  *   0x01 || eph_pub(32) || nonce(24) || ciphertext+tag
  *
- * Mirrors src/openhuman/devices/crypto.rs — keep in sync.
+ * Mirrors src/arckhe-openhuman/devices/crypto.rs — keep in sync.
  */
 import { xchacha20poly1305 } from '@noble/ciphers/chacha';
 import { randomBytes } from '@noble/ciphers/webcrypto';

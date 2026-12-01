@@ -162,6 +162,6 @@ async function main() {
 
 main().catch((err) => {
   console.error('\n[openhuman] Installation failed:', err.message);
-  console.error('You can file a bug at https://github.com/tinyhumansai/openhuman/issues');
+  console.error('You can file a bug at https://github.com/tinyhumansai/arckhe-openhuman/issues');
   process.exit(1);
 });

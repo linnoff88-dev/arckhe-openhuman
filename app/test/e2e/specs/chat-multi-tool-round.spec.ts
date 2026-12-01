@@ -47,7 +47,7 @@ const FORCED_RESPONSES = [
       {
         id: 'call_file_read_1',
         name: 'file_read',
-        arguments: JSON.stringify({ path: '/etc/openhuman/config.toml' }),
+        arguments: JSON.stringify({ path: '/etc/arckhe-openhuman/config.toml' }),
       },
     ],
   },

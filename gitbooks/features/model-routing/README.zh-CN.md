@@ -17,7 +17,7 @@ icon: route
 - **Hint 前缀**。例如 `hint:reasoning`。在路由表中查找 hint 并解析为 `(provider, model)` 对。
 
 ```rust
-// src/openhuman/providers/router.rs
+// src/arckhe-openhuman/providers/router.rs
 fn resolve(&self, model: &str) -> (usize, String) {
     if let Some(hint) = model.strip_prefix("hint:") {
         if let Some((idx, resolved_model)) = self.routes.get(hint) {
@@ -48,7 +48,7 @@ fn resolve(&self, model: &str) -> (usize, String) {
 
 ## 覆盖路由
 
-- **全局**。配置 TOML（`src/openhuman/config/schema/types.rs` 中的 `Config` 结构体）可以在启动时提供自定义路由表。
+- **全局**。配置 TOML（`src/arckhe-openhuman/config/schema/types.rs` 中的 `Config` 结构体）可以在启动时提供自定义路由表。
 - **每次调用**。传递具体模型名（无 `hint:` 前缀），路由器回退到带该精确模型的默认 provider。
 - **对于技能**。技能可以在其 manifest 中固定一个 hint 或模型。
 

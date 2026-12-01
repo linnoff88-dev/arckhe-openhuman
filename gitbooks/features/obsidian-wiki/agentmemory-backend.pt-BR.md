@@ -211,11 +211,11 @@ Um bulk import path dedicado está filed como follow-up.
 
 Arquivos in-tree:
 
-- [`store/agentmemory/mod.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/mod.rs) — módulo surface
-- [`store/agentmemory/backend.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/backend.rs) — `impl Memory for AgentMemoryBackend`
-- [`store/agentmemory/client.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/client.rs) — wrapper reqwest + plaintext-bearer guard
-- [`store/agentmemory/mapping.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/mapping.rs) — `MemoryEntry` ↔ agentmemory JSON
-- [`tests/agentmemory_backend.rs`](https://github.com/tinyhumansai/openhuman/tree/main/tests/agentmemory_backend.rs) — 12 testes de integraçêo axum-mock
+- [`store/agentmemory/mod.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/memory/store/agentmemory/mod.rs) — módulo surface
+- [`store/agentmemory/backend.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/memory/store/agentmemory/backend.rs) — `impl Memory for AgentMemoryBackend`
+- [`store/agentmemory/client.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/memory/store/agentmemory/client.rs) — wrapper reqwest + plaintext-bearer guard
+- [`store/agentmemory/mapping.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/memory/store/agentmemory/mapping.rs) — `MemoryEntry` ↔ agentmemory JSON
+- [`tests/agentmemory_backend.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/tests/agentmemory_backend.rs) — 12 testes de integraçêo axum-mock
 
 Upstream relacionado:
 

@@ -66,15 +66,15 @@ Each tick:
      - Rust: `cargo check --manifest-path Cargo.toml`, `cargo check --manifest-path app/src-tauri/Cargo.toml`, `pnpm test:rust`.
      - Coverage gate is **≥ 80% on changed lines** (`.github/workflows/coverage.yml`) — if coverage fails, add tests for changed lines, not just happy path.
 2. **Fetch CodeRabbit review comments**:
-   `gh api repos/tinyhumansai/openhuman/pulls/<PR#>/comments --paginate`
-   Filter for comments authored by `coderabbitai` / `coderabbitai[bot]`. Also check issue-level comments: `gh api repos/tinyhumansai/openhuman/issues/<PR#>/comments --paginate`.
+   `gh api repos/tinyhumansai/arckhe-openhuman/pulls/<PR#>/comments --paginate`
+   Filter for comments authored by `coderabbitai` / `coderabbitai[bot]`. Also check issue-level comments: `gh api repos/tinyhumansai/arckhe-openhuman/issues/<PR#>/comments --paginate`.
    - For each unresolved CodeRabbit suggestion: read the file/line referenced and apply the fix if it is correct and in scope. If a suggestion is wrong or out of scope, reply *inside the existing thread* (so the reply attaches to the same conversation, not a brand-new review) before resolving:
      ```bash
-     gh api repos/tinyhumansai/openhuman/pulls/comments/<comment_id>/replies \
+     gh api repos/tinyhumansai/arckhe-openhuman/pulls/comments/<comment_id>/replies \
        -X POST \
        -f body='**Dismissed:** <reason>'
      ```
-     (`<comment_id>` is the top-level review-comment id from `gh api repos/tinyhumansai/openhuman/pulls/<PR#>/comments`. `POST /pulls/<PR#>/reviews` would create a *new* review thread, not a reply.)
+     (`<comment_id>` is the top-level review-comment id from `gh api repos/tinyhumansai/arckhe-openhuman/pulls/<PR#>/comments`. `POST /pulls/<PR#>/reviews` would create a *new* review thread, not a reply.)
    - After fixing, commit and push to `origin`.
    - Mark the corresponding review thread as resolved via the GraphQL API:
      ```bash

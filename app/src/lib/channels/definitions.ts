@@ -119,8 +119,8 @@ export const FALLBACK_DEFINITIONS: ChannelDefinition[] = [
     capabilities: ['send_text', 'send_rich_text', 'receive_text'],
   },
   // Lark / Feishu — fields must stay aligned with `LarkConfig` in
-  // `src/openhuman/config/schema/channels.rs` and `lark_definition()` in
-  // `src/openhuman/channels/controllers/definitions.rs`. See #2048.
+  // `src/arckhe-openhuman/config/schema/channels.rs` and `lark_definition()` in
+  // `src/arckhe-openhuman/channels/controllers/definitions.rs`. See #2048.
   {
     id: 'lark',
     display_name: 'Lark / Feishu',
@@ -198,7 +198,7 @@ export const FALLBACK_DEFINITIONS: ChannelDefinition[] = [
     capabilities: ['send_text', 'receive_text', 'threaded_replies'],
   },
   // DingTalk (钉钉) — fields must stay aligned with `DingTalkConfig` in
-  // `src/openhuman/config/schema/channels.rs`. See #2048.
+  // `src/arckhe-openhuman/config/schema/channels.rs`. See #2048.
   {
     id: 'dingtalk',
     display_name: 'DingTalk (钉钉)',

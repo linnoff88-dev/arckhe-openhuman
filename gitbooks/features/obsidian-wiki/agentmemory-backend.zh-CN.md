@@ -153,11 +153,11 @@ agentmemory 携带额外字段——`concepts`（自动提取）、`files`（路
 
 仓库内文件：
 
-- [`store/agentmemory/mod.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/mod.rs) —— 模块表面
-- [`store/agentmemory/backend.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/backend.rs) —— `impl Memory for AgentMemoryBackend`
-- [`store/agentmemory/client.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/client.rs) —— reqwest 包装器 + 明文 bearer guard
-- [`store/agentmemory/mapping.rs`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/memory/store/agentmemory/mapping.rs) —— `MemoryEntry` ↔ agentmemory JSON
-- [`tests/agentmemory_backend.rs`](https://github.com/tinyhumansai/openhuman/tree/main/tests/agentmemory_backend.rs) —— 12 个 axum-mock 集成测试
+- [`store/agentmemory/mod.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/memory/store/agentmemory/mod.rs) —— 模块表面
+- [`store/agentmemory/backend.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/memory/store/agentmemory/backend.rs) —— `impl Memory for AgentMemoryBackend`
+- [`store/agentmemory/client.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/memory/store/agentmemory/client.rs) —— reqwest 包装器 + 明文 bearer guard
+- [`store/agentmemory/mapping.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/memory/store/agentmemory/mapping.rs) —— `MemoryEntry` ↔ agentmemory JSON
+- [`tests/agentmemory_backend.rs`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/tests/agentmemory_backend.rs) —— 12 个 axum-mock 集成测试
 
 相关的上游：
 

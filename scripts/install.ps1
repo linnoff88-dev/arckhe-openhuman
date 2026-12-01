@@ -5,7 +5,7 @@
 
 .DESCRIPTION
   Intended for:
-  irm https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.ps1 | iex
+  irm https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.ps1 | iex
 
   Also works when saved and run directly:
   .\scripts\install.ps1 -DryRun
@@ -104,7 +104,7 @@ Usage:
   install.ps1 [-Channel stable] [-DryRun] [-Help] [-Version]
 
 Examples:
-  irm https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.ps1 | iex
+  irm https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.ps1 | iex
   .\scripts\install.ps1 -DryRun
 "@
   }

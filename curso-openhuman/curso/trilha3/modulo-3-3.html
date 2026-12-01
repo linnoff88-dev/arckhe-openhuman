@@ -63,7 +63,35 @@
     html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
     .dark .border-dark-600 { border-color: #374151; }
     .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  </style>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 
@@ -124,7 +152,7 @@
         <h2 class="text-2xl font-bold">📦 Skill no OpenHuman hoje</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Existe uma confusêo histórica. Em versões antigas, <strong class="text-purple-400">skill</strong> era um pacote de JavaScript que rodava num runtime QuickJS embarcado. <strong>Isso foi removido.</strong> Hoje, <code>src/openhuman/skills/</code> guarda apenas metadados: descobrir, instalar, parsear, injetar referência no prompt.
+        Existe uma confusêo histórica. Em versões antigas, <strong class="text-purple-400">skill</strong> era um pacote de JavaScript que rodava num runtime QuickJS embarcado. <strong>Isso foi removido.</strong> Hoje, <code>src/arckhe-openhuman/skills/</code> guarda apenas metadados: descobrir, instalar, parsear, injetar referência no prompt.
       </p>
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
@@ -245,7 +273,7 @@ searxng_search*     → openhuman.tools_searxng_search   (* se SearXNG ligado)</
         <div class="flex items-start space-x-4">
           <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
           <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold mb-2">Crie <code>src/openhuman/&lt;dominio&gt;/mod.rs</code></h4>
+            <h4 class="font-semibold mb-2">Crie <code>src/arckhe-openhuman/&lt;dominio&gt;/mod.rs</code></h4>
             <p class="text-sm text-neutral-400">Adicione <code>mod schemas;</code>. Coloque a lógica em <code>ops.rs</code>, <code>store.rs</code>, <code>types.rs</code>. <code>mod.rs</code> fica leve.</p>
           </div>
         </div>
@@ -285,7 +313,7 @@ searxng_search*     → openhuman.tools_searxng_search   (* se SearXNG ligado)</
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
           <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Adicionar <code>.rs</code> solto em <code>src/openhuman/</code></span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Adicionar <code>.rs</code> solto em <code>src/arckhe-openhuman/</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Hardcode em <code>src/core/cli.rs</code> ou <code>jsonrpc.rs</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Lógica pesada em <code>mod.rs</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Pular E2E ("teste local funcionou")</span></li>

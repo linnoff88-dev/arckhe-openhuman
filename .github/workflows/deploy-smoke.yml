@@ -166,7 +166,7 @@ jobs:
           docker run -d \
             --name oh-vol-smoke \
             -p 7789:7788 \
-            -v oh-vol-smoke-workspace:/home/openhuman/.openhuman \
+            -v oh-vol-smoke-workspace:/home/arckhe-openhuman/.openhuman \
             -e OPENHUMAN_APP_ENV=staging \
             -e BACKEND_URL=https://staging-api.tinyhumans.ai \
             openhuman-core:smoke

@@ -8,7 +8,7 @@ lang: zh-CN
 
 工具级记忆层捕获关于智能体应如何使用特定工具的**可执行指引**——它与[记忆工具](memory-tools.zh-CN.md)的通用召回不同，也与 `tool_effectiveness` 统计命名空间相区别。它是把"永远不要给 Sarah 发邮件"转化为智能体在每一轮后续中都必须遵守的硬约束的表面。
 
-它实现了 [issue #1400](https://github.com/tinyhumansai/openhuman/issues/1400)——一个用于持久化学习成果和高优先级规则的一流存储与检索系统。
+它实现了 [issue #1400](https://github.com/tinyhumansai/arckhe-openhuman/issues/1400)——一个用于持久化学习成果和高优先级规则的一流存储与检索系统。
 
 ## 存储内容
 
@@ -75,7 +75,7 @@ JSON payload 使用 snake_case（`priority: "critical"`、`source: "user_explici
 3. 在下一个 session 中，`prefetch_tool_memory_rules_blocking` 拉取每条 Critical 和 High 规则，session builder 将 `ToolMemoryRulesSection` 追加到系统提示。
 4. 智能体在选择工具之前就看到 `### \`send_email\`` 后跟 `- **[critical]** Never email Sarah at sarah@example.com.`，并且该规则在任何 mid-session token 压缩中都能存活。
 
-覆盖率与集成测试位于 `src/openhuman/memory/tool_memory/`。
+覆盖率与集成测试位于 `src/arckhe-openhuman/memory/tool_memory/`。
 
 ## 另请参阅
 

@@ -17,12 +17,12 @@ Isto é escopo deliberado. O design anterior tentou colocar toda modalidade on-d
 
 | Workload                  | Modelo default                    | Implementaçêo                                                                                                          |
 | ------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Memory embeddings**     | `all-minilm:latest`               | `src/openhuman/embeddings/ollama.rs` — usado pela [Memory Tree](../obsidian-wiki/memory-tree.md) para vector search.    |
-| **Summary-tree building** | `gemma3:1b-it-qat` (configurável) | `src/openhuman/tree_summarizer/ops.rs` — builders de summary source / topic / global para a Memory Tree.                |
-| **Heartbeat loop**        | small chat model                  | `src/openhuman/heartbeat/` — reflection periódica em background.                                                        |
-| **Learning / reflection** | small chat model                  | `src/openhuman/learning/reflection.rs` — passes que consolidam o que foi aprendido.                                     |
-| **Subconscious**          | small chat model                  | `src/openhuman/subconscious/executor.rs` — loop de avaliaçêo em background.                                             |
-| **Chat**                  | modelo de chat local configurado  | `Config::workload_local_model("chat")` lê `chat_provider`; `src/openhuman/routing/provider.rs` lida com hint routing.   |
+| **Memory embeddings**     | `all-minilm:latest`               | `src/arckhe-openhuman/embeddings/ollama.rs` — usado pela [Memory Tree](../obsidian-wiki/memory-tree.md) para vector search.    |
+| **Summary-tree building** | `gemma3:1b-it-qat` (configurável) | `src/arckhe-openhuman/tree_summarizer/ops.rs` — builders de summary source / topic / global para a Memory Tree.                |
+| **Heartbeat loop**        | small chat model                  | `src/arckhe-openhuman/heartbeat/` — reflection periódica em background.                                                        |
+| **Learning / reflection** | small chat model                  | `src/arckhe-openhuman/learning/reflection.rs` — passes que consolidam o que foi aprendido.                                     |
+| **Subconscious**          | small chat model                  | `src/arckhe-openhuman/subconscious/executor.rs` — loop de avaliaçêo em background.                                             |
+| **Chat**                  | modelo de chat local configurado  | `Config::workload_local_model("chat")` lê `chat_provider`; `src/arckhe-openhuman/routing/provider.rs` lida com hint routing.   |
 | **Reasoning**             | modelo de chat local configurado  | `Config::workload_local_model("reasoning")` lê `reasoning_provider`; veja [Opting in](#opting-in).                      |
 
 Cada um destes é opt-in explícito. Ligar local AI nêo roteia silenciosamente tudo por ele — você escolhe os workloads.
@@ -34,7 +34,7 @@ Cada um destes é opt-in explícito. Ligar local AI nêo roteia silenciosamente 
 | **Chat**       | Qualidade de reasoning de fronteira a nêo ser que `chat_provider` esteja explicitamente set a um provider local. |
 | **Reasoning**  | Qualidade multi-step mais forte a nêo ser que `reasoning_provider` esteja explicitamente set a um provider local. |
 | **Vision**     | Mesmo.                                                                                         |
-| **STT**        | Transcriçêo backend-proxied (`src/openhuman/voice/cloud_transcribe.rs`).                       |
+| **STT**        | Transcriçêo backend-proxied (`src/arckhe-openhuman/voice/cloud_transcribe.rs`).                       |
 | **TTS**        | [Text-to-speech](../native-tools/voice.md) hospedado por baixo (`reply_speech.rs`).            |
 | **Web search** | Backend proxy (sem API key na sua máquina).                                                    |
 
@@ -51,7 +51,7 @@ Por baixo, OpenHuman suporta dois paths de provider local:
 
 Para Ollama, OpenHuman fala com seu endpoint OpenAI-compatible `/v1` onde possível. Isso significa:
 
-- O `OpenAiCompatibleProvider` (`src/openhuman/providers/compatible.rs`) envolve Ollama exatamente como envolve um provider remoto OpenAI-style. Sem path de código especial.
+- O `OpenAiCompatibleProvider` (`src/arckhe-openhuman/providers/compatible.rs`) envolve Ollama exatamente como envolve um provider remoto OpenAI-style. Sem path de código especial.
 - O provider router cria um provider local _health-gated_ no startup. Se Ollama nêo está alcançável, requisições caem transparentemente para o provider remoto, sem estado quebrado.
 - Modelos sêo pulled on demand pelo Ollama e cacheados na própria store dele. OpenHuman nêo ship os weights em si.
 
@@ -59,7 +59,7 @@ Para LM Studio, set `local_ai.provider = "lm_studio"` e garanta que o local serv
 
 ## Opting in
 
-Startup de runtime local é gated na config do core (`src/openhuman/config/schema/local_ai.rs`):
+Startup de runtime local é gated na config do core (`src/arckhe-openhuman/config/schema/local_ai.rs`):
 
 | Flag                                 | Default  | Significado                                                              |
 | ------------------------------------ | -------- | ------------------------------------------------------------------------ |
@@ -79,7 +79,7 @@ chat_provider = "ollama:llama3.1:8b"
 reasoning_provider = "ollama:qwen2.5:14b"
 ```
 
-Em configs atuais, os campos `*_provider` sêo a fonte de verdade para routing de workload (`Config::workload_local_model(...)` em `src/openhuman/config/schema/types.rs`). Unset, blank, `cloud`, `openhuman` ou qualquer valor nêo-`ollama:` mantém aquele workload na route default/cloud. Setar uma string de provider como `ollama:all-minilm:latest` ou `ollama:qwen2.5:14b` roteia aquele workload on-device quando `local_ai.runtime_enabled = true` e o health check do provider passa.
+Em configs atuais, os campos `*_provider` sêo a fonte de verdade para routing de workload (`Config::workload_local_model(...)` em `src/arckhe-openhuman/config/schema/types.rs`). Unset, blank, `cloud`, `openhuman` ou qualquer valor nêo-`ollama:` mantém aquele workload na route default/cloud. Setar uma string de provider como `ollama:all-minilm:latest` ou `ollama:qwen2.5:14b` roteia aquele workload on-device quando `local_ai.runtime_enabled = true` e o health check do provider passa.
 
 Os booleans legacy `local_ai.usage.*` sêo mantidos para presets e compatibilidade de migraçêo; nêo sobrescrevem os campos unificados de provider depois da migraçêo. Para routing determinístico, ou set o campo de provider de workload explicitamente, ou deixe unset / set a `cloud` para forçar a route default cloud. O mesmo padrêo de provider-string é usado por `agentic_provider`, `coding_provider`, `memory_provider`, `embeddings_provider`, `heartbeat_provider`, `learning_provider` e `subconscious_provider`.
 
@@ -110,7 +110,7 @@ Local AI vale a pena ligar se algum destes for verdade:
 - Disco suficiente para os modelos (`gemma3:1b-it-qat` \~700 MB, `all-minilm:latest` \~23 MB).
 - RAM suficiente para manter o modelo residente (8 GB+ recomendado, 16 GB+ ideal).
 
-OpenHuman cuida do resto: lifecycle (`src/openhuman/local_ai/service/`), API clients (`ollama_api.rs`, `lm_studio_api.rs`), health checks e graceful fallback para remoto quando o provider local desaparece.
+OpenHuman cuida do resto: lifecycle (`src/arckhe-openhuman/local_ai/service/`), API clients (`ollama_api.rs`, `lm_studio_api.rs`), health checks e graceful fallback para remoto quando o provider local desaparece.
 
 ### Troubleshooting do LM Studio
 

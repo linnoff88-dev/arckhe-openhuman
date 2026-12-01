@@ -18,7 +18,7 @@ The iOS app is a subset of the existing React/TypeScript UI, compiled by Tauri v
 
 | Commit | Layer | Summary |
 |--------|-------|---------|
-| `a99537f3` | Layer 1 | Rust devices domain -- pairing store, RPC handlers, event bus, crypto (`src/openhuman/devices/`) |
+| `a99537f3` | Layer 1 | Rust devices domain -- pairing store, RPC handlers, event bus, crypto (`src/arckhe-openhuman/devices/`) |
 | `4ea14b78` | Layer 2 | TS transport refactor -- `TransportManager`, `LanHttpTransport`, `TunnelTransport`, `CloudHttpTransport`, tunnel crypto (`app/src/services/transport/`, `app/src/lib/tunnel/`) |
 | `ba651705` | Layer 3 | Desktop `/settings/devices` UI -- `DevicesPanel`, `PairPhoneModal` with QR generation and 2-second poll |
 | `3e0e2a67` | Layer 4 | Tauri shell cfg-gating -- `#[cfg(target_os = "ios")]` guards on CEF-specific code |
@@ -91,7 +91,7 @@ Additional pairing flow checks:
 ## Submission Checklist
 
 - [x] Tests added or updated (transport, tunnel, devices, iOS, PTT suites -- see coverage statement above).
-- [x] Diff coverage note: new Rust code in `src/openhuman/devices/` was covered in Layer 1 tests; new TS code in `app/src/services/transport/` and `app/src/lib/tunnel/` covered by Vitest suites. PTT Swift layer cannot be unit-tested without iOS toolchain (noted in README).
+- [x] Diff coverage note: new Rust code in `src/arckhe-openhuman/devices/` was covered in Layer 1 tests; new TS code in `app/src/services/transport/` and `app/src/lib/tunnel/` covered by Vitest suites. PTT Swift layer cannot be unit-tested without iOS toolchain (noted in README).
 - [x] Coverage matrix: N/A for this layer (build scripts, CI, docs, catalog).
 - [x] No new external network dependencies (all transport calls use existing mock backend or real backend behind feature flag).
 - [ ] Manual smoke checklist: iOS path not in `docs/RELEASE-MANUAL-SMOKE.md` yet -- tracked as follow-up.

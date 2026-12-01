@@ -79,7 +79,35 @@
     /* Dark mode - bordas suavizadas */
     .dark .border-dark-600 { border-color: #374151; }
     .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  </style>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 
@@ -318,9 +346,9 @@
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Três camadas: <code>.env</code> raiz (Rust core + shell), <code>app/.env.local</code> (Vite/frontend) e TOML do core em <code>src/openhuman/config/schema/</code>.</p></div>
+              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Três camadas: <code>.env</code> raiz (Rust core + shell), <code>app/.env.local</code> (Vite/frontend) e TOML do core em <code>src/arckhe-openhuman/config/schema/</code>.</p></div>
               <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Misturar camadas é o erro #1 de onboarding. Variáveis <code>VITE_*</code> NêO funcionam no Rust; <code>OPENHUMAN_*</code> NêO chegam no browser.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Só vars <code>VITE_*</code> sêo expostas ao browser. O TOML é carregado por <code>src/openhuman/config/schema/load.rs</code> com overrides por env.</p></div>
+              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Só vars <code>VITE_*</code> sêo expostas ao browser. O TOML é carregado por <code>src/arckhe-openhuman/config/schema/load.rs</code> com overrides por env.</p></div>
             </div>
           </div>
         </div>

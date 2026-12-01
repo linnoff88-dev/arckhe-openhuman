@@ -12,7 +12,7 @@ OpenHuman 的桌面宿主：Tauri v2 + WebView、IPC 命令、窗口管理，以
 1. **Web UI**。从 `app/dist` 加载 Vite 构建（或开发服务器，端口 1420）。
 2. **IPC**。暴露一小套明确的 Tauri 命令（见 [Commands](#tauri-ipc-commands-app-src-tauri)）。
 3. **核心生命周期**。启动进程内核心服务器，并通过 `core_rpc_relay` 代理 JSON-RPC。
-4. **磁盘上的 AI 提示**。从资源 / 开发 cwd 解析捆绑的 `src/openhuman/agent/prompts`，用于 `ai_get_config` / `write_ai_config_file`。
+4. **磁盘上的 AI 提示**。从资源 / 开发 cwd 解析捆绑的 `src/arckhe-openhuman/agent/prompts`，用于 `ai_get_config` / `write_ai_config_file`。
 5. **窗口 + 托盘**。桌面窗口行为和系统托盘（见 `lib.rs`）。
 
 ## 核心进程模型
@@ -76,13 +76,13 @@ React (invoke)
 
 ### 捆绑资源
 
-`tauri.conf.json` 捆绑 **`../../skills/skills`** 和 **`../../src/openhuman/agent/prompts`**，使技能和提示 markdown 随应用一起发布。
+`tauri.conf.json` 捆绑 **`../../skills/skills`** 和 **`../../src/arckhe-openhuman/agent/prompts`**，使技能和提示 markdown 随应用一起发布。
 
 ### 相关
 
 - IPC 表面：见下方的 [Commands](#tauri-ipc-commands-app-src-tauri) 部分
 - HTTP 桥接：见下方的 [Core bridge & helpers](#core-bridge-helpers-app-src-tauri) 部分
-- Rust 领域（实现）：仓库根目录 `src/openhuman/`、`src/core_server/`
+- Rust 领域（实现）：仓库根目录 `src/arckhe-openhuman/`、`src/core_server/`
 
 
 ## Tauri IPC 命令 (`app/src-tauri`) {#tauri-ipc-commands-app-src-tauri}
@@ -99,9 +99,9 @@ React (invoke)
 
 | 命令 | 用途 |
 | ---------------------- | -------------------------------------------------------------------------------------------- |
-| `ai_get_config` | 从捆绑或开发 `src/openhuman/agent/prompts` 下解析的 `SOUL.md` / `TOOLS.md` 构建 `AIPreview` |
+| `ai_get_config` | 从捆绑或开发 `src/arckhe-openhuman/agent/prompts` 下解析的 `SOUL.md` / `TOOLS.md` 构建 `AIPreview` |
 | `ai_refresh_config` | 与 `ai_get_config` 相同的读取路径（刷新 hook） |
-| `write_ai_config_file` | 在仓库 `src/openhuman/agent/prompts` 下写入单个 `.md`（开发 / 安全文件名检查） |
+| `write_ai_config_file` | 在仓库 `src/arckhe-openhuman/agent/prompts` 下写入单个 `.md`（开发 / 安全文件名检查） |
 
 ### 核心 JSON-RPC 中继
 
@@ -200,7 +200,7 @@ _见 `app/src-tauri/src/lib.rs` 获取权威列表。_
 
 ### `utils/dev_paths.rs`
 
-- 解析 AI preview 的开发和捆绑资源路径下的 **`src/openhuman/agent/prompts`**。
+- 解析 AI preview 的开发和捆绑资源路径下的 **`src/arckhe-openhuman/agent/prompts`**。
 
 ### `utils/tauriSocket.ts`（前端）
 

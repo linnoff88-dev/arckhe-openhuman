@@ -267,7 +267,7 @@ const zhCN5: TranslationMap = {
   'skills.create.scope': '范围',
   'skills.create.scopeProjectHint': '/.open human/技能/',
   'skills.create.scopeUserHint':
-    '写入 ~/.openhuman/skills/<slug>/SKILL.md — 在所有工作空间中可用。',
+    '写入 ~/.arckhe-openhuman/skills/<slug>/SKILL.md — 在所有工作空间中可用。',
   'skills.create.slugLabel': '标识符',
   'skills.create.subtitle': '技能.md',
   'skills.create.tags': '标签',

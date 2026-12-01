@@ -36,7 +36,7 @@
  <a href="https://discord.tinyhumans.ai/">Discord</a> •
  <a href="https://www.reddit.com/r/tinyhumansai/">Reddit</a> •
  <a href="https://x.com/intent/follow?screen_name=tinyhumansai">X/Twitter</a> •
- <a href="https://tinyhumans.gitbook.io/openhuman/">Documentaçêo</a> •
+ <a href="https://tinyhumans.gitbook.io/arckhe-openhuman/">Documentaçêo</a> •
  <a href="https://x.com/intent/follow?screen_name=senamakel">Siga @senamakel (Criador)</a>
 </p>
 
@@ -47,8 +47,8 @@
 
 <p align="center">
  <img src="https://img.shields.io/badge/status-early%20beta-orange" alt="Early Beta" />
- <a href="https://github.com/tinyhumansai/openhuman/releases/latest"><img src="https://img.shields.io/github/v/release/tinyhumansai/openhuman?label=latest" alt="Latest Release" /></a>
- <a href="https://github.com/tinyhumansai/openhuman/stargazers"><img src="https://img.shields.io/github/stars/tinyhumansai/openhuman?style=flat" alt="GitHub Stars" /></a>
+ <a href="https://github.com/tinyhumansai/arckhe-openhuman/releases/latest"><img src="https://img.shields.io/github/v/release/tinyhumansai/openhuman?label=latest" alt="Latest Release" /></a>
+ <a href="https://github.com/tinyhumansai/arckhe-openhuman/stargazers"><img src="https://img.shields.io/github/stars/tinyhumansai/openhuman?style=flat" alt="GitHub Stars" /></a>
  <a href="./LICENSE"><img src="https://img.shields.io/github/license/tinyhumansai/openhuman" alt="License" /></a>
  <a href="./README.zh-CN.md"><img src="https://img.shields.io/badge/lang-简体中文-blue" alt="简体中文" /></a>
  <a href="./README.ja-JP.md"><img src="https://img.shields.io/badge/lang-日本語-blue" alt="日本語" /></a>
@@ -62,7 +62,7 @@
 
 # Instalaçêo
 
-Baixe os instaladores em [tinyhumans.ai/openhuman](https://tinyhumans.ai/openhuman?utm_source=github&utm_medium=readme) ou na página de [GitHub Releases](https://github.com/tinyhumansai/openhuman/releases/latest). Para instalações pelo terminal, os caminhos de pacotes nativos abaixo sêo preferidos — eles aproveitam a cadeia de assinatura do gerenciador de pacotes do seu SO.
+Baixe os instaladores em [tinyhumans.ai/openhuman](https://tinyhumans.ai/openhuman?utm_source=github&utm_medium=readme) ou na página de [GitHub Releases](https://github.com/tinyhumansai/arckhe-openhuman/releases/latest). Para instalações pelo terminal, os caminhos de pacotes nativos abaixo sêo preferidos — eles aproveitam a cadeia de assinatura do gerenciador de pacotes do seu SO.
 
 ## Instalaçêo recomendada (pacotes nativos)
 
@@ -79,10 +79,10 @@ brew install openhuman
 
 ```bash
 sudo apt-get install -y --no-install-recommends gnupg2 curl ca-certificates
-curl -fsSL https://tinyhumansai.github.io/openhuman/apt/KEY.gpg \
+curl -fsSL https://tinyhumansai.github.io/arckhe-openhuman/apt/KEY.gpg \
   | sudo gpg --dearmor -o /etc/apt/keyrings/openhuman.gpg
 echo "deb [signed-by=/etc/apt/keyrings/openhuman.gpg arch=amd64] \
-  https://tinyhumansai.github.io/openhuman/apt stable main" \
+  https://tinyhumansai.github.io/arckhe-openhuman/apt stable main" \
   | sudo tee /etc/apt/sources.list.d/openhuman.list
 sudo apt-get update
 sudo apt-get install -y openhuman
@@ -90,11 +90,11 @@ sudo apt-get install -y openhuman
 
 **Linux (Arch — AUR):** a [receita AUR `openhuman-bin`](./packages/arch/openhuman-bin/) está no repositório. Após publicada, usuários Arch poderêo instalar com `yay -S openhuman-bin`.
 
-**Windows:** baixe o `.msi` assinado a partir da [release mais recente](https://github.com/tinyhumansai/openhuman/releases/latest) e execute.
+**Windows:** baixe o `.msi` assinado a partir da [release mais recente](https://github.com/tinyhumansai/arckhe-openhuman/releases/latest) e execute.
 
-**`.dmg` / `.deb` / `.AppImage` / `.msi` manuais:** pegue o instalador para sua plataforma direto na [página da última release](https://github.com/tinyhumansai/openhuman/releases/latest).
+**`.dmg` / `.deb` / `.AppImage` / `.msi` manuais:** pegue o instalador para sua plataforma direto na [página da última release](https://github.com/tinyhumansai/arckhe-openhuman/releases/latest).
 
-> **Linux:** o AppImage pode travar ao iniciar sob Wayland (e em distros baseadas em Arch com `sharun: Interpreter not found!`) — veja [#2463](https://github.com/tinyhumansai/openhuman/issues/2463) para a causa e variáveis de ambiente como contorno. O pacote `.deb` acima evita esses modos de falha em Debian/Ubuntu.
+> **Linux:** o AppImage pode travar ao iniciar sob Wayland (e em distros baseadas em Arch com `sharun: Interpreter not found!`) — veja [#2463](https://github.com/tinyhumansai/arckhe-openhuman/issues/2463) para a causa e variáveis de ambiente como contorno. O pacote `.deb` acima evita esses modos de falha em Debian/Ubuntu.
 
 ## Alternativa: instalaçêo por script (sem verificaçêo de integridade)
 
@@ -102,33 +102,33 @@ sudo apt-get install -y openhuman
 
 ```bash
 # macOS ou Linux x64
-curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.ps1 | iex
 ```
 
 ## Instalaçêo por script verificada (em breve)
 
-O PR2 de [#2620](https://github.com/tinyhumansai/openhuman/issues/2620) vai publicar `install.sh.asc` / `install.ps1.asc` como artefatos de release e documentar o fluxo `gpg --verify` (e equivalente Windows) aqui, para que o caminho de script passe a ter verificaçêo de integridade ponta a ponta.
+O PR2 de [#2620](https://github.com/tinyhumansai/arckhe-openhuman/issues/2620) vai publicar `install.sh.asc` / `install.ps1.asc` como artefatos de release e documentar o fluxo `gpg --verify` (e equivalente Windows) aqui, para que o caminho de script passe a ter verificaçêo de integridade ponta a ponta.
 
 # O que é o OpenHuman?
 
-OpenHuman é um assistente agêntico open-source projetado para integrar-se a você no seu dia a dia. Cada item abaixo aponta para um texto mais profundo na [documentaçêo](https://tinyhumans.gitbook.io/openhuman/).
+OpenHuman é um assistente agêntico open-source projetado para integrar-se a você no seu dia a dia. Cada item abaixo aponta para um texto mais profundo na [documentaçêo](https://tinyhumans.gitbook.io/arckhe-openhuman/).
 
-- **Simples, focado em UI & Humano** Uma experiência desktop limpa e fluxos curtos de onboarding levam você da instalaçêo a um agente funcional em poucos cliques — sem setup baseado em config, sem terminal necessário. O agente tem [uma face](https://tinyhumans.gitbook.io/openhuman/features/mascot): um mascote de desktop que fala, reage ao ambiente, [entra nas suas reuniões do Google Meet](https://tinyhumans.gitbook.io/openhuman/features/mascot/meeting-agents) como participante real, lembra de você por semanas e continua pensando em segundo plano mesmo quando você parou de digitar.
+- **Simples, focado em UI & Humano** Uma experiência desktop limpa e fluxos curtos de onboarding levam você da instalaçêo a um agente funcional em poucos cliques — sem setup baseado em config, sem terminal necessário. O agente tem [uma face](https://tinyhumans.gitbook.io/arckhe-openhuman/features/mascot): um mascote de desktop que fala, reage ao ambiente, [entra nas suas reuniões do Google Meet](https://tinyhumans.gitbook.io/arckhe-openhuman/features/mascot/meeting-agents) como participante real, lembra de você por semanas e continua pensando em segundo plano mesmo quando você parou de digitar.
 
-- **[118+ integrações de terceiros](https://tinyhumans.gitbook.io/openhuman/features/integrations) com [auto-fetch](https://tinyhumans.gitbook.io/openhuman/features/obsidian-wiki/auto-fetch)**: conecte ao Gmail, Notion, GitHub, Slack, Stripe, Calendar, Drive, Linear, Jira e o restante da sua stack com **OAuth de um clique**. Cada conexêo é exposta ao agente como uma ferramenta tipada, e a cada vinte minutos o core percorre cada conexêo ativa e puxa dados novos para a [memory tree](https://tinyhumans.gitbook.io/openhuman/features/integrations/auto-fetch). Sem prompts, sem loops de polling para você escrever, entêo o agente já tem o contexto de amanhê hoje de manhê.
+- **[118+ integrações de terceiros](https://tinyhumans.gitbook.io/arckhe-openhuman/features/integrations) com [auto-fetch](https://tinyhumans.gitbook.io/arckhe-openhuman/features/obsidian-wiki/auto-fetch)**: conecte ao Gmail, Notion, GitHub, Slack, Stripe, Calendar, Drive, Linear, Jira e o restante da sua stack com **OAuth de um clique**. Cada conexêo é exposta ao agente como uma ferramenta tipada, e a cada vinte minutos o core percorre cada conexêo ativa e puxa dados novos para a [memory tree](https://tinyhumans.gitbook.io/arckhe-openhuman/features/integrations/auto-fetch). Sem prompts, sem loops de polling para você escrever, entêo o agente já tem o contexto de amanhê hoje de manhê.
 
   As integrações gerenciadas usam a camada de conectores Composio do OpenHuman. Handshakes OAuth e chamadas de ferramentas de integraçêo passam por proxy no backend gerenciado por padrêo. Se quiser rodar o Composio direto, configure o modo direto com sua própria API key do Composio; os webhooks de trigger em tempo real entêo precisam ser hospedados e ligados por você.
 
-- **[Memory Tree](https://tinyhumans.gitbook.io/openhuman/features/memory-tree) + [Obsidian Wiki](https://tinyhumans.gitbook.io/openhuman/features/obsidian-wiki)**: uma base de conhecimento local-first construída a partir dos seus dados e da sua atividade. Tudo que você conecta é canonicalizado em chunks Markdown de ≤3k tokens, pontuado e dobrado em árvores hierárquicas de resumo armazenadas em **SQLite na sua máquina**. Os mesmos chunks viram arquivos `.md` em um vault compatível com Obsidian que você pode abrir, navegar e editar, inspirado pelo [workflow obsidian-wiki do Karpathy](https://x.com/karpathy/status/2039805659525644595).
+- **[Memory Tree](https://tinyhumans.gitbook.io/arckhe-openhuman/features/memory-tree) + [Obsidian Wiki](https://tinyhumans.gitbook.io/arckhe-openhuman/features/obsidian-wiki)**: uma base de conhecimento local-first construída a partir dos seus dados e da sua atividade. Tudo que você conecta é canonicalizado em chunks Markdown de ≤3k tokens, pontuado e dobrado em árvores hierárquicas de resumo armazenadas em **SQLite na sua máquina**. Os mesmos chunks viram arquivos `.md` em um vault compatível com Obsidian que você pode abrir, navegar e editar, inspirado pelo [workflow obsidian-wiki do Karpathy](https://x.com/karpathy/status/2039805659525644595).
 
-- **Baterias incluídas**: busca na web, um [scraper](https://tinyhumans.gitbook.io/openhuman/features/native-tools) de web-fetch, um toolset completo de coder (filesystem, git, lint, test, grep) e [voz nativa](https://tinyhumans.gitbook.io/openhuman/features/voice) (STT na entrada, ElevenLabs TTS na saída, lip-sync do mascote, agente ao vivo no Google Meet) já vêm conectados por padrêo. Por padrêo, o [roteamento de modelos](https://tinyhumans.gitbook.io/openhuman/features/model-routing) usa o backend OpenHuman para selecionar e fazer proxy do LLM certo para cada workload (raciocínio, rápido ou visêo). Uma assinatura inclui todos os modelos. Sem atrito do tipo "instale um plugin para ler arquivos". Use [IA local opcional via Ollama](https://tinyhumans.gitbook.io/openhuman/features/model-routing/local-ai) para workloads suportadas no dispositivo.
+- **Baterias incluídas**: busca na web, um [scraper](https://tinyhumans.gitbook.io/arckhe-openhuman/features/native-tools) de web-fetch, um toolset completo de coder (filesystem, git, lint, test, grep) e [voz nativa](https://tinyhumans.gitbook.io/arckhe-openhuman/features/voice) (STT na entrada, ElevenLabs TTS na saída, lip-sync do mascote, agente ao vivo no Google Meet) já vêm conectados por padrêo. Por padrêo, o [roteamento de modelos](https://tinyhumans.gitbook.io/arckhe-openhuman/features/model-routing) usa o backend OpenHuman para selecionar e fazer proxy do LLM certo para cada workload (raciocínio, rápido ou visêo). Uma assinatura inclui todos os modelos. Sem atrito do tipo "instale um plugin para ler arquivos". Use [IA local opcional via Ollama](https://tinyhumans.gitbook.io/arckhe-openhuman/features/model-routing/local-ai) para workloads suportadas no dispositivo.
 
-- **[Compressêo inteligente de tokens (TokenJuice)](https://tinyhumans.gitbook.io/openhuman/features/token-compression)**: toda chamada de ferramenta, resultado de scrape, corpo de email e payload de busca passa por uma camada de compressêo de tokens antes de tocar qualquer modelo LLM. HTML vira Markdown, URLs longas sêo encurtadas, e saída verbosa de ferramentas é deduplicada e resumida via overlay de regras configurável etc... CJK, emoji e outros textos multi-byte sêo preservados grafema por grafema — nunca removidos. Você obtém a mesma informaçêo a uma fraçêo dos tokens. Reduzindo custo & latência em até 80%.
+- **[Compressêo inteligente de tokens (TokenJuice)](https://tinyhumans.gitbook.io/arckhe-openhuman/features/token-compression)**: toda chamada de ferramenta, resultado de scrape, corpo de email e payload de busca passa por uma camada de compressêo de tokens antes de tocar qualquer modelo LLM. HTML vira Markdown, URLs longas sêo encurtadas, e saída verbosa de ferramentas é deduplicada e resumida via overlay de regras configurável etc... CJK, emoji e outros textos multi-byte sêo preservados grafema por grafema — nunca removidos. Você obtém a mesma informaçêo a uma fraçêo dos tokens. Reduzindo custo & latência em até 80%.
 
-- **[Canais de mensageria](https://tinyhumans.gitbook.io/openhuman/features/integrations#messaging-channels)** e **[privacidade & segurança](https://tinyhumans.gitbook.io/openhuman/features/privacy-and-security)**: entrada/saída pelos canais que você já usa, com dados de workflow que permanecem no dispositivo, criptografados localmente, tratados como seus.
+- **[Canais de mensageria](https://tinyhumans.gitbook.io/arckhe-openhuman/features/integrations#messaging-channels)** e **[privacidade & segurança](https://tinyhumans.gitbook.io/arckhe-openhuman/features/privacy-and-security)**: entrada/saída pelos canais que você já usa, com dados de workflow que permanecem no dispositivo, criptografados localmente, tratados como seus.
 
 ## Contribuindo a partir do código-fonte
 
@@ -138,7 +138,7 @@ Novo na contribuiçêo? Comece por [`CONTRIBUTING.md`](./CONTRIBUTING.md) para o
 2. Faça fork e clone o repositório, depois rode `git submodule update --init --recursive` antes de `pnpm install` para que as sources Tauri/CEF vendorizadas estejam presentes.
 3. Use `pnpm dev` para trabalho de UI somente-web, `pnpm --filter openhuman-app dev:app` para o shell desktop, e checks focados como `pnpm typecheck`, `pnpm format:check` e `cargo check -p openhuman --lib` antes de abrir um PR.
 
-Docs mais aprofundadas: [Arquitetura](https://tinyhumans.gitbook.io/openhuman/developing/architecture) · [Getting Set Up](https://tinyhumans.gitbook.io/openhuman/developing/getting-set-up) · [Cloud Deploy](./gitbooks/features/cloud-deploy.md).
+Docs mais aprofundadas: [Arquitetura](https://tinyhumans.gitbook.io/arckhe-openhuman/developing/architecture) · [Getting Set Up](https://tinyhumans.gitbook.io/arckhe-openhuman/developing/getting-set-up) · [Cloud Deploy](./gitbooks/features/cloud-deploy.md).
 
 ## Contexto em minutos, nêo em semanas
 
@@ -150,11 +150,11 @@ O OpenHuman é o primeiro agent harness que conhece você em minutos. Inspirado 
 
 > O OpenHuman resume e comprime todos os seus documentos, emails & chats; e cria um grafo de memória que deixa seu agente lembrar de tudo sobre você.
 
-O OpenHuman pula a espera. Conecte suas contas, deixe o [auto-fetch](https://tinyhumans.gitbook.io/openhuman/features/integrations/auto-fetch) puxar dados localmente em loop de 20 minutos, e entêo deixe as [Memory Trees](https://tinyhumans.gitbook.io/openhuman/features/memory-tree) comprimirem tudo em arquivos Markdown armazenados de forma inteligente em um [Obsidian wiki estilo Karpathy](https://tinyhumans.gitbook.io/openhuman/features/obsidian-wiki).
+O OpenHuman pula a espera. Conecte suas contas, deixe o [auto-fetch](https://tinyhumans.gitbook.io/arckhe-openhuman/features/integrations/auto-fetch) puxar dados localmente em loop de 20 minutos, e entêo deixe as [Memory Trees](https://tinyhumans.gitbook.io/arckhe-openhuman/features/memory-tree) comprimirem tudo em arquivos Markdown armazenados de forma inteligente em um [Obsidian wiki estilo Karpathy](https://tinyhumans.gitbook.io/arckhe-openhuman/features/obsidian-wiki).
 
 Em uma única passagem de sync, o agente tem contexto completo (comprimido) do seu inbox, seu calendário, seus repos, seus docs, suas mensagens. Sem período de treino. Sem "dê algumas semanas". Ele se torna você, controlado por você.
 
-Já faz self-host de [agentmemory](https://github.com/rohitg00/agentmemory) em outros agentes de coding? O OpenHuman traz um backend opcional `Memory` que faz proxy para ele — defina `memory.backend = "agentmemory"` em `config.toml` e o mesmo store durável passa a alimentar o OpenHuman ao lado do Claude Code, Cursor, Codex e OpenCode. Veja a página [agentmemory backend](https://tinyhumans.gitbook.io/openhuman/features/obsidian-wiki/agentmemory-backend) para setup.
+Já faz self-host de [agentmemory](https://github.com/rohitg00/agentmemory) em outros agentes de coding? O OpenHuman traz um backend opcional `Memory` que faz proxy para ele — defina `memory.backend = "agentmemory"` em `config.toml` e o mesmo store durável passa a alimentar o OpenHuman ao lado do Claude Code, Cursor, Codex e OpenCode. Veja a página [agentmemory backend](https://tinyhumans.gitbook.io/arckhe-openhuman/features/obsidian-wiki/agentmemory-backend) para setup.
 
 ## OpenHuman vs Outros Agent Harnesses
 
@@ -190,6 +190,6 @@ _Construindo rumo à AGI e à consciência artificial? Dê uma estrela ao reposi
 
 Mostre amor e apareça no hall da fama. Contribuidores ganham merch grátis e acesso especial ao nosso [Discord](https://discord.tinyhumans.ai/).
 
-<a href="https://github.com/tinyhumansai/openhuman/graphs/contributors">
+<a href="https://github.com/tinyhumansai/arckhe-openhuman/graphs/contributors">
  <img src="https://contrib.rocks/image?repo=tinyhumansai/openhuman" alt="Contribuidores do OpenHuman" />
 </a>

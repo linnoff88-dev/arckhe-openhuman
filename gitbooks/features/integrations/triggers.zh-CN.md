@@ -69,7 +69,7 @@ Webhook 永远不会被原始地到达你的机器。后端持有 OAuth token �
 
 ## 分类步骤
 
-在任何操作运行之前，每个触发器都经过 [`trigger_triage`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/agent/agents/trigger_triage) 智能体。它的唯一工作是决定系统其余部分应该做什么。
+在任何操作运行之前，每个触发器都经过 [`trigger_triage`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/agent/agents/trigger_triage) 智能体。它的唯一工作是决定系统其余部分应该做什么。
 
 它精确选择四种操作之一：
 
@@ -77,7 +77,7 @@ Webhook 永远不会被原始地到达你的机器。后端持有 OAuth token �
 | --- | --- | --- |
 | **`drop`** | 什么也不做。触发器被静默记录并丢弃。 | 垃圾邮件、重复、不相关的噪音。默认用于你不在乎的东西。 |
 | **`acknowledge`** | 持久化一条短期记忆笔记，不运行智能体。 | 值得记住的被动通知（"档案中创建了一个新页面"）。 |
-| **`react`** | 使用一到两个工具调用运行 [`trigger_reactor`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/agent/agents/trigger_reactor) 智能体。 | 一个小的、单步的副作用：存储一条记忆条目、发布快速确认、将线程标记为已读。 |
+| **`react`** | 使用一到两个工具调用运行 [`trigger_reactor`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/agent/agents/trigger_reactor) 智能体。 | 一个小的、单步的副作用：存储一条记忆条目、发布快速确认、将线程标记为已读。 |
 | **`escalate`** | 全权交给带规划能力的 **orchestrator** 智能体。 | 需要推理、多步、或多技能的任何东西：起草回复、更新多个 Notion 页面、决定如何分类入站 issue。 |
 
 分类智能体拥有与智能体其余部分相同的记忆和工作区上下文。它可以判断触发器是否与你现在正在做的事情相关、涉及哪些人、以及是否是你之前要求 OpenHuman 采取行动的那类事情。
@@ -123,12 +123,12 @@ Webhook 永远不会被原始地到达你的机器。后端持有 OAuth token �
 
 ## 开发者实现指针
 
-- 分类智能体：`src/openhuman/agent/agents/trigger_triage/`
-- Reactor 智能体：`src/openhuman/agent/agents/trigger_reactor/`
-- Composio 总线订阅器：`src/openhuman/composio/bus.rs`（`ComposioTriggerSubscriber`）
-- 触发器历史持久化：`src/openhuman/composio/trigger_history.rs`
+- 分类智能体：`src/arckhe-openhuman/agent/agents/trigger_triage/`
+- Reactor 智能体：`src/arckhe-openhuman/agent/agents/trigger_reactor/`
+- Composio 总线订阅器：`src/arckhe-openhuman/composio/bus.rs`（`ComposioTriggerSubscriber`）
+- 触发器历史持久化：`src/arckhe-openhuman/composio/trigger_history.rs`
 - 领域事件：`DomainEvent::ComposioTriggerReceived`、`DomainEvent::TriggerEscalated` 在 `src/core/event_bus/events.rs` 中
-- 触发器设置 RPC：`src/openhuman/config/` 中的 `update_composio_trigger_settings` / `get_composio_trigger_settings`
+- 触发器设置 RPC：`src/arckhe-openhuman/config/` 中的 `update_composio_trigger_settings` / `get_composio_trigger_settings`
 
 ## 另见
 

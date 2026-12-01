@@ -13,7 +13,7 @@ You take a single input — a PR URL or number on `tinyhumansai/openhuman` (or t
 
 ## Required input
 
-- **PR reference**: a URL like `https://github.com/tinyhumansai/openhuman/pull/742` or a bare number (`#742` / `742`). If missing or ambiguous, stop and ask the user.
+- **PR reference**: a URL like `https://github.com/tinyhumansai/arckhe-openhuman/pull/742` or a bare number (`#742` / `742`). If missing or ambiguous, stop and ask the user.
 
 ## Workflow
 
@@ -78,7 +78,7 @@ Classify each comment:
 
 Also do a standards pass against `CLAUDE.md` on the full diff, as a safety net for anything reviewers missed:
 
-- New Rust functionality lives in a subdirectory under `src/openhuman/`, not root-level `.rs` files.
+- New Rust functionality lives in a subdirectory under `src/arckhe-openhuman/`, not root-level `.rs` files.
 - Controllers exposed via `schemas.rs` + registry, not ad-hoc branches in `core/cli.rs` / `core/jsonrpc.rs`.
 - No dynamic `import()` in production `app/src` code.
 - Frontend reads `VITE_*` via `app/src/utils/config.ts`, not `import.meta.env` directly.

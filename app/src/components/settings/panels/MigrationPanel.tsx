@@ -10,7 +10,7 @@ const log = debug('migration-panel');
 
 type Vendor = 'openclaw' | 'hermes';
 
-const HERMES_TRACKING_URL = 'https://github.com/tinyhumansai/openhuman/issues/1440';
+const HERMES_TRACKING_URL = 'https://github.com/tinyhumansai/arckhe-openhuman/issues/1440';
 
 interface MigrationPanelProps {
   /** When true, render without the SettingsHeader chrome (used when embedded

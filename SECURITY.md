@@ -10,7 +10,7 @@ We provide security updates for the following versions of OpenHuman:
 | Previous minor | :white_check_mark: |
 | Older          | :x:                |
 
-We recommend always running the [latest release](https://github.com/tinyhumansai/openhuman/releases/latest). OpenHuman is in early beta; older versions may not receive patches.
+We recommend always running the [latest release](https://github.com/tinyhumansai/arckhe-openhuman/releases/latest). OpenHuman is in early beta; older versions may not receive patches.
 
 ## Reporting a Vulnerability
 

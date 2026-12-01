@@ -44,7 +44,35 @@
     html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
     html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
     .dark .border-dark-600 { border-color: #374151; }
-  </style>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 
@@ -104,7 +132,7 @@
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span>
         <h2 class="text-2xl font-bold">🧩 Controller pattern</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Toda funcionalidade do OpenHuman que precisa ser chamada de fora — do React, do CLI, de testes — passa por <strong class="text-amber-400">controllers</strong>. A regra é simples e única: cada domínio em <code>src/openhuman/&lt;dom&gt;/</code> declara handlers em <code>rpc.rs</code> e expõe metadados em <code>schemas.rs</code>, registrados num registry central wired em <code>src/core/all.rs</code>.</p>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Toda funcionalidade do OpenHuman que precisa ser chamada de fora — do React, do CLI, de testes — passa por <strong class="text-amber-400">controllers</strong>. A regra é simples e única: cada domínio em <code>src/arckhe-openhuman/&lt;dom&gt;/</code> declara handlers em <code>rpc.rs</code> e expõe metadados em <code>schemas.rs</code>, registrados num registry central wired em <code>src/core/all.rs</code>.</p>
 
       <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">⚡</span> Por que registry, nêo match gigante</h3>
@@ -118,7 +146,7 @@
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
         <h3 class="text-lg font-semibold mb-3 text-neutral-100">Estrutura de um domínio</h3>
-        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-amber-400">src/openhuman/cron/</span>
+        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-amber-400">src/arckhe-openhuman/cron/</span>
 ├── mod.rs           <span class="text-neutral-500">// export-only</span>
 ├── ops.rs           <span class="text-neutral-500">// lógica de negócio</span>
 ├── store.rs         <span class="text-neutral-500">// persistência</span>

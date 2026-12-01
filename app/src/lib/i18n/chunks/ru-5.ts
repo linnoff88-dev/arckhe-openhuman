@@ -287,9 +287,9 @@ const ru5: TranslationMap = {
   'skills.create.name': 'Название',
   'skills.create.namePlaceholder': 'напр. Trade Journal',
   'skills.create.scope': 'Область',
-  'skills.create.scopeProjectHint': '/.openhuman/skills/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/skills/',
   'skills.create.scopeUserHint':
-    'Записывается в ~/.openhuman/skills/<slug>/SKILL.md — доступно во всех рабочих пространствах.',
+    'Записывается в ~/.arckhe-openhuman/skills/<slug>/SKILL.md — доступно во всех рабочих пространствах.',
   'skills.create.slugLabel': 'Slug',
   'skills.create.subtitle': 'SKILL.md',
   'skills.create.tags': 'Теги',
@@ -693,7 +693,7 @@ const ru5: TranslationMap = {
     'Работают только прямые ссылки `.md`. Для GitHub ссылка на файл (github.com/owner/repo/blob/.../SKILL.md) — корни дерева и репо не установлены.',
   'skills.install.errors.unsupportedUrlTitle': 'Форма URL не поддерживается.',
   'skills.install.errors.writeFailedHint':
-    'Каталог навыков рабочей области не был доступен для записи. Проверьте разрешения файловой системы для `<workspace>/.openhuman/skills/`.',
+    'Каталог навыков рабочей области не был доступен для записи. Проверьте разрешения файловой системы для `<workspace>/.arckhe-openhuman/skills/`.',
   'skills.install.errors.writeFailedTitle': 'Не удалось записать SKILL.md.',
   'skills.install.fetchingPrefix': 'Получение',
   'skills.install.fetchingSuffix': 'может занять заданное вами время ожидания.',

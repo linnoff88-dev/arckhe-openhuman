@@ -290,9 +290,9 @@ const es5: TranslationMap = {
   'skills.create.name': 'Nombre',
   'skills.create.namePlaceholder': 'p. ej. Trade Journal',
   'skills.create.scope': 'Alcance',
-  'skills.create.scopeProjectHint': '/.openhuman/habilidades/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/habilidades/',
   'skills.create.scopeUserHint':
-    'Se escribe en ~/.openhuman/skills/<slug>/SKILL.md — disponible en todos los espacios de trabajo.',
+    'Se escribe en ~/.arckhe-openhuman/skills/<slug>/SKILL.md — disponible en todos los espacios de trabajo.',
   'skills.create.slugLabel': 'Etiqueta de slug',
   'skills.create.subtitle': 'HABILIDAD.md',
   'skills.create.tags': 'Etiquetas',
@@ -698,7 +698,7 @@ const es5: TranslationMap = {
     'Sólo funcionan los enlaces directos `.md`. Para GitHub, enlace a un archivo (github.com/owner/repo/blob/.../SKILL.md): las raíces del árbol y del repositorio no están instaladas.',
   'skills.install.errors.unsupportedUrlTitle': 'Formulario URL no compatible',
   'skills.install.errors.writeFailedHint':
-    'No se podía escribir en el directorio de habilidades del espacio de trabajo. Verifique los permisos del sistema de archivos para `<workspace>/.openhuman/skills/`.',
+    'No se podía escribir en el directorio de habilidades del espacio de trabajo. Verifique los permisos del sistema de archivos para `<workspace>/.arckhe-openhuman/skills/`.',
   'skills.install.errors.writeFailedTitle': 'No se pudo escribir SKILL.md',
   'skills.install.fetchingPrefix': 'buscando',
   'skills.install.fetchingSuffix':

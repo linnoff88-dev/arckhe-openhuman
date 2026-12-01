@@ -2,7 +2,7 @@
 
 OpenHuman learns user preferences continuously and surfaces them as ambient defaults in every system prompt. The mechanism is a small **personalization cache** materialized from multiple deterministic + LLM-driven producers, scored by stability, rendered into a user-editable `PROFILE.md`, and injected into prompts through the existing prompt-section pipeline.
 
-This document covers how preferences are captured, scored, persisted, and surfaced. For the originating issue, see [#566](https://github.com/tinyhumansai/openhuman/issues/566).
+This document covers how preferences are captured, scored, persisted, and surfaced. For the originating issue, see [#566](https://github.com/tinyhumansai/arckhe-openhuman/issues/566).
 
 ---
 
@@ -296,7 +296,7 @@ The agent itself acts as a conversational user-control surface: asked "what do y
 
 ## Configuration
 
-`LearningConfig` in `src/openhuman/config/schema/learning.rs`:
+`LearningConfig` in `src/arckhe-openhuman/config/schema/learning.rs`:
 
 ```rust
 pub struct LearningConfig {

@@ -6,7 +6,7 @@ connecting an MCP server from one of the upstream registries
 
 This document is a **design sketch** for follow-up implementation. Nothing
 here is wired up yet beyond the underlying primitives in
-`src/openhuman/mcp_registry/`.
+`src/arckhe-openhuman/mcp_registry/`.
 
 ---
 
@@ -96,7 +96,7 @@ values.
 
 ## Where the agent lives
 
-Follow the existing sub-agent pattern (`src/openhuman/agent/harness/`):
+Follow the existing sub-agent pattern (`src/arckhe-openhuman/agent/harness/`):
 
 - New archetype TOML at `app/src/lib/ai/agents/mcp_setup.toml` (loaded by
   `AgentDefinitionRegistry::init_global`).
@@ -114,7 +114,7 @@ Follow the existing sub-agent pattern (`src/openhuman/agent/harness/`):
 
 Following the project's `Specify → Rust → JSON-RPC → UI → tests` flow:
 
-1. **Rust core** (in `src/openhuman/mcp_registry/`):
+1. **Rust core** (in `src/arckhe-openhuman/mcp_registry/`):
    - New module `setup.rs` owning `SETUP_SECRETS` (in-memory ref map with
      TTL) and helpers `mint_ref`, `resolve_refs(env_refs) -> Vec<(K,V)>`,
      `consume_refs(env_refs)`.

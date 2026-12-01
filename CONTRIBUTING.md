@@ -25,7 +25,7 @@ This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDU
 
 - Read the [README](README.md) for product context.
 - Use [`gitbooks/developing/architecture.md`](gitbooks/developing/architecture.md) for the current system architecture.
-- Check [open issues](https://github.com/tinyhumansai/openhuman/issues) and discussions before starting work.
+- Check [open issues](https://github.com/tinyhumansai/arckhe-openhuman/issues) and discussions before starting work.
 - For security issues, follow [SECURITY.md](SECURITY.md) and do not file public issues.
 
 ## Development Setup
@@ -223,7 +223,7 @@ Merge-gate context:
 
 Useful local paths during development:
 
-- `~/.openhuman/`: default workspace for the Rust core and local app data.
+- `~/.arckhe-openhuman/`: default workspace for the Rust core and local app data.
 - `~/.openhuman-staging/`: staging workspace when `OPENHUMAN_APP_ENV=staging`.
 - `app/.env.local`: browser-facing `VITE_*` overrides.
 - `.env`: Rust core, Tauri shell, and shared runtime overrides.
@@ -237,7 +237,7 @@ Most contributor-visible configuration and state flows are documented in:
 ## Project Layout
 
 ```text
-openhuman/
+arckhe-openhuman/
 ├── app/                    # React app, Tauri shell, Vitest tests
 │   ├── src/
 │   ├── src-tauri/

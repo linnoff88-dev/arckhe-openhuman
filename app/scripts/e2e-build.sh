@@ -36,7 +36,7 @@ if [ -f "$REPO_ROOT/.env" ]; then
   source "$REPO_ROOT/scripts/load-dotenv.sh"
 else
   # `-f` returns false on a dangling symlink (the Docker bootstrap case
-  # where .env -> ../secrets/openhuman/.env but secrets/ isn't mounted),
+  # where .env -> ../secrets/arckhe-openhuman/.env but secrets/ isn't mounted),
   # so this branch covers both "no .env" and "broken-symlink .env".
   echo "No usable .env at $REPO_ROOT/.env — skipping load-dotenv (optional for CI)."
 fi

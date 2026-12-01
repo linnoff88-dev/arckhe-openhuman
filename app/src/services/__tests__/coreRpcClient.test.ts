@@ -105,7 +105,7 @@ describe('coreRpcClient', () => {
     const fetchMock = vi.mocked(fetch);
     const status = sampleAccessibilityStatus({
       permission_check_process_path:
-        '/Users/dev/openhuman/app/src-tauri/binaries/openhuman-core-aarch64-apple-darwin',
+        '/Users/dev/arckhe-openhuman/app/src-tauri/binaries/openhuman-core-aarch64-apple-darwin',
     });
     const envelope: CommandResponse<AccessibilityStatus> = {
       result: status,
@@ -127,7 +127,7 @@ describe('coreRpcClient', () => {
     expect(out.result.permissions.input_monitoring).toBe('unknown');
     expect(out.result.core_process?.pid).toBe(4242);
     expect(out.result.permission_check_process_path).toBe(
-      '/Users/dev/openhuman/app/src-tauri/binaries/openhuman-core-aarch64-apple-darwin'
+      '/Users/dev/arckhe-openhuman/app/src-tauri/binaries/openhuman-core-aarch64-apple-darwin'
     );
   });
 

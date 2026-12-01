@@ -22,7 +22,7 @@ hint = "agentic"
 # Narrow allowlist. Prediction-market venues only — no shell, no
 # file_write, no broad HTTP, no integration delegation, no wallet
 # primitives. Names line up with the network tool `name()` returns in
-# `src/openhuman/tools/impl/network/{polymarket,kalshi}.rs`. Hyperliquid
+# `src/arckhe-openhuman/tools/impl/network/{polymarket,kalshi}.rs`. Hyperliquid
 # (#1398 venue 3/3) lands separately; its routing slot (markets_agent vs
 # `crypto_agent`) is decided in that PR's plan since perps may belong
 # with wallet-side trading. Tools that aren't yet registered are silently

@@ -17,7 +17,7 @@ OpenHuman 是一款为加密货币生态系统量身打造的跨平台通信与�
 | 路径 | 内容 |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **`app/`** | Yarn workspace **`openhuman-app`**：Vite/React UI（`app/src/`）、Tauri 壳层（`app/src-tauri/`）、Vitest 测试 |
-| **仓库根目录 `src/`** | Rust **`openhuman_core`** 库 + **`openhuman-core`** CLI 二进制文件 —— 核心服务器、JSON-RPC、一等 JavaScript 运行时（`src/openhuman/javascript/`），由托管的 Node.js 实现驱动、频道、内存等 |
+| **仓库根目录 `src/`** | Rust **`openhuman_core`** 库 + **`openhuman-core`** CLI 二进制文件 —— 核心服务器、JSON-RPC、一等 JavaScript 运行时（`src/arckhe-openhuman/javascript/`），由托管的 Node.js 实现驱动、频道、内存等 |
 | **`Cargo.toml`**（根目录） | 构建 `openhuman-core` 二进制文件（`cargo build --bin openhuman-core`），staging 到 `app/src-tauri/binaries/` 以供桌面打包 |
 | **`skills/`** | 运行时消耗的技能包 |
 | **`docs/`** | 本书 + 每棵树指南（`docs/src/`、`docs/src-tauri/`） |

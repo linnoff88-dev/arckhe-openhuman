@@ -79,7 +79,7 @@ pnpm --filter openhuman-app dev:app
 Primary install command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.sh | bash
 ```
 
 Installer behavior:
@@ -114,7 +114,7 @@ Useful flags:
 
 ```bash
 # Preview actions without writing files
-curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.sh | bash -s -- --dry-run
+curl -fsSL https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.sh | bash -s -- --dry-run
 ```
 
 ## Windows (latest stable)
@@ -122,7 +122,7 @@ curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts
 Use PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.ps1 | iex
 ```
 
 Windows installer behavior:
@@ -199,7 +199,7 @@ If the tray fails to initialize with "GTK has not been initialized", rebuild aft
 Manual download links (all platforms):
 
 - Website: https://tinyhuman.ai/openhuman
-- Latest release: https://github.com/tinyhumansai/openhuman/releases/latest
+- Latest release: https://github.com/tinyhumansai/arckhe-openhuman/releases/latest
 
 ## Troubleshooting
 

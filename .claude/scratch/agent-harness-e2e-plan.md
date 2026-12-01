@@ -8,11 +8,11 @@ Branch: `agent-harness-e2e-channels`
 
 ### Core: Telegram provider
 
-The Telegram channel is a mature, production provider at `src/openhuman/channels/providers/telegram/`. It long-polls via `getUpdates` (`channel_ops.rs:307-380`), parses inbound messages/reactions (`channel_recv.rs`), sends outbound text/media/reactions (`channel_send.rs`), and supports draft streaming, remote-control slash commands (`remote_control.rs`), and pairing/allowlist auth (`channel_core.rs`).
+The Telegram channel is a mature, production provider at `src/arckhe-openhuman/channels/providers/telegram/`. It long-polls via `getUpdates` (`channel_ops.rs:307-380`), parses inbound messages/reactions (`channel_recv.rs`), sends outbound text/media/reactions (`channel_send.rs`), and supports draft streaming, remote-control slash commands (`remote_control.rs`), and pairing/allowlist auth (`channel_core.rs`).
 
-The channel runtime (`src/openhuman/channels/runtime/startup.rs`) wires Telegram (and all channels) into the dispatch loop, which feeds inbound messages into the agent harness via `request_native_global("agent.run_turn", ...)`. The harness runs the full tool-call loop and returns a response that the channel sends back.
+The channel runtime (`src/arckhe-openhuman/channels/runtime/startup.rs`) wires Telegram (and all channels) into the dispatch loop, which feeds inbound messages into the agent harness via `request_native_global("agent.run_turn", ...)`. The harness runs the full tool-call loop and returns a response that the channel sends back.
 
-The RPC surface (`src/openhuman/channels/controllers/schemas.rs`) exposes `openhuman.channels_connect`, `channels_disconnect`, `channels_status`, `channels_test`, `telegram_login_start`, `telegram_login_check`, `channels_send_message`, and more.
+The RPC surface (`src/arckhe-openhuman/channels/controllers/schemas.rs`) exposes `openhuman.channels_connect`, `channels_disconnect`, `channels_status`, `channels_test`, `telegram_login_start`, `telegram_login_check`, `channels_send_message`, and more.
 
 **Critical blocker**: `api_url()` is hardcoded to `https://api.telegram.org/bot{token}/{method}` (`channel_core.rs:88-89`). There is no env-var override to redirect Telegram API calls to a mock server. This must be addressed in WS-B.
 
@@ -140,13 +140,13 @@ This is actually already achievable with the existing `llmKeywordRules` + `llmFo
 
 | Action | Path |
 |--------|------|
-| MODIFY | `src/openhuman/channels/providers/telegram/channel_core.rs` — `api_url()` reads `OPENHUMAN_TELEGRAM_API_BASE` env var; defaults to `https://api.telegram.org` |
-| MODIFY | `src/openhuman/channels/providers/telegram/channel_types.rs` — add `api_base: String` field to `TelegramChannel` struct |
-| MODIFY | `src/openhuman/channels/providers/telegram/channel_core.rs` — constructor reads env var, stores in `api_base` |
-| MODIFY | `src/openhuman/channels/runtime/startup.rs` — no changes needed if env var is read in constructor |
+| MODIFY | `src/arckhe-openhuman/channels/providers/telegram/channel_core.rs` — `api_url()` reads `OPENHUMAN_TELEGRAM_API_BASE` env var; defaults to `https://api.telegram.org` |
+| MODIFY | `src/arckhe-openhuman/channels/providers/telegram/channel_types.rs` — add `api_base: String` field to `TelegramChannel` struct |
+| MODIFY | `src/arckhe-openhuman/channels/providers/telegram/channel_core.rs` — constructor reads env var, stores in `api_base` |
+| MODIFY | `src/arckhe-openhuman/channels/runtime/startup.rs` — no changes needed if env var is read in constructor |
 | MODIFY | `.env.example` — document `OPENHUMAN_TELEGRAM_API_BASE` |
 | MODIFY | `app/scripts/e2e-run-spec.sh` — export `OPENHUMAN_TELEGRAM_API_BASE=http://127.0.0.1:${E2E_MOCK_PORT}` when running Telegram specs |
-| CREATE | `src/openhuman/channels/providers/telegram/channel_core_tests.rs` or extend existing `channel_tests.rs` — test that `api_url()` respects the override |
+| CREATE | `src/arckhe-openhuman/channels/providers/telegram/channel_core_tests.rs` or extend existing `channel_tests.rs` — test that `api_url()` respects the override |
 
 **Detailed changes**:
 
@@ -300,7 +300,7 @@ Scenarios:
 
 ### WS-B -> Dev agent (Rust)
 
-**Briefing**: You are adding a `OPENHUMAN_TELEGRAM_API_BASE` environment variable override to the Telegram channel provider. In `src/openhuman/channels/providers/telegram/channel_types.rs`, add an `api_base: String` field to `TelegramChannel`. In `channel_core.rs`, read `std::env::var("OPENHUMAN_TELEGRAM_API_BASE")` in the constructor (default `"https://api.telegram.org"`, strip trailing slash), store in `self.api_base`. Change `api_url()` from `format!("https://api.telegram.org/bot{}/{method}", self.bot_token)` to `format!("{}/bot{}/{method}", self.api_base, self.bot_token)`. Add a unit test in `channel_tests.rs` that sets the env var (use a `serial_test` guard or `temp_env` crate if available, otherwise test with a direct constructor that takes the base URL). Update `.env.example` with a comment. Update `app/scripts/e2e-run-spec.sh` to export `OPENHUMAN_TELEGRAM_API_BASE=http://127.0.0.1:${E2E_MOCK_PORT:-18473}` alongside the other E2E env vars. Run `cargo check` and `cargo test` to verify.
+**Briefing**: You are adding a `OPENHUMAN_TELEGRAM_API_BASE` environment variable override to the Telegram channel provider. In `src/arckhe-openhuman/channels/providers/telegram/channel_types.rs`, add an `api_base: String` field to `TelegramChannel`. In `channel_core.rs`, read `std::env::var("OPENHUMAN_TELEGRAM_API_BASE")` in the constructor (default `"https://api.telegram.org"`, strip trailing slash), store in `self.api_base`. Change `api_url()` from `format!("https://api.telegram.org/bot{}/{method}", self.bot_token)` to `format!("{}/bot{}/{method}", self.api_base, self.bot_token)`. Add a unit test in `channel_tests.rs` that sets the env var (use a `serial_test` guard or `temp_env` crate if available, otherwise test with a direct constructor that takes the base URL). Update `.env.example` with a comment. Update `app/scripts/e2e-run-spec.sh` to export `OPENHUMAN_TELEGRAM_API_BASE=http://127.0.0.1:${E2E_MOCK_PORT:-18473}` alongside the other E2E env vars. Run `cargo check` and `cargo test` to verify.
 
 ### WS-C -> Test agent (E2E)
 

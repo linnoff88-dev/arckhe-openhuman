@@ -32,7 +32,7 @@ lang: zh-CN
 
 ## 架构
 
-实现位于 `src/openhuman/tools/impl/network/polymarket.rs`，辅助模块包括：
+实现位于 `src/arckhe-openhuman/tools/impl/network/polymarket.rs`，辅助模块包括：
 
 - `clob_auth.rs`：L1 凭据派生 + L2 HMAC 头
 - `polymarket_orders.rs`：EIP-712 订单类型数据签名
@@ -120,7 +120,7 @@ Headers：
 
 ## 测试策略
 
-单元测试位于 `src/openhuman/tools/impl/network/polymarket_tests.rs` 及辅助模块测试中。
+单元测试位于 `src/arckhe-openhuman/tools/impl/network/polymarket_tests.rs` 及辅助模块测试中。
 
 - 现有读取路径和重试行为测试保持覆盖。
 - 新增认证读取操作、写入审批门禁和 Polygon 授权读取的覆盖。

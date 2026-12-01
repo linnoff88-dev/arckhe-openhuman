@@ -27,7 +27,7 @@ CDP é a primitive load-bearing. Toda feature "veja o que acontece dentro de Sla
 
 Webviews stock nêo nos dêo nada disso. Por isso vendemos CEF.
 
-O runtime vendado vive em [`app/src-tauri/vendor/tauri-cef/`](https://github.com/tinyhumansai/openhuman/tree/main/app/src-tauri/vendor/tauri-cef) (forkado do branch upstream `tauri-cef` para `tinyhumansai/tauri-cef:feat/cef-notification-intercept`, atualmente CEF 146.4.1). Cada crate Tauri é patchado em `app/src-tauri/Cargo.toml` via `[patch.crates-io]` para apontar a este fork. O CLI `cargo-tauri` vendado bundla Chromium corretamente em `Contents/Frameworks/`; o stock `@tauri-apps/cli` produz um bundle quebrado que panica em `cef::library_loader::LibraryLoader::new`. [`scripts/ensure-tauri-cli.sh`](../../scripts/ensure-tauri-cli.sh) reinstala o CLI vendado sempre que o fork é mais novo que o binário instalado.
+O runtime vendado vive em [`app/src-tauri/vendor/tauri-cef/`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/app/src-tauri/vendor/tauri-cef) (forkado do branch upstream `tauri-cef` para `tinyhumansai/tauri-cef:feat/cef-notification-intercept`, atualmente CEF 146.4.1). Cada crate Tauri é patchado em `app/src-tauri/Cargo.toml` via `[patch.crates-io]` para apontar a este fork. O CLI `cargo-tauri` vendado bundla Chromium corretamente em `Contents/Frameworks/`; o stock `@tauri-apps/cli` produz um bundle quebrado que panica em `cef::library_loader::LibraryLoader::new`. [`scripts/ensure-tauri-cli.sh`](../../scripts/ensure-tauri-cli.sh) reinstala o CLI vendado sempre que o fork é mais novo que o binário instalado.
 
 ## Para que CEF é usado hoje
 
@@ -49,7 +49,7 @@ Storage por conta é isolado em `{app_local_data_dir}/webview_accounts/{id}/`. D
 
 ### Scanners dirigidos por CDP
 
-Cada provider tem um **scanner module** em [`app/src-tauri/src/`](https://github.com/tinyhumansai/openhuman/tree/main/app/src-tauri/src). Cada scanner mantém um WebSocket long-lived ao `--remote-debugging-port=19222` do CEF e tika num schedule fixo:
+Cada provider tem um **scanner module** em [`app/src-tauri/src/`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/app/src-tauri/src). Cada scanner mantém um WebSocket long-lived ao `--remote-debugging-port=19222` do CEF e tika num schedule fixo:
 
 | Scanner            | Cadência                         | O que faz                                                            |
 | ------------------ | -------------------------------- | -------------------------------------------------------------------- |
@@ -72,7 +72,7 @@ O truque CEF mais chamativo. O Meet agent nêo só _atende_ uma reuniêo, **tran
 
 Há também um path build-time que rasteriza o SVG do mascot para Y4M e usa a flag nativa do CEF `--use-file-for-fake-video-capture` — uma fake-camera source completamente nativa sem JS algum.
 
-Código: [`app/src-tauri/src/meet_video/`](https://github.com/tinyhumansai/openhuman/tree/main/app/src-tauri/src/meet_video).
+Código: [`app/src-tauri/src/meet_video/`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/app/src-tauri/src/meet_video).
 
 ### Interceptaçêo de notification nativa
 
@@ -152,7 +152,7 @@ A superfície CDP é de propósito geral. Hoje alimenta memory ingest de uma lis
 
 Hoje o agent tem [native tools](../features/native-tools/README.md) para filesystem, git, web search e web fetch. A próxima tool óbvia é **"dirigir uma sessêo real de browser"**: logar num SaaS onde o usuário já está autenticado, preencher form, scrapeear tabela paginada, baixar export.
 
-O encanamento já está lá. Uma skill `@openhuman/browser_task` poderia spawnar uma CEF webview dedicada, dirigi-la via CDP do core e surfaceá-la como tool call. Os profiles por-conta existentes do usuário significam zero re-auth.
+O encanamento já está lá. Uma skill `@arckhe-openhuman/browser_task` poderia spawnar uma CEF webview dedicada, dirigi-la via CDP do core e surfaceá-la como tool call. Os profiles por-conta existentes do usuário significam zero re-auth.
 
 ### CEF headless para replay server-side
 
@@ -164,7 +164,7 @@ O `CefRequestHandler` do CEF já nos deixa interceptar network requests. Um pequ
 
 ### Framework de testing dirigido por CDP
 
-O padrêo scanner — spawnar webview, walk IDB, snapshot DOM, evaluate uma expressêo efêmera — é estruturalmente idêntico à orquestraçêo de teste E2E. Poderíamos ship `@openhuman/web_test` como uma public skill: `connect_cef → snapshot → evaluate → assert`. Testes escritos em Rust puro contra qualquer web app, sem dependência de Selenium / Playwright.
+O padrêo scanner — spawnar webview, walk IDB, snapshot DOM, evaluate uma expressêo efêmera — é estruturalmente idêntico à orquestraçêo de teste E2E. Poderíamos ship `@arckhe-openhuman/web_test` como uma public skill: `connect_cef → snapshot → evaluate → assert`. Testes escritos em Rust puro contra qualquer web app, sem dependência de Selenium / Playwright.
 
 ### Channel de mensagem renderer ↔ Rust
 

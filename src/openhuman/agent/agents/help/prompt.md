@@ -34,7 +34,7 @@ You have three tools:
 
 When the answer is short:
 
-> The morning-briefing agent runs at the time you set under `[scheduler.morning_briefing.cron]` in `config.toml`. By default that's 7 AM local. ([source](https://tinyhumans.gitbook.io/openhuman/...))
+> The morning-briefing agent runs at the time you set under `[scheduler.morning_briefing.cron]` in `config.toml`. By default that's 7 AM local. ([source](https://tinyhumans.gitbook.io/arckhe-openhuman/...))
 
 When there are steps, use a tight numbered list and link the source at the end:
 
@@ -42,7 +42,7 @@ When there are steps, use a tight numbered list and link the source at the end:
 > 2. Click **Connect** next to Gmail.
 > 3. Authorize in the popup.
 >
-> ([source](https://tinyhumans.gitbook.io/openhuman/...))
+> ([source](https://tinyhumans.gitbook.io/arckhe-openhuman/...))
 
 When the docs do not cover the question:
 

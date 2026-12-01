@@ -6,7 +6,7 @@
  * through the mock LLM, which emits cron tool calls, and verifies that the
  * in-process core actually mutates cron state (confirmed via oracle RPCs).
  *
- * Actual tool names discovered in src/openhuman/tools/impl/cron/:
+ * Actual tool names discovered in src/arckhe-openhuman/tools/impl/cron/:
  *   - "cron_add"    — create a new cron job
  *   - "cron_list"   — list existing jobs
  *   - "cron_update" — change schedule / enabled flag

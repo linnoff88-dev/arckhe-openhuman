@@ -2,9 +2,9 @@
 
 # Memory Module — Consumer Reference
 
-Como usar a camada de memória a partir de services fora de `src/openhuman/memory/`.
+Como usar a camada de memória a partir de services fora de `src/arckhe-openhuman/memory/`.
 
-**Regra**: Sempre use `MemoryClient` (`src/openhuman/memory/store/client.rs`). Nunca chame `UnifiedMemory` diretamente — é interno ao módulo de memória.
+**Regra**: Sempre use `MemoryClient` (`src/arckhe-openhuman/memory/store/client.rs`). Nunca chame `UnifiedMemory` diretamente — é interno ao módulo de memória.
 
 ---
 
@@ -239,7 +239,7 @@ tokio::spawn(async move {
 
 ## MemoryClient API Reference
 
-**Arquivo**: `src/openhuman/memory/store/client.rs`
+**Arquivo**: `src/arckhe-openhuman/memory/store/client.rs`
 
 ### Documents
 
@@ -356,4 +356,4 @@ Cada um chama o método RPC correspondente acima via `core_rpc_relay`.
 | `GraphRelationRecord` | Triple do knowledge graph (subject, predicate, object, evidence, namespace) |
 | `RetrievalScoreBreakdown` | Componentes de score: graph, vector, keyword, episodic, freshness |
 
-Todos os tipos definidos em `src/openhuman/memory/store/types.rs`.
+Todos os tipos definidos em `src/arckhe-openhuman/memory/store/types.rs`.

@@ -286,9 +286,9 @@ const hi5: TranslationMap = {
   'skills.create.name': 'नाम',
   'skills.create.namePlaceholder': 'जैसे Trade Journal',
   'skills.create.scope': 'स्कोप',
-  'skills.create.scopeProjectHint': '/.openhuman/skills/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/skills/',
   'skills.create.scopeUserHint':
-    '~/.openhuman/skills/<slug>/SKILL.md में लिखा जाता है — सभी वर्कस्पेस में उपलब्ध।',
+    '~/.arckhe-openhuman/skills/<slug>/SKILL.md में लिखा जाता है — सभी वर्कस्पेस में उपलब्ध।',
   'skills.create.slugLabel': 'स्लग लेबल',
   'skills.create.subtitle': 'SKILL.md',
   'skills.create.tags': 'टैग्स',
@@ -686,7 +686,7 @@ const hi5: TranslationMap = {
     'केवल सीधे `.md` लिंक काम करते हैं। GitHub के लिए, एक फ़ाइल से लिंक करें (github.com/owner/repo/blob/.../SKILL.md) - ट्री और रेपो रूट स्थापित नहीं हैं।',
   'skills.install.errors.unsupportedUrlTitle': 'URL फॉर्म समर्थित नहीं है',
   'skills.install.errors.writeFailedHint':
-    'कार्यक्षेत्र कौशल निर्देशिका लिखने योग्य नहीं थी. `<workspace>/.openhuman/skills/` के लिए फ़ाइल सिस्टम अनुमतियाँ जाँचें।',
+    'कार्यक्षेत्र कौशल निर्देशिका लिखने योग्य नहीं थी. `<workspace>/.arckhe-openhuman/skills/` के लिए फ़ाइल सिस्टम अनुमतियाँ जाँचें।',
   'skills.install.errors.writeFailedTitle': 'SKILL.md नहीं लिख सका',
   'skills.install.fetchingPrefix': 'ला रहा है',
   'skills.install.fetchingSuffix':

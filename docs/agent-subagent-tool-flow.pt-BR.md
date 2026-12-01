@@ -10,17 +10,17 @@ Este documento explica o fluxo de runtime atual em torno do agent harness, com �
 - como subagents typed vs fork diferem
 - onde olhar quando debugar issues de harness e delegation
 
-Escopo: implementaçêo Rust atual sob `src/openhuman/agent/` e `src/openhuman/tools/`.
+Escopo: implementaçêo Rust atual sob `src/arckhe-openhuman/agent/` e `src/arckhe-openhuman/tools/`.
 
 ## Por que isso existe
 
 O code path é dividido em várias camadas:
 
-- definições built-in de agent em `src/openhuman/agent/agents/`
-- harness data + plumbing task-local em `src/openhuman/agent/harness/`
-- main session lifecycle em `src/openhuman/agent/harness/session/`
-- tools de delegation em `src/openhuman/tools/impl/agent/`
-- tools `delegate_*` sintetizadas em `src/openhuman/tools/orchestrator_tools.rs`
+- definições built-in de agent em `src/arckhe-openhuman/agent/agents/`
+- harness data + plumbing task-local em `src/arckhe-openhuman/agent/harness/`
+- main session lifecycle em `src/arckhe-openhuman/agent/harness/session/`
+- tools de delegation em `src/arckhe-openhuman/tools/impl/agent/`
+- tools `delegate_*` sintetizadas em `src/arckhe-openhuman/tools/orchestrator_tools.rs`
 
 Se você só ler um arquivo, o sistema parece mais simples do que é. O path real de runtime cruza todos eles.
 
@@ -28,34 +28,34 @@ Se você só ler um arquivo, o sistema parece mais simples do que é. O path rea
 
 ### Registry e definições
 
-- `src/openhuman/agent/agents/loader.rs`
+- `src/arckhe-openhuman/agent/agents/loader.rs`
   Carrega agents built-in de `agent.toml` mais builders dinâmicos `prompt.rs`.
-- `src/openhuman/agent/harness/definition.rs`
+- `src/arckhe-openhuman/agent/harness/definition.rs`
   Define `AgentDefinition`, `ToolScope`, `SubagentEntry`, `PromptSource` e dados que o registry consome.
-- `src/openhuman/agent/harness/mod.rs`
+- `src/arckhe-openhuman/agent/harness/mod.rs`
   Re-exporta os entrypoints do harness.
 
 ### Main agent session
 
-- `src/openhuman/agent/harness/session/builder.rs`
+- `src/arckhe-openhuman/agent/harness/session/builder.rs`
   Constrói um `Agent`, escolhe dispatcher, aplica filtragem de tool visíveis, sintetiza tools de delegation.
-- `src/openhuman/agent/harness/session/turn.rs`
+- `src/arckhe-openhuman/agent/harness/session/turn.rs`
   Main turn lifecycle, execuçêo de tool, setup de contexto parent/fork, persistência de transcript, hooks pós-turn.
 
 ### Subagent path
 
-- `src/openhuman/tools/impl/agent/spawn_subagent.rs`
+- `src/arckhe-openhuman/tools/impl/agent/spawn_subagent.rs`
   Entrypoint runtime da tool para spawns explícitos de subagent.
-- `src/openhuman/agent/harness/fork_context.rs`
+- `src/arckhe-openhuman/agent/harness/fork_context.rs`
   Contexto task-local de parent e fork.
-- `src/openhuman/agent/harness/subagent_runner.rs`
+- `src/arckhe-openhuman/agent/harness/subagent_runner.rs`
   Execuçêo typed/fork de subagent, inner loop, filtragem de tools, escritas de transcript, handoff de result grande.
 
 ### Generic tool loop / bus path
 
-- `src/openhuman/agent/harness/tool_loop.rs`
+- `src/arckhe-openhuman/agent/harness/tool_loop.rs`
   Loop compartilhado LLM -> tool -> tool result -> LLM usado pelo bus handler e call sites legados.
-- `src/openhuman/agent/bus.rs`
+- `src/arckhe-openhuman/agent/bus.rs`
   Entrypoint native event-bus `agent.run_turn`.
 
 ## Modelo de alto nível
@@ -219,7 +219,7 @@ Agent::turn
 
 ## Startup e Loading do Registry
 
-Agents built-in vivem sob `src/openhuman/agent/agents/*/` como:
+Agents built-in vivem sob `src/arckhe-openhuman/agent/agents/*/` como:
 
 - `agent.toml`
 - `prompt.rs`
@@ -332,7 +332,7 @@ Esse formato de history é do que a próxima iteraçêo raciocina.
 
 ## Onde `spawn_subagent` entra
 
-A tool de delegation explícita vive em `src/openhuman/tools/impl/agent/spawn_subagent.rs`.
+A tool de delegation explícita vive em `src/arckhe-openhuman/tools/impl/agent/spawn_subagent.rs`.
 
 Seu flow é:
 
@@ -504,7 +504,7 @@ Existem dois entrypoints externos para manter direito.
 
 Usado para full stateful sessions. Este é o harness mais rico.
 
-### `agent.run_turn` via `src/openhuman/agent/bus.rs`
+### `agent.run_turn` via `src/arckhe-openhuman/agent/bus.rs`
 
 Este native event-bus handler chama `run_tool_call_loop(...)` diretamente usando payloads Rust owned.
 
@@ -596,13 +596,13 @@ Esses prefixes sêo as âncoras de grep mais úteis:
 
 Para end-to-end harness behavior:
 
-- `src/openhuman/agent/harness/session/tests.rs`
+- `src/arckhe-openhuman/agent/harness/session/tests.rs`
   - `turn_dispatches_spawn_subagent_through_full_path`
   - `turn_dispatches_spawn_subagent_in_fork_mode`
 
 Para runner behavior em isolation:
 
-- tests de `src/openhuman/agent/harness/subagent_runner.rs`
+- tests de `src/arckhe-openhuman/agent/harness/subagent_runner.rs`
   - typed mode retorna texto
   - inclusêo/omissêo de memory-context
   - tool filtering
@@ -613,11 +613,11 @@ Para runner behavior em isolation:
 
 Para orchestration-tool synthesis:
 
-- tests de `src/openhuman/tools/orchestrator_tools.rs`
+- tests de `src/arckhe-openhuman/tools/orchestrator_tools.rs`
 
 Para generic parent loop behavior:
 
-- `src/openhuman/agent/tests.rs`
+- `src/arckhe-openhuman/agent/tests.rs`
 
 ## Common Failure Modes
 

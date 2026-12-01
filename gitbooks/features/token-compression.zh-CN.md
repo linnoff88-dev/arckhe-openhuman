@@ -37,7 +37,7 @@ TokenJuice（分类 → 匹配规则 → 压缩）
 LLM 上下文
 ```
 
-实现：`src/openhuman/tokenjuice/`（`classify.rs`、`reduce.rs`、`rules/compiler.rs`、`tool_integration.rs`）。
+实现：`src/arckhe-openhuman/tokenjuice/`（`classify.rs`、`reduce.rs`、`rules/compiler.rs`、`tool_integration.rs`）。
 
 ## 检查和覆盖
 

@@ -60,7 +60,35 @@
     html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
     .dark .border-dark-600 { border-color: #374151; }
     .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  </style>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 
@@ -122,7 +150,7 @@
         <h2 class="text-2xl font-bold">🗺️ Mapa dos domínios</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        O diretório <code class="text-emerald-400">src/openhuman/</code> abriga <strong class="text-emerald-400">dezenas de domínios</strong>, cada um em sua pasta. Conhecer os principais é o atalho para se localizar em qualquer issue.
+        O diretório <code class="text-emerald-400">src/arckhe-openhuman/</code> abriga <strong class="text-emerald-400">dezenas de domínios</strong>, cada um em sua pasta. Conhecer os principais é o atalho para se localizar em qualquer issue.
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
@@ -161,7 +189,7 @@
 
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Regra de pasta</h3>
-        <p class="text-neutral-300">Novos arquivos vêo em <strong>subdiretório dedicado</strong>. Nêo criar <code>src/openhuman/&lt;coisa&gt;.rs</code> solto. <code>util.rs</code> e <code>dev_paths.rs</code> sêo grandfathered, nêo template.</p>
+        <p class="text-neutral-300">Novos arquivos vêo em <strong>subdiretório dedicado</strong>. Nêo criar <code>src/arckhe-openhuman/&lt;coisa&gt;.rs</code> solto. <code>util.rs</code> e <code>dev_paths.rs</code> sêo grandfathered, nêo template.</p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -179,13 +207,13 @@
         <h2 class="text-2xl font-bold">🤖 Agent harness</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        O <code>src/openhuman/agent/</code> é onde o LLM ganha mêos e olhos. Ele monta o contexto, expõe ferramentas, controla aprovações e respeita timeouts.
+        O <code>src/arckhe-openhuman/agent/</code> é onde o LLM ganha mêos e olhos. Ele monta o contexto, expõe ferramentas, controla aprovações e respeita timeouts.
       </p>
 
       <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🧠</span> Componentes do harness</h3>
         <ul class="space-y-3 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Prompts bundled</strong> em <code>src/openhuman/agent/prompts/</code> — também empacotados via <code>tauri.conf.json</code> resources.</span></li>
+          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Prompts bundled</strong> em <code>src/arckhe-openhuman/agent/prompts/</code> — também empacotados via <code>tauri.conf.json</code> resources.</span></li>
           <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Tool surface</strong> — quais ferramentas o modelo vê (memory, channels, skills, …).</span></li>
           <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Approval gates</strong> (<code>approval/</code>) — ações sensíveis pedem confirmaçêo.</span></li>
           <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Tool timeout</strong> — execuções longas nêo travam o agente.</span></li>
@@ -195,7 +223,7 @@
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Skills runtime foi removido</h3>
-        <p class="text-neutral-300">O QuickJS / rquickjs que executava skills foi retirado. <code>src/openhuman/skills/</code> hoje é só <strong>metadata</strong>: discover/install/parse/inject. Nêo tente "rodar skill" em produçêo — esse caminho nêo existe mais.</p>
+        <p class="text-neutral-300">O QuickJS / rquickjs que executava skills foi retirado. <code>src/arckhe-openhuman/skills/</code> hoje é só <strong>metadata</strong>: discover/install/parse/inject. Nêo tente "rodar skill" em produçêo — esse caminho nêo existe mais.</p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -370,7 +398,7 @@ let resp = request_native_global::&lt;SearchReq, SearchResp&gt;(
         <h3 class="text-lg font-semibold mb-4 flex items-center"><span class="mr-2">📋</span> Checklist de migraçêo para controller</h3>
         <div class="font-mono text-sm bg-dark-900 rounded-lg p-4 text-neutral-300 border border-dark-600 overflow-x-auto">
 <span class="text-neutral-500">// 1. Domínio expõe módulo schemas</span>
-<span class="text-neutral-500">// src/openhuman/&lt;dominio&gt;/mod.rs</span>
+<span class="text-neutral-500">// src/arckhe-openhuman/&lt;dominio&gt;/mod.rs</span>
 mod schemas;
 pub use schemas::{
   all_controller_schemas as all_&lt;dominio&gt;_controller_schemas,
@@ -424,7 +452,7 @@ pub use schemas::{
       <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🌱</span> Resumo do Módulo</h2>
         <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Domínio = pasta</strong><span class="text-neutral-400"> — src/openhuman/&lt;dominio&gt;/ com mod.rs leve</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Domínio = pasta</strong><span class="text-neutral-400"> — src/arckhe-openhuman/&lt;dominio&gt;/ com mod.rs leve</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Agent harness</strong><span class="text-neutral-400"> — prompts, tools, approval, timeouts</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Memória em 3 peças</strong><span class="text-neutral-400"> — memory + subconscious + tree_summarizer</span></div></div>
           <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Channels ≠ threads</strong><span class="text-neutral-400"> — origem vs conversa contextual</span></div></div>

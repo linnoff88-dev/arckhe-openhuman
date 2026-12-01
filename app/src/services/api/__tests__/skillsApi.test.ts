@@ -22,7 +22,7 @@ describe('skillsApi.createSkill', () => {
         tags: ['alpha'],
         tools: ['mcp/fs'],
         prompts: [],
-        location: '/home/u/.openhuman/skills/my-skill/SKILL.md',
+        location: '/home/u/.arckhe-openhuman/skills/my-skill/SKILL.md',
         resources: [],
         scope: 'user',
         legacy: false,

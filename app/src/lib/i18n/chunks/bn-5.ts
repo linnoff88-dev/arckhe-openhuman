@@ -286,9 +286,9 @@ const bn5: TranslationMap = {
   'skills.create.name': 'নাম',
   'skills.create.namePlaceholder': 'যেমন Trade Journal',
   'skills.create.scope': 'স্কোপ',
-  'skills.create.scopeProjectHint': '/.openhuman/skills/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/skills/',
   'skills.create.scopeUserHint':
-    '~/.openhuman/skills/<slug>/SKILL.md-এ লেখা — সব ওয়ার্কস্পেসে পাওয়া যায়।',
+    '~/.arckhe-openhuman/skills/<slug>/SKILL.md-এ লেখা — সব ওয়ার্কস্পেসে পাওয়া যায়।',
   'skills.create.slugLabel': 'স্লাগ লেবেল',
   'skills.create.subtitle': 'SKILL.md',
   'skills.create.tags': 'ট্যাগ',
@@ -685,7 +685,7 @@ const bn5: TranslationMap = {
     'শুধুমাত্র সরাসরি `.md` লিঙ্কগুলি কাজ করে৷ GitHub-এর জন্য, একটি ফাইলের সাথে লিঙ্ক করুন (github.com/owner/repo/blob/.../SKILL.md) - গাছ এবং রেপো রুট ইনস্টল করা নেই।',
   'skills.install.errors.unsupportedUrlTitle': 'URL ফর্ম সমর্থিত নয়',
   'skills.install.errors.writeFailedHint':
-    'ওয়ার্কস্পেস দক্ষতা ডিরেক্টরি লেখার যোগ্য ছিল না। `<workspace>/.openhuman/skills/`-এর জন্য ফাইল সিস্টেমের অনুমতি পরীক্ষা করুন।',
+    'ওয়ার্কস্পেস দক্ষতা ডিরেক্টরি লেখার যোগ্য ছিল না। `<workspace>/.arckhe-openhuman/skills/`-এর জন্য ফাইল সিস্টেমের অনুমতি পরীক্ষা করুন।',
   'skills.install.errors.writeFailedTitle': 'SKILL.md লেখা যায়নি',
   'skills.install.fetchingPrefix': 'আনা হচ্ছে',
   'skills.install.fetchingSuffix': 'এটি আপনার কনফিগার করা সময়সীমা পর্যন্ত নিতে পারে।',

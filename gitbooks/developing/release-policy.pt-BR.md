@@ -11,7 +11,7 @@ Este runbook descreve como evitamos que usuários completem **OAuth** (incluindo
 
 ## Distribuiçêo
 
-- **GitHub Releases** para [tinyhumansai/openhuman](https://github.com/tinyhumansai/openhuman/releases) sêo a fonte primária para builds desktop.
+- **GitHub Releases** para [tinyhumansai/openhuman](https://github.com/tinyhumansai/arckhe-openhuman/releases) sêo a fonte primária para builds desktop.
 - O endpoint do **Tauri updater** (veja `scripts/prepareTauriConfig.js` e workflows de release) deve apontar usuários para os artefatos do release atual.
 - **Aposentando artefatos stable antigos:** Ao descartar uma linha de release, remova ou esconda assets de installer obsoletos no **GitHub Releases**, atualize links de download do **website / CDN** para **releases/latest** (ou atual), atualize o **updater manifest** (ex.: Gist / `latest.json`) para nêo apontar usuários a builds depreciados e spot-check que URLs diretas antigas sejam **redirecionadas, 404 ou 410** onde apropriado. Verificaçêo: tente URLs de asset known-old das docs ou bookmarks e confirme que nêo entregam mais paths de instalaçêo primários.
 
@@ -22,7 +22,7 @@ Builds web de produçêo embedam um **semver mínimo suportado do app** em **bui
 | Variável                             | Propósito                                                                                                             |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | `VITE_MINIMUM_SUPPORTED_APP_VERSION` | ex.: `0.51.0` — app desktop deve ser **≥** isto para terminar `openhuman://oauth/success`.                            |
-| `VITE_LATEST_APP_DOWNLOAD_URL`       | Opcional; default `https://github.com/tinyhumansai/openhuman/releases/latest`. Aberto quando o gate bloqueia OAuth.   |
+| `VITE_LATEST_APP_DOWNLOAD_URL`       | Opcional; default `https://github.com/tinyhumansai/arckhe-openhuman/releases/latest`. Aberto quando o gate bloqueia OAuth.   |
 
 Configure-as como **variables do GitHub Actions**. Devem estar presentes em **ambas** as etapas standalone **`pnpm build`** e na etapa env do **`tauri-apps/tauri-action`** em `.github/workflows/build-desktop.yml` (o matrix reutilizável invocado por `release-production.yml` / `release-staging.yml`) e `build-windows.yml` para que o bundle Vite embarcado em installers shippados inclua o gate. Deixe `VITE_MINIMUM_SUPPORTED_APP_VERSION` **unset** para dev local (gate desabilitado).
 

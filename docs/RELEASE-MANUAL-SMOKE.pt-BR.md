@@ -25,7 +25,7 @@ Aplica-se a todo release, todas as plataformas.
 
 ### Script público de install
 
-- [ ] **`scripts/install.sh` baixa o asset mais recente numa rede com proxy/VPN** — De um checkout limpo, rode `bash scripts/install.sh --dry-run --verbose`, depois rode o fluxo público `curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.sh | bash` em um host macOS ou Linux. Esperado: metadata da release resolve, o asset baixa com sucesso e falhas transientes de HTTP/2 do GitHub/CDN fazem retry em HTTP/1.1 em vez de surfacear `curl: (16) Error in the HTTP2 framing layer`.
+- [ ] **`scripts/install.sh` baixa o asset mais recente numa rede com proxy/VPN** — De um checkout limpo, rode `bash scripts/install.sh --dry-run --verbose`, depois rode o fluxo público `curl -fsSL https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.sh | bash` em um host macOS ou Linux. Esperado: metadata da release resolve, o asset baixa com sucesso e falhas transientes de HTTP/2 do GitHub/CDN fazem retry em HTTP/1.1 em vez de surfacear `curl: (16) Error in the HTTP2 framing layer`.
 
 ### macOS
 
@@ -58,7 +58,7 @@ Aplica-se a todo release, todas as plataformas.
 - [ ] **Fluxo de primeiro launch completa para um usuário totalmente novo** — Conta de usuário OS fresca, sem diretório `~/.openhuman`. Caminhe pelo onboarding até a primeira reply do agent. Esperado: sem crashes, sem deadlocks de permissêo, sem erros de stale-config.
 - [ ] **Download de auto-update + relaunch sucede** — Instale a release anterior, aponte o feed do updater para esta release, trigger um update check. Esperado: download completa, relaunch instala o novo binário, a string de versêo em `Settings > About` bate com a tag do release.
 - [ ] **Logging out + logging back in nêo preserva nada privado** — Sign out, sign in como outro usuário. Esperado: sem vazamento de memória, threads ou skill state da sessêo anterior (regression watch — veja #900).
-- [ ] **`memory_tree` migra WAL→TRUNCATE no upgrade com memória intacta** — Instale um build anterior (era WAL), use o suficiente para popular memória de modo que um par `chunks.db-wal`/`-shm` exista em `~/.openhuman/.../workspace/memory_tree/`, depois faça upgrade para este build. Esperado no primeiro launch: `PRAGMA journal_mode` em `chunks.db` reporta `truncate`, os side-files `-wal`/`-shm` sumiram, memórias capturadas previamente ainda aparecem no recall e nenhum erro `Failed to initialize memory_tree schema` aparece.
+- [ ] **`memory_tree` migra WAL→TRUNCATE no upgrade com memória intacta** — Instale um build anterior (era WAL), use o suficiente para popular memória de modo que um par `chunks.db-wal`/`-shm` exista em `~/.arckhe-openhuman/.../workspace/memory_tree/`, depois faça upgrade para este build. Esperado no primeiro launch: `PRAGMA journal_mode` em `chunks.db` reporta `truncate`, os side-files `-wal`/`-shm` sumiram, memórias capturadas previamente ainda aparecem no recall e nenhum erro `Failed to initialize memory_tree schema` aparece.
 
 ---
 

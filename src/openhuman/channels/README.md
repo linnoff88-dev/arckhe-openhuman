@@ -15,20 +15,20 @@ Multi-platform messaging integration. Owns the `Channel` trait, per-provider con
 
 ## Calls into
 
-- `src/openhuman/agent/` — inbound messages spawn or resume agent runs through `runtime/dispatch.rs`.
-- `src/openhuman/credentials/` — per-channel auth tokens, refresh flow.
-- `src/openhuman/config/schema/channels.rs` — runtime channel configuration.
-- `src/openhuman/threads/` — thread state for platforms with native threading (Slack `thread_ts`).
-- `src/openhuman/notifications/` — surface inbound deliveries to the UI.
-- `src/openhuman/encryption/` — at-rest secret protection.
+- `src/arckhe-openhuman/agent/` — inbound messages spawn or resume agent runs through `runtime/dispatch.rs`.
+- `src/arckhe-openhuman/credentials/` — per-channel auth tokens, refresh flow.
+- `src/arckhe-openhuman/config/schema/channels.rs` — runtime channel configuration.
+- `src/arckhe-openhuman/threads/` — thread state for platforms with native threading (Slack `thread_ts`).
+- `src/arckhe-openhuman/notifications/` — surface inbound deliveries to the UI.
+- `src/arckhe-openhuman/encryption/` — at-rest secret protection.
 - `src/core/event_bus/` — emits `DomainEvent::Channel(*)`; `channels/bus.rs` registers `ChannelInboundSubscriber`.
 
 ## Called by
 
-- `src/openhuman/threads/ops.rs` — thread lifecycle uses channel send paths.
-- `src/openhuman/memory/conversations/bus.rs` — persists incoming channel messages as conversation memories.
-- `src/openhuman/cron/bus.rs` — scheduled triggers can post via channels.
-- `src/openhuman/config/schema/channels.rs` — config layer references channel types for validation.
+- `src/arckhe-openhuman/threads/ops.rs` — thread lifecycle uses channel send paths.
+- `src/arckhe-openhuman/memory/conversations/bus.rs` — persists incoming channel messages as conversation memories.
+- `src/arckhe-openhuman/cron/bus.rs` — scheduled triggers can post via channels.
+- `src/arckhe-openhuman/config/schema/channels.rs` — config layer references channel types for validation.
 - `src/core/all.rs` — controller registry wiring.
 
 ## Tests

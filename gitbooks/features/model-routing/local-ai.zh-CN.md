@@ -15,11 +15,11 @@ OpenHuman 可以为以下工作负载在你机器上运行本地模型：当本�
 
 | 工作负载 | 默认模型 | 实现 |
 | ------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **记忆嵌入向量** | `all-minilm:latest` | `src/openhuman/embeddings/ollama.rs`——用于[记忆树](../obsidian-wiki/memory-tree.zh-CN.md)向量搜索。 |
-| **摘要树构建** | `gemma3:1b-it-qat`（可配置） | `src/openhuman/tree_summarizer/ops.rs`——记忆树的源/主题/全局摘要构建器。 |
-| **心跳循环** | 小型聊天模型 | `src/openhuman/heartbeat/`——周期性后台反思。 |
-| **学习 / 反思** | 小型聊天模型 | `src/openhuman/learning/reflection.rs`——巩固所学内容的通过。 |
-| **潜意识** | 小型聊天模型 | `src/openhuman/subconscious/executor.rs`——后台评估循环。 |
+| **记忆嵌入向量** | `all-minilm:latest` | `src/arckhe-openhuman/embeddings/ollama.rs`——用于[记忆树](../obsidian-wiki/memory-tree.zh-CN.md)向量搜索。 |
+| **摘要树构建** | `gemma3:1b-it-qat`（可配置） | `src/arckhe-openhuman/tree_summarizer/ops.rs`——记忆树的源/主题/全局摘要构建器。 |
+| **心跳循环** | 小型聊天模型 | `src/arckhe-openhuman/heartbeat/`——周期性后台反思。 |
+| **学习 / 反思** | 小型聊天模型 | `src/arckhe-openhuman/learning/reflection.rs`——巩固所学内容的通过。 |
+| **潜意识** | 小型聊天模型 | `src/arckhe-openhuman/subconscious/executor.rs`——后台评估循环。 |
 
 每个都是**按功能开启的 opt-in flag**。开启本地 AI 不会静默将所有内容路由到它，你选择工作负载。
 
@@ -29,7 +29,7 @@ OpenHuman 可以为以下工作负载在你机器上运行本地模型：当本�
 | ------------------ | --------------------------------------------------------------------------------------------------- |
 | **聊天（默认）** | 前沿推理质量。通过[模型路由器](README.zh-CN.md)在单一订阅下路由。 |
 | **视觉** | 同上。 |
-| **STT** | 后端代理转录（`src/openhuman/voice/cloud_transcribe.rs`）。 |
+| **STT** | 后端代理转录（`src/arckhe-openhuman/voice/cloud_transcribe.rs`）。 |
 | **TTS** | 底层托管[文字转语音](../native-tools/voice.zh-CN.md)（`reply_speech.rs`）。 |
 | **网络搜索** | 后端代理（你的机器上没有 API key）。 |
 
@@ -44,7 +44,7 @@ OpenHuman 可以为以下工作负载在你机器上运行本地模型：当本�
 
 对于 Ollama，OpenHuman 在可能的情况下与其 OpenAI 兼容的 `/v1` 端点对话。这意味着：
 
-* `OpenAiCompatibleProvider`（`src/openhuman/providers/compatible.rs`）与 Ollama 的包装方式与与远程 OpenAI 风格 provider 完全相同。没有特殊案例代码路径。
+* `OpenAiCompatibleProvider`（`src/arckhe-openhuman/providers/compatible.rs`）与 Ollama 的包装方式与与远程 OpenAI 风格 provider 完全相同。没有特殊案例代码路径。
 * Provider 路由器在启动时创建一个_健康门控_的本地 provider。如果 Ollama 不可达，请求透明地回退到远程 provider，没有破碎状态。
 * 模型按需由 Ollama 拉取并缓存在其自己的存储中。OpenHuman 自己不附带权重。
 
@@ -52,7 +52,7 @@ OpenHuman 可以为以下工作负载在你机器上运行本地模型：当本�
 
 ## 选择加入
 
-本地 AI 由 core 配置中的两个 flag 门控（`src/openhuman/config/schema/local_ai.rs`）：
+本地 AI 由 core 配置中的两个 flag 门控（`src/arckhe-openhuman/config/schema/local_ai.rs`）：
 
 | Flag | 默认 | 含义 |
 | ------------------------------------ | ------- | ------------------------------------------------------------------- |
@@ -83,7 +83,7 @@ OpenHuman 可以为以下工作负载在你机器上运行本地模型：当本�
 * 模型有足够的磁盘（`gemma3:1b-it-qat` \~700 MB，`all-minilm:latest` \~23 MB）。
 * 有足够的 RAM 保持模型驻留（建议 8 GB+，理想 16 GB+）。
 
-OpenHuman 处理其余：生命周期（`src/openhuman/local_ai/service/`）、API 客户端（`ollama_api.rs`、`lm_studio_api.rs`）、健康检查，以及当本地 provider 消失时优雅地回退到远程。
+OpenHuman 处理其余：生命周期（`src/arckhe-openhuman/local_ai/service/`）、API 客户端（`ollama_api.rs`、`lm_studio_api.rs`）、健康检查，以及当本地 provider 消失时优雅地回退到远程。
 
 ### LM Studio 故障排除
 

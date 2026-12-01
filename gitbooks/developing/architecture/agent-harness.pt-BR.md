@@ -154,7 +154,7 @@ Cada archetype vive sob `agents/<name>/` com um `agent.toml` (metadata, tool sco
 | `morning_briefing`  | Daily digest curado rodado por cron.                                                    |
 | `welcome` / `help`  | Onboarding flows.                                                                       |
 
-Archetypes custom ship como arquivos TOML sob `$OPENHUMAN_WORKSPACE/agents/*.toml` (ou `~/.openhuman/agents/*.toml` para especialistas user-global). Definitions custom sobrescrevem built-ins em colisêo de id.
+Archetypes custom ship como arquivos TOML sob `$OPENHUMAN_WORKSPACE/agents/*.toml` (ou `~/.arckhe-openhuman/agents/*.toml` para especialistas user-global). Definitions custom sobrescrevem built-ins em colisêo de id.
 
 ### Rodando um sub-agent
 
@@ -200,7 +200,7 @@ Cada `AgentDefinition` carrega um campo `agent_tier` (`chat` / `reasoning` / `wo
 
 **Enforcement.** Duas camadas:
 
-1. **Loader-time (estático).** [`agents::loader::validate_tier_hierarchy`](../../../src/openhuman/agent/agents/loader.rs) roda sobre o merged registry (built-ins + workspace TOMLs) e se recusa a bootar um registry que lista uma entry same-tier ou worker-with-subagents. Archetypes built-in sêo checados em compile-test time; TOMLs shipados pelo usuário sêo checados em workspace load.
+1. **Loader-time (estático).** [`agents::loader::validate_tier_hierarchy`](../../../src/arckhe-openhuman/agent/agents/loader.rs) roda sobre o merged registry (built-ins + workspace TOMLs) e se recusa a bootar um registry que lista uma entry same-tier ou worker-with-subagents. Archetypes built-in sêo checados em compile-test time; TOMLs shipados pelo usuário sêo checados em workspace load.
 2. **Runtime depth gate (dinâmico).** Independente do tier, o sub-agent runner limita total spawn chain depth em `MAX_SPAWN_DEPTH = 3` via um task-local counter incrementado entre `run_subagent`, surfaceado como agent error `SpawnDepthExceeded`. Isso faz com que um TOML shipado pelo usuário que drope a anotaçêo de tier ainda nêo consiga recursar além de três hops.
 
 > **Status:** o tier check loader-time, o campo `agent_tier` e o runtime depth-counter task-local estêo live. Depth é bounded tanto pelo contrato loader estático quanto pelo guard runtime `MAX_SPAWN_DEPTH = 3`.
@@ -287,7 +287,7 @@ Nenhuma muda o formato do loop — só fazem os modos de falha comuns recuperáv
 
 ## Onde olhar no código
 
-O harness vive inteiramente sob `src/openhuman/agent/`. O README naquele diretório enumera a superfície pública; os arquivos mais load-bearing sêo:
+O harness vive inteiramente sob `src/arckhe-openhuman/agent/`. O README naquele diretório enumera a superfície pública; os arquivos mais load-bearing sêo:
 
 | Arquivo / dir                  | O que vive lá                                                       |
 | ------------------------------ | ------------------------------------------------------------------- |

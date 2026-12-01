@@ -7,7 +7,7 @@ icon: shield-check
 
 The tool-scoped memory layer captures **actionable guidance** about how the agent should use specific tools - separate from the [Memory Tools](memory-tools.md) general-purpose recall and from the `tool_effectiveness` statistics namespace. It is the surface that turns "never email Sarah" into a hard constraint the agent has to obey on every subsequent turn.
 
-It implements [issue #1400](https://github.com/tinyhumansai/openhuman/issues/1400) - a first-class storage and retrieval system for durable learnings and high-priority rules.
+It implements [issue #1400](https://github.com/tinyhumansai/arckhe-openhuman/issues/1400) - a first-class storage and retrieval system for durable learnings and high-priority rules.
 
 ## What it stores
 
@@ -74,7 +74,7 @@ The "never email Sarah" path is covered as a regression test:
 3. On the next session, `prefetch_tool_memory_rules_blocking` pulls every Critical and High rule and the session builder appends a `ToolMemoryRulesSection` to the system prompt.
 4. The agent sees `### \`send_email\`` followed by `- **[critical]** Never email Sarah at sarah@example.com.` before ever choosing a tool, and the rule survives any mid-session token compression.
 
-Coverage and the integration test live in `src/openhuman/memory/tool_memory/`.
+Coverage and the integration test live in `src/arckhe-openhuman/memory/tool_memory/`.
 
 ## See also
 

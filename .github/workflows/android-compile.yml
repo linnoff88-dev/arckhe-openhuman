@@ -6,7 +6,7 @@ on:
     paths:
       - 'app/src-tauri-mobile/**'
       - 'packages/tauri-plugin-ptt/**'
-      - 'src/openhuman/devices/**'
+      - 'src/arckhe-openhuman/devices/**'
       - 'app/src/services/transport/**'
       - 'app/src/lib/tunnel/**'
       - 'app/src/pages/ios/**'

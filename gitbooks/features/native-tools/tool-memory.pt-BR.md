@@ -9,7 +9,7 @@ icon: shield-check
 
 A camada de memória com escopo de tool captura **guidance acionável** sobre como o agente deve usar tools específicas — separada do recall de uso geral das [Memory Tools](memory-tools.md) e do namespace de estatísticas `tool_effectiveness`. É a superfície que transforma "nunca mande e-mail para Sarah" numa constraint dura que o agente tem de obedecer em todo turno subsequente.
 
-Implementa a [issue #1400](https://github.com/tinyhumansai/openhuman/issues/1400) — um sistema de armazenamento e recuperaçêo first-class para aprendizados duráveis e regras de alta prioridade.
+Implementa a [issue #1400](https://github.com/tinyhumansai/arckhe-openhuman/issues/1400) — um sistema de armazenamento e recuperaçêo first-class para aprendizados duráveis e regras de alta prioridade.
 
 ## O que armazena
 
@@ -76,7 +76,7 @@ O path "nunca email Sarah" é coberto como teste de regressêo:
 3. Na próxima sessêo, `prefetch_tool_memory_rules_blocking` puxa cada regra Critical e High e o session builder anexa um `ToolMemoryRulesSection` ao system prompt.
 4. O agente vê `### \`send_email\`` seguido de `- **[critical]** Never email Sarah at sarah@example.com.` antes mesmo de escolher uma tool, e a regra sobrevive a qualquer compressêo de token mid-session.
 
-Cobertura e o teste de integraçêo vivem em `src/openhuman/memory/tool_memory/`.
+Cobertura e o teste de integraçêo vivem em `src/arckhe-openhuman/memory/tool_memory/`.
 
 ## Veja também
 

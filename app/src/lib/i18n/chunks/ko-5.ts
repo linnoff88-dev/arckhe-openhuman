@@ -244,9 +244,9 @@ const ko5: TranslationMap = {
   'skills.create.name': '이름',
   'skills.create.namePlaceholder': '예: Trade Journal',
   'skills.create.scope': '범위',
-  'skills.create.scopeProjectHint': '/.openhuman/skills/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/skills/',
   'skills.create.scopeUserHint':
-    '~/.openhuman/skills/<slug>/SKILL.md에 작성됨 — 모든 워크스페이스에서 사용 가능.',
+    '~/.arckhe-openhuman/skills/<slug>/SKILL.md에 작성됨 — 모든 워크스페이스에서 사용 가능.',
   'skills.create.slugLabel': '슬러그 라벨',
   'skills.create.subtitle': 'SKILL.md',
   'skills.create.tags': '태그',
@@ -677,7 +677,7 @@ const ko5: TranslationMap = {
     '직접 `.md` 링크만 작동합니다. GitHub의 경우 파일 링크(github.com/owner/repo/blob/.../SKILL.md) - 트리 및 repo 루트는 설치되지 않습니다.',
   'skills.install.errors.unsupportedUrlTitle': 'URL 형식이 지원되지 않습니다.',
   'skills.install.errors.writeFailedHint':
-    '작업공간 기술 디렉터리에 쓸 수 없습니다. `<workspace>/.openhuman/skills/`에 대한 파일 시스템 권한을 확인하세요.',
+    '작업공간 기술 디렉터리에 쓸 수 없습니다. `<workspace>/.arckhe-openhuman/skills/`에 대한 파일 시스템 권한을 확인하세요.',
   'skills.install.errors.writeFailedTitle': 'SKILL.md를 쓸 수 없습니다.',
   'skills.install.fetchingPrefix': '가져오는 중',
   'skills.install.fetchingSuffix': '이는 구성한 시간 초과까지 걸릴 수 있습니다.',

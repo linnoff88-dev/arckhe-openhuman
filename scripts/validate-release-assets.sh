@@ -22,8 +22,8 @@
 #   2 — bad arguments or invalid JSON.
 #
 # Example (local):
-#   gh api repos/tinyhumansai/openhuman/releases/latest > /tmp/release.json
-#   curl -fsSL https://github.com/tinyhumansai/openhuman/releases/latest/download/latest.json > /tmp/latest.json
+#   gh api repos/tinyhumansai/arckhe-openhuman/releases/latest > /tmp/release.json
+#   curl -fsSL https://github.com/tinyhumansai/arckhe-openhuman/releases/latest/download/latest.json > /tmp/latest.json
 #   scripts/validate-release-assets.sh /tmp/release.json /tmp/latest.json
 
 set -euo pipefail

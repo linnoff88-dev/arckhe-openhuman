@@ -17,15 +17,15 @@ AES-256-GCM at-rest crypto for AI memory storage and the encrypt/decrypt RPC sur
 
 - `argon2` crate for `Argon2id` password-derived keys.
 - `aes-gcm` crate for `Aes256Gcm` AEAD.
-- `src/openhuman/config/` — `Config` for workspace-relative data directory.
-- `src/openhuman/credentials/` — `credentials::rpc::{encrypt_secret, decrypt_secret}` carry the actual key-management responsibility.
+- `src/arckhe-openhuman/config/` — `Config` for workspace-relative data directory.
+- `src/arckhe-openhuman/credentials/` — `credentials::rpc::{encrypt_secret, decrypt_secret}` carry the actual key-management responsibility.
 
 ## Called by
 
-- `src/openhuman/credentials/` — uses the same `EncryptedPayload` / `EncryptionKey` primitives directly when storing per-channel secrets.
+- `src/arckhe-openhuman/credentials/` — uses the same `EncryptedPayload` / `EncryptionKey` primitives directly when storing per-channel secrets.
 - `src/core/all.rs` — registers `all_encryption_*` controllers so the shell + CLI can encrypt configuration secrets.
-- Indirect: `src/openhuman/memory/`, `src/openhuman/channels/`, and `src/openhuman/local_ai/` rely on the credentials domain (which in turn uses this layer) for secrets at rest.
+- Indirect: `src/arckhe-openhuman/memory/`, `src/arckhe-openhuman/channels/`, and `src/arckhe-openhuman/local_ai/` rely on the credentials domain (which in turn uses this layer) for secrets at rest.
 
 ## Tests
 
-- This domain has no `*_tests.rs` siblings; the underlying crypto round-trips are exercised by `src/openhuman/keyring/encrypted_store_tests.rs` and the credentials tests, which both cover encrypt/decrypt happy paths and tampered-ciphertext rejection.
+- This domain has no `*_tests.rs` siblings; the underlying crypto round-trips are exercised by `src/arckhe-openhuman/keyring/encrypted_store_tests.rs` and the credentials tests, which both cover encrypt/decrypt happy paths and tampered-ciphertext rejection.

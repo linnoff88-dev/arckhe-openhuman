@@ -163,7 +163,7 @@ vi.mock('../utils/config', () => ({
   SENTRY_DSN: undefined,
   BACKEND_URL: mockApiUrl,
   TELEGRAM_BOT_USERNAME: 'openhuman_bot',
-  LATEST_APP_DOWNLOAD_URL: 'https://github.com/tinyhumansai/openhuman/releases/latest',
+  LATEST_APP_DOWNLOAD_URL: 'https://github.com/tinyhumansai/arckhe-openhuman/releases/latest',
   APP_VERSION: '0.0.0-test',
   DEV_JWT_TOKEN: undefined,
   MASCOT_VOICE_ID: 'JBFqnCBsd6RMkjVDRZzb',

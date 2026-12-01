@@ -12,7 +12,7 @@ Este documento descreve o fluxo end-to-end de detecçêo e enforcement de prompt
 
 ## Camadas de Detecçêo
 
-A detecçêo é implementada em `src/openhuman/prompt_injection/` com análise em camadas:
+A detecçêo é implementada em `src/arckhe-openhuman/prompt_injection/` com análise em camadas:
 
 1. Normalizaçêo
 - Lowercasing e collapse de whitespace.
@@ -49,10 +49,10 @@ Política de threshold atual:
 
 Checks server-side sêo wired antes da execuçêo de LLM/tool em:
 
-- `src/openhuman/channels/providers/web.rs` (`start_chat`)
-- `src/openhuman/local_ai/ops.rs` (`agent_chat`, `agent_chat_simple`, `local_ai_chat`, `local_ai_prompt`, `local_ai_vision_prompt`, `local_ai_summarize`)
-- `src/openhuman/agent/harness/session/runtime.rs` (`Agent::run_single`)
-- `src/openhuman/agent/bus.rs` (handler do bus nativo `agent.run_turn`)
+- `src/arckhe-openhuman/channels/providers/web.rs` (`start_chat`)
+- `src/arckhe-openhuman/local_ai/ops.rs` (`agent_chat`, `agent_chat_simple`, `local_ai_chat`, `local_ai_prompt`, `local_ai_vision_prompt`, `local_ai_summarize`)
+- `src/arckhe-openhuman/agent/harness/session/runtime.rs` (`Agent::run_single`)
+- `src/arckhe-openhuman/agent/bus.rs` (handler do bus nativo `agent.run_turn`)
 
 Se a action é `block` ou `review_blocked`, o processamento do request é interrompido e nenhum prompt é enviado para o provider/tool loop.
 
@@ -83,16 +83,16 @@ O texto bruto do prompt nêo é logado por este guard.
 ## Testes
 
 - Unit tests:
-  - `src/openhuman/prompt_injection/tests.rs`
-  - `src/openhuman/channels/providers/web_tests.rs`
-  - `src/openhuman/local_ai/ops_tests.rs`
+  - `src/arckhe-openhuman/prompt_injection/tests.rs`
+  - `src/arckhe-openhuman/channels/providers/web_tests.rs`
+  - `src/arckhe-openhuman/local_ai/ops_tests.rs`
   - `app/src/chat/__tests__/promptInjectionGuard.test.ts`
 - Integration test:
   - `tests/json_rpc_e2e.rs` (`json_rpc_prompt_injection_is_rejected_before_model_call`)
 
 ## Estendendo Regras
 
-1. Adicione/ajuste regras regex em `src/openhuman/prompt_injection/detector.rs` (`DETECTION_RULES`).
+1. Adicione/ajuste regras regex em `src/arckhe-openhuman/prompt_injection/detector.rs` (`DETECTION_RULES`).
 2. Mantenha códigos de razêo estáveis para observabilidade e testes.
 3. Adicione unit tests para casos positivos e negativos (incluindo variantes ofuscadas).
 4. Se introduzir nova lógica de classifier, gateie atrás de config/env e garanta comportamento determinístico de fallback quando desabilitado.

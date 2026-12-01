@@ -67,7 +67,35 @@
     html:not(.dark) .text-blue-400 { color: #2563eb; }
     html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37, 99, 235, 0.08); }
     html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-  </style>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 
@@ -277,7 +305,7 @@ import type { Foo } from './types';</pre>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
         <h3 class="text-lg font-semibold text-rose-400 mb-4">🔧 Padrêo de divisêo por domínio Rust</h3>
-        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">src/openhuman/memory/
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">src/arckhe-openhuman/memory/
 ├── mod.rs        # só declara módulos + re-exports (light!)
 ├── types.rs      # structs, enums, traits
 ├── store.rs      # persistência
@@ -329,7 +357,7 @@ import type { Foo } from './types';</pre>
       <div class="bg-gradient-to-br from-rose-900/30 to-dark-800 rounded-xl border border-rose-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-rose-400 mb-4">📋 Checklist novo controller</h3>
         <ol class="space-y-2 text-neutral-300 text-sm list-decimal list-inside">
-          <li>Criar <code>src/openhuman/&lt;domain&gt;/schemas.rs</code> com <code>schemas</code>, <code>all_controller_schemas</code>, <code>all_registered_controllers</code></li>
+          <li>Criar <code>src/arckhe-openhuman/&lt;domain&gt;/schemas.rs</code> com <code>schemas</code>, <code>all_controller_schemas</code>, <code>all_registered_controllers</code></li>
           <li>Adicionar <code>handle_*</code> fns delegando para <code>rpc.rs</code></li>
           <li>Em <code>mod.rs</code>: <code>mod schemas;</code> + re-export com prefixo do domínio</li>
           <li>Wire em <code>src/core/all.rs</code></li>
@@ -339,7 +367,7 @@ import type { Foo } from './types';</pre>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
         <h3 class="text-lg font-semibold text-rose-400 mb-4">📐 Como fica em mod.rs</h3>
-        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">// src/openhuman/cron/mod.rs
+        <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-300">// src/arckhe-openhuman/cron/mod.rs
 mod ops;
 mod rpc;
 mod schemas;
@@ -381,7 +409,7 @@ match method {
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Regra: <code>mod.rs</code> declara módulos e re-exports. <strong class="text-rose-400">Nada mais.</strong>
         Lógica vai em <code>ops.rs</code>, <code>store.rs</code>, <code>types.rs</code>. Novos arquivos em
-        <code>src/openhuman/</code> root também sêo proibidos — tudo em subdiretório dedicado.
+        <code>src/arckhe-openhuman/</code> root também sêo proibidos — tudo em subdiretório dedicado.
       </p>
 
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
@@ -396,7 +424,7 @@ match method {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
           <h4 class="font-bold text-emerald-400 mb-4">✓ mod.rs ideal</h4>
-          <pre class="bg-dark-900 rounded p-3 text-xs font-mono text-neutral-300 overflow-x-auto">// src/openhuman/skills/mod.rs
+          <pre class="bg-dark-900 rounded p-3 text-xs font-mono text-neutral-300 overflow-x-auto">// src/arckhe-openhuman/skills/mod.rs
 mod inject;
 mod ops_create;
 mod ops_discover;
@@ -422,8 +450,8 @@ async fn do_thing() { ... }  // ❌
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Layout obrigatório</h3>
         <p class="text-neutral-300 text-sm">
-          Nova funcionalidade vai em <strong>subdiretório dedicado</strong>: <code>openhuman/&lt;domain&gt;/mod.rs</code> + siblings.
-          Nêo criar <code>*.rs</code> standalone em <code>src/openhuman/</code> root. <code>dev_paths.rs</code> e
+          Nova funcionalidade vai em <strong>subdiretório dedicado</strong>: <code>arckhe-openhuman/&lt;domain&gt;/mod.rs</code> + siblings.
+          Nêo criar <code>*.rs</code> standalone em <code>src/arckhe-openhuman/</code> root. <code>dev_paths.rs</code> e
           <code>util.rs</code> sêo grandfathered — nêo viram template.
         </p>
       </div>
@@ -432,7 +460,7 @@ async fn do_thing() { ... }  // ❌
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Conteúdo</div><div class="text-neutral-400 text-xs">só mod + pub use</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Lógica</div><div class="text-neutral-400 text-xs">ops/store/types</div></div>
         <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Layout</div><div class="text-neutral-400 text-xs">subdir por domínio</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Banido</div><div class="text-neutral-400 text-xs">.rs em openhuman/</div></div>
+        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-rose-400 font-bold text-sm mb-1">Banido</div><div class="text-neutral-400 text-xs">.rs em arckhe-openhuman/</div></div>
       </div>
     </section>
 

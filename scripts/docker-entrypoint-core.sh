@@ -27,10 +27,10 @@ OPENHUMAN_UID="$(id -u "${OPENHUMAN_USER}" 2>/dev/null || echo '')"
 
 # The workspace path the core will actually write to.
 # Prefer the env var if set; otherwise fall back to the image default.
-WORKSPACE_DIR="${OPENHUMAN_WORKSPACE:-/home/openhuman/.openhuman}"
+WORKSPACE_DIR="${OPENHUMAN_WORKSPACE:-/home/arckhe-openhuman/.openhuman}"
 # The home directory (where core.token is written when OPENHUMAN_CORE_TOKEN is
 # unset — see src/core/auth.rs default_root_openhuman_dir()).
-HOME_OPENHUMAN_DIR="/home/openhuman/.openhuman"
+HOME_OPENHUMAN_DIR="/home/arckhe-openhuman/.openhuman"
 
 echo "[docker-entrypoint] uid=$(id -u), gid=$(id -g), user=$(id -un 2>/dev/null || echo unknown)"
 echo "[docker-entrypoint] chowning workspace dirs for ${OPENHUMAN_USER} (uid=${OPENHUMAN_UID})"

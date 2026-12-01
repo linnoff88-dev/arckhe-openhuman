@@ -316,7 +316,7 @@ For your first contribution, `pnpm dev` is all you need.
 
 ## Step 4 — Find an issue to work on
 
-1. Go to [github.com/tinyhumansai/openhuman/issues](https://github.com/tinyhumansai/openhuman/issues)
+1. Go to [github.com/tinyhumansai/arckhe-openhuman/issues](https://github.com/tinyhumansai/arckhe-openhuman/issues)
 2. Filter by label — look for `good first issue`, `documentation`, or frontend-related labels
 3. Read the issue fully before starting
 4. Leave a comment saying you'd like to work on it — this avoids two people solving the same issue
@@ -402,9 +402,9 @@ If you use Claude Code, Cursor, AmpCode, Codex, or another coding agent, you can
 ```text
 I want to make my first contribution to OpenHuman. First read these upstream docs:
 
-CONTRIBUTING.md: https://raw.githubusercontent.com/tinyhumansai/openhuman/main/CONTRIBUTING.md
-AGENTS.md: https://raw.githubusercontent.com/tinyhumansai/openhuman/main/AGENTS.md
-CLAUDE.md: https://raw.githubusercontent.com/tinyhumansai/openhuman/main/CLAUDE.md
+CONTRIBUTING.md: https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/CONTRIBUTING.md
+AGENTS.md: https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/AGENTS.md
+CLAUDE.md: https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/CLAUDE.md
 
 If you can see the cloned repo locally, also read those files directly from the repo. Then guide me step by step: verify my tools, install dependencies, initialize submodules, create a branch, make the smallest safe change for my issue, run the right checks, and prepare a PR. Do not skip failed checks; explain any blocked command with the exact command and error.
 ```

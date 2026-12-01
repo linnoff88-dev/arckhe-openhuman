@@ -87,7 +87,7 @@ fi
 # 4. Ensure stub env files exist (CI does this too).
 #
 # Local developers often symlink `.env` to a secrets directory outside the
-# repo (e.g. `../secrets/openhuman/.env`). Inside this container only
+# repo (e.g. `../secrets/arckhe-openhuman/.env`). Inside this container only
 # `/workspace` is bind-mounted, so that symlink target doesn't exist —
 # `[ -f .env ]` returns false on a broken symlink, and `touch .env` then
 # fails with "No such file or directory" because touch resolves through

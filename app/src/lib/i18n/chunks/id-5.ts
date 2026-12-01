@@ -286,9 +286,9 @@ const id5: TranslationMap = {
   'skills.create.name': 'Nama',
   'skills.create.namePlaceholder': 'mis. Jurnal Trading',
   'skills.create.scope': 'Cakupan',
-  'skills.create.scopeProjectHint': '/.openhuman/skills/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/skills/',
   'skills.create.scopeUserHint':
-    'Ditulis ke ~/.openhuman/skills/<slug>/SKILL.md — tersedia di semua workspace.',
+    'Ditulis ke ~/.arckhe-openhuman/skills/<slug>/SKILL.md — tersedia di semua workspace.',
   'skills.create.slugLabel': 'Label slug',
   'skills.create.subtitle': 'SKILL.md',
   'skills.create.tags': 'Tag',
@@ -686,7 +686,7 @@ const id5: TranslationMap = {
     'Hanya tautan `.md` langsung yang berfungsi. Untuk GitHub, tautan ke file (github.com/owner/repo/blob/.../SKILL.md) - akar pohon dan repo tidak diinstal.',
   'skills.install.errors.unsupportedUrlTitle': 'formulir URL tidak didukung',
   'skills.install.errors.writeFailedHint':
-    'Direktori keterampilan ruang kerja tidak dapat ditulis. Periksa izin sistem file untuk `<workspace>/.openhuman/skills/`.',
+    'Direktori keterampilan ruang kerja tidak dapat ditulis. Periksa izin sistem file untuk `<workspace>/.arckhe-openhuman/skills/`.',
   'skills.install.errors.writeFailedTitle': 'Tidak dapat menulis SKILL.md',
   'skills.install.fetchingPrefix': 'Mengambil',
   'skills.install.fetchingSuffix':

@@ -9,7 +9,7 @@ sandbox_mode = "none"
 # Loader enforces: a `chat` agent must NOT list any other `chat` agent
 # in `subagents` below — handoff goes to `reasoning` (e.g. planner) for
 # long-running deep work, or directly to `worker` specialists for the
-# fast path. See `AgentTier` in `src/openhuman/agent/harness/definition.rs`.
+# fast path. See `AgentTier` in `src/arckhe-openhuman/agent/harness/definition.rs`.
 agent_tier = "chat"
 omit_identity = true
 omit_memory_context = true
@@ -144,7 +144,7 @@ named = [
     # is dangerous, requires explicit user consent through
     # `ask_user_clarification`, and respects
     # `config.update.rpc_mutations_enabled`. Implementation re-uses
-    # `src/openhuman/update/` end-to-end — no parallel release logic.
+    # `src/arckhe-openhuman/update/` end-to-end — no parallel release logic.
     "update_check",
     "update_apply",
 ]

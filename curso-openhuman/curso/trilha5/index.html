@@ -57,7 +57,35 @@
     /* Dark mode - bordas e divisores mais suaves */
     .dark .border-dark-600 { border-color: #374151; }
     .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  </style>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 
@@ -196,7 +224,7 @@
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Unidades pequenas, com responsabilidade afiada, compostas por fronteiras explícitas. Domínio em <code class="text-teal-400">src/openhuman/&lt;dominio&gt;/</code>, transporte em <code class="text-teal-400">src/core/</code>.</p></div>
+              <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Unidades pequenas, com responsabilidade afiada, compostas por fronteiras explícitas. Domínio em <code class="text-teal-400">src/arckhe-openhuman/&lt;dominio&gt;/</code>, transporte em <code class="text-teal-400">src/core/</code>.</p></div>
               <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Código grande sem fronteiras vira lama. O OpenHuman é grande justamente porque cada domínio sabe seu lugar e nêo vaza.</p></div>
               <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Domínio dedicado, no parallel architectures, mod.rs leve, controllers no registry — nunca branches em <code>cli.rs</code>/<code>jsonrpc.rs</code>.</p></div>
             </div>
@@ -213,7 +241,7 @@
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
               <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Antes de escrever uma linha, ancore a feature em padrões existentes: domínios atuais, registry, naming <code class="text-teal-400">openhuman.&lt;ns&gt;_&lt;fn&gt;</code>.</p></div>
               <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Arquitetura paralela é a doença mais cara de curar. Se já existe um padrêo, use-o.</p></div>
-              <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Capability catalog (<code>src/openhuman/about_app/</code>), naming RPC, controller-only exposure, sem novos arquivos no root de <code>src/openhuman/</code>.</p></div>
+              <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Capability catalog (<code>src/arckhe-openhuman/about_app/</code>), naming RPC, controller-only exposure, sem novos arquivos no root de <code>src/arckhe-openhuman/</code>.</p></div>
             </div>
           </div>
         </div>
@@ -226,7 +254,7 @@
           </button>
           <div class="topic-explanation px-6 pb-4">
             <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Lógica de domínio em <code class="text-teal-400">src/openhuman/&lt;dominio&gt;/</code>, schemas + handlers no registry, unit tests até funcionar em isolamento.</p></div>
+              <div><span class="text-teal-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Lógica de domínio em <code class="text-teal-400">src/arckhe-openhuman/&lt;dominio&gt;/</code>, schemas + handlers no registry, unit tests até funcionar em isolamento.</p></div>
               <div><span class="text-teal-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Provar a lógica em Rust antes da UI evita debug cruzado: se quebra, você sabe que é a UI, nêo o core.</p></div>
               <div><span class="text-teal-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>ops.rs</code>, <code>store.rs</code>, <code>types.rs</code>, <code>schemas.rs</code>, <code>rpc.rs</code>; <code>RpcOutcome&lt;T&gt;</code> contract; mod.rs apenas exporta.</p></div>
             </div>

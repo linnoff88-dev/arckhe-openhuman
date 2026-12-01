@@ -252,7 +252,7 @@ e2e-test-support = []
 # Fix whisper-rs-sys CRT mismatch on Windows MSVC (LNK2038).
 # Upstream cmake build defaults to /MD but Rust uses /MT.
 # This fork adds config.static_crt(true) to the build script.
-# See: https://github.com/tinyhumansai/openhuman/issues/273
+# See: https://github.com/tinyhumansai/arckhe-openhuman/issues/273
 [patch.crates-io]
 whisper-rs-sys = { git = "https://github.com/tinyhumansai/whisper-rs-sys.git", branch = "main" }
 

@@ -354,7 +354,7 @@ gh workflow run E2E --repo senamakel/openhuman \
 gh run view <run-id> --repo senamakel/openhuman | grep -E '^(✓|X|\*|-) '
 
 # CI: per-shard pass/fail + lista de specs falhando
-gh api repos/senamakel/openhuman/actions/jobs/<job-id>/logs > /tmp/job.log
+gh api repos/senamakel/arckhe-openhuman/actions/jobs/<job-id>/logs > /tmp/job.log
 grep -c 'PASSED in linux' /tmp/job.log
 grep -c 'FAILED in linux' /tmp/job.log
 grep 'FAILED in linux' /tmp/job.log \

@@ -72,7 +72,7 @@ O webhook nunca alcança sua máquina cru. O backend é quem segura o token OAut
 
 ## O passo de triage
 
-Antes de qualquer açêo rodar, cada trigger passa pelo agente [`trigger_triage`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/agent/agents/trigger_triage). Seu único trabalho é decidir o que o resto do sistema deve fazer.
+Antes de qualquer açêo rodar, cada trigger passa pelo agente [`trigger_triage`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/agent/agents/trigger_triage). Seu único trabalho é decidir o que o resto do sistema deve fazer.
 
 Escolhe exatamente uma de quatro ações:
 
@@ -80,7 +80,7 @@ Escolhe exatamente uma de quatro ações:
 | --- | --- | --- |
 | **`drop`** | Nada. Trigger é silenciosamente logada e descartada. | Spam, duplicatas, ruído irrelevante. O default para coisas que você nêo liga. |
 | **`acknowledge`** | Uma curta memory note é persistida, nenhum agente roda. | Notificações passivas dignas de lembrar ("uma nova página foi criada no archive"). |
-| **`react`** | O agente [`trigger_reactor`](https://github.com/tinyhumansai/openhuman/tree/main/src/openhuman/agent/agents/trigger_reactor) roda com uma ou duas tool calls. | Um pequeno side effect single-step: armazenar uma entry de memória, postar um acknowledgement rápido, marcar uma thread como lida. |
+| **`react`** | O agente [`trigger_reactor`](https://github.com/tinyhumansai/arckhe-openhuman/tree/main/src/arckhe-openhuman/agent/agents/trigger_reactor) roda com uma ou duas tool calls. | Um pequeno side effect single-step: armazenar uma entry de memória, postar um acknowledgement rápido, marcar uma thread como lida. |
 | **`escalate`** | O agente **orchestrator** completo assume com capability de planejamento. | Qualquer coisa que precise de raciocínio, múltiplos passos ou múltiplas skills: rascunhar uma resposta, atualizar várias páginas Notion, decidir como triar uma issue de entrada. |
 
 O agente triage tem o mesmo contexto de memory e workspace que o resto do agente tem. Pode dizer se uma trigger é relevante para algo em que você está trabalhando, quem sêo as pessoas envolvidas e se é o tipo de coisa que você já pediu para o OpenHuman agir antes.
@@ -126,12 +126,12 @@ Triggers seguem a mesma fronteira que o resto do produto (veja [Privacy & Securi
 
 ## Pointers de implementaçêo (para developers)
 
-- Triage agent: `src/openhuman/agent/agents/trigger_triage/`
-- Reactor agent: `src/openhuman/agent/agents/trigger_reactor/`
-- Composio bus subscriber: `src/openhuman/composio/bus.rs` (`ComposioTriggerSubscriber`)
-- Trigger history persistence: `src/openhuman/composio/trigger_history.rs`
+- Triage agent: `src/arckhe-openhuman/agent/agents/trigger_triage/`
+- Reactor agent: `src/arckhe-openhuman/agent/agents/trigger_reactor/`
+- Composio bus subscriber: `src/arckhe-openhuman/composio/bus.rs` (`ComposioTriggerSubscriber`)
+- Trigger history persistence: `src/arckhe-openhuman/composio/trigger_history.rs`
 - Domain events: `DomainEvent::ComposioTriggerReceived`, `DomainEvent::TriggerEscalated` em `src/core/event_bus/events.rs`
-- Trigger settings RPC: `update_composio_trigger_settings` / `get_composio_trigger_settings` em `src/openhuman/config/`
+- Trigger settings RPC: `update_composio_trigger_settings` / `get_composio_trigger_settings` em `src/arckhe-openhuman/config/`
 
 ## Veja também
 

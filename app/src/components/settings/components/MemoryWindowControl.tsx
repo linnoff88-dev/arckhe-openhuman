@@ -18,7 +18,7 @@ interface PresetMeta {
 /**
  * Plain-language framing for each preset. The actual character budgets
  * live in the Rust core (`MemoryContextWindow::limits` in
- * `src/openhuman/config/schema/agent.rs`) — these strings only describe
+ * `src/arckhe-openhuman/config/schema/agent.rs`) — these strings only describe
  * the UX tradeoff so users can pick without doing math.
  */
 // NOTE: MEMORY_WINDOW_PRESET_META is now built inside the component using t() so labels/badges/hints

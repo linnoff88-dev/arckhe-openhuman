@@ -56,23 +56,23 @@ describe('rpcMethods catalog', () => {
   test('catalog canonical methods exist in core schema registry (drift guard)', () => {
     const schemaSources = [
       fs.readFileSync(
-        path.resolve(__dirname, '../../../../src/openhuman/config/schemas.rs'),
+        path.resolve(__dirname, '../../../../src/arckhe-openhuman/config/schemas.rs'),
         'utf8'
       ),
       fs.readFileSync(
-        path.resolve(__dirname, '../../../../src/openhuman/screen_intelligence/schemas.rs'),
+        path.resolve(__dirname, '../../../../src/arckhe-openhuman/screen_intelligence/schemas.rs'),
         'utf8'
       ),
       fs.readFileSync(
-        path.resolve(__dirname, '../../../../src/openhuman/inference/provider/schemas.rs'),
+        path.resolve(__dirname, '../../../../src/arckhe-openhuman/inference/provider/schemas.rs'),
         'utf8'
       ),
       fs.readFileSync(
-        path.resolve(__dirname, '../../../../src/openhuman/inference/schemas.rs'),
+        path.resolve(__dirname, '../../../../src/arckhe-openhuman/inference/schemas.rs'),
         'utf8'
       ),
       fs.readFileSync(
-        path.resolve(__dirname, '../../../../src/openhuman/embeddings/schemas.rs'),
+        path.resolve(__dirname, '../../../../src/arckhe-openhuman/embeddings/schemas.rs'),
         'utf8'
       ),
     ].join('\n');

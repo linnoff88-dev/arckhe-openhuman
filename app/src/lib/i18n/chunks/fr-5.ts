@@ -292,9 +292,9 @@ const fr5: TranslationMap = {
   'skills.create.name': 'Nom',
   'skills.create.namePlaceholder': 'ex. Journal de trading',
   'skills.create.scope': 'Portée',
-  'skills.create.scopeProjectHint': '/.openhuman/skills/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/skills/',
   'skills.create.scopeUserHint':
-    'Écrit dans ~/.openhuman/skills/<slug>/SKILL.md — disponible dans tous les espaces de travail.',
+    'Écrit dans ~/.arckhe-openhuman/skills/<slug>/SKILL.md — disponible dans tous les espaces de travail.',
   'skills.create.slugLabel': 'Libellé du slug',
   'skills.create.subtitle': 'SKILL.md',
   'skills.create.tags': 'Étiquettes',
@@ -702,7 +702,7 @@ const fr5: TranslationMap = {
     "Seuls les liens directs `.md` fonctionnent. Pour GitHub, créez un lien vers un fichier (github.com/owner/repo/blob/.../SKILL.md) - les racines de l'arborescence et du dépôt ne sont pas installées.",
   'skills.install.errors.unsupportedUrlTitle': 'Formulaire URL non pris en charge.',
   'skills.install.errors.writeFailedHint':
-    "Le répertoire des compétences de l'espace de travail n'était pas accessible en écriture. Vérifiez les autorisations du système de fichiers pour `<workspace>/.openhuman/skills/`.",
+    "Le répertoire des compétences de l'espace de travail n'était pas accessible en écriture. Vérifiez les autorisations du système de fichiers pour `<workspace>/.arckhe-openhuman/skills/`.",
   'skills.install.errors.writeFailedTitle': "Impossible d'écrire SKILL.md",
   'skills.install.fetchingPrefix': 'Récupération',
   'skills.install.fetchingSuffix':

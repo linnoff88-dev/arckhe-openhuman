@@ -14,22 +14,22 @@ Discovery, parsing, and per-turn injection of agentskills.io-style skills (a dir
 
 ## Calls into
 
-- `src/openhuman/config/` — workspace path resolution and trust-marker location.
-- `src/openhuman/agent/` — injection consumers in `agent/prompts/` and `agent/harness/session/turn.rs`.
-- `src/openhuman/workspace/` — workspace-relative skill paths.
+- `src/arckhe-openhuman/config/` — workspace path resolution and trust-marker location.
+- `src/arckhe-openhuman/agent/` — injection consumers in `agent/prompts/` and `agent/harness/session/turn.rs`.
+- `src/arckhe-openhuman/workspace/` — workspace-relative skill paths.
 - `src/core/event_bus/` — emits `DomainEvent::Skill(*)` on install / uninstall.
 
 ## Called by
 
-- `src/openhuman/tools/traits.rs` — `ToolResult` / `ToolContent` shape shared with the tool registry.
-- `src/openhuman/workspace/ops.rs` — workspace bootstrap touches the skill directory layout.
-- `src/openhuman/agent/agents/integrations_agent/prompt.rs` — integrations agent reads the skill catalog.
-- `src/openhuman/agent/harness/fork_context.rs` — fork context propagates injected skills.
-- `src/openhuman/agent/harness/session/turn.rs` — per-turn injection point.
-- `src/openhuman/agent/prompts/{mod,types}.rs` — render `## Available Skills` catalog section.
+- `src/arckhe-openhuman/tools/traits.rs` — `ToolResult` / `ToolContent` shape shared with the tool registry.
+- `src/arckhe-openhuman/workspace/ops.rs` — workspace bootstrap touches the skill directory layout.
+- `src/arckhe-openhuman/agent/agents/integrations_agent/prompt.rs` — integrations agent reads the skill catalog.
+- `src/arckhe-openhuman/agent/harness/fork_context.rs` — fork context propagates injected skills.
+- `src/arckhe-openhuman/agent/harness/session/turn.rs` — per-turn injection point.
+- `src/arckhe-openhuman/agent/prompts/{mod,types}.rs` — render `## Available Skills` catalog section.
 - `src/core/all.rs` — controller registry wiring.
 
 ## Tests
 
 - Unit: tests live alongside `ops.rs`, `inject.rs`, `schemas.rs`, and `types.rs` as `#[cfg(test)] mod tests` blocks (no separate `*_tests.rs` files in this domain).
-- Cross-cutting agent + skill behavior is covered indirectly by `src/openhuman/agent/harness/session/{turn,runtime}_tests.rs`.
+- Cross-cutting agent + skill behavior is covered indirectly by `src/arckhe-openhuman/agent/harness/session/{turn,runtime}_tests.rs`.

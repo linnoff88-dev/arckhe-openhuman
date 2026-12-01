@@ -13,7 +13,7 @@
  *     the CEF WebView accessibility tree (which exposes zero DOM to XCUITest).
  *   - Between scenarios, reset state in-app via `openhuman.config_reset_local_data`
  *     (mirrors the production "Clear app data + log out" flow) + mock admin reset.
- *     Then re-write `~/.openhuman/config.toml` so the mock URL persists across
+ *     Then re-write `~/.arckhe-openhuman/config.toml` so the mock URL persists across
  *     the reset and the next scenario starts pointing at the mock.
  *
  * What this covers (the "major user flows" set):

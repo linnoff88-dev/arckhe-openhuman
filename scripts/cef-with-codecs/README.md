@@ -5,7 +5,7 @@ dynamic (video) virtual backgrounds, embedded YouTube/Vimeo previews, and
 any HTML5 `<video>` source pulling H.264-in-MP4 fail with
 `MEDIA_ERR_SRC_NOT_SUPPORTED: PipelineStatus::DEMUXER_ERROR_NO_SUPPORTED_STREAMS:
 FFmpegDemuxer: no supported streams`. Empirical confirmation of the codec
-absence is in #1223 and in [`feedback_cef_runtime_gaps.md`](https://github.com/tinyhumansai/openhuman/issues/1223#issuecomment-4379209818)
+absence is in #1223 and in [`feedback_cef_runtime_gaps.md`](https://github.com/tinyhumansai/arckhe-openhuman/issues/1223#issuecomment-4379209818)
 gap #3.
 
 The Spotify CDN (`cef-builds.spotifycdn.com`) — which `download-cef` and

@@ -5,7 +5,7 @@ description: Desktop companion domain — loop de interaçêo estilo Clicky amar
 icon: robot
 ---
 
-# Desktop Companion (`src/openhuman/desktop_companion/`)
+# Desktop Companion (`src/arckhe-openhuman/desktop_companion/`)
 
 O desktop companion orquestra um loop de interaçêo estilo Clicky: ativaçêo de hotkey, captura de microfone, contexto de tela, raciocínio LLM, síntese de fala e pointing visual. Reusa blocos de construçêo existentes em vez de reimplementá-los.
 
@@ -13,17 +13,17 @@ O desktop companion orquestra um loop de interaçêo estilo Clicky: ativaçêo d
 
 | Módulo | O que fornece | Path |
 |--------|---------------|------|
-| **screen_intelligence** | Sessões de captura permission-gated, `capture_now()`, `VisionSummary`, `AppContextInfo` | `src/openhuman/screen_intelligence/` |
-| **voice** | Hotkey listener (push/tap), captura de áudio, cloud STT (Whisper), TTS (`reply_speech`) | `src/openhuman/voice/` |
-| **meet_agent** | Padrêo de orquestraçêo LLM (STT -> LLM -> TTS), packing WAV | `src/openhuman/meet_agent/` |
-| **overlay** | Superfície de UI flutuante, attention events, typewriter bubbles | `src/openhuman/overlay/` |
-| **provider_surfaces** | Fila de event de connected-app (`ingest_event`, `list_queue`) | `src/openhuman/provider_surfaces/` |
-| **accessibility** | Contexto de foreground app (`foreground_context()`) | `src/openhuman/accessibility/` |
+| **screen_intelligence** | Sessões de captura permission-gated, `capture_now()`, `VisionSummary`, `AppContextInfo` | `src/arckhe-openhuman/screen_intelligence/` |
+| **voice** | Hotkey listener (push/tap), captura de áudio, cloud STT (Whisper), TTS (`reply_speech`) | `src/arckhe-openhuman/voice/` |
+| **meet_agent** | Padrêo de orquestraçêo LLM (STT -> LLM -> TTS), packing WAV | `src/arckhe-openhuman/meet_agent/` |
+| **overlay** | Superfície de UI flutuante, attention events, typewriter bubbles | `src/arckhe-openhuman/overlay/` |
+| **provider_surfaces** | Fila de event de connected-app (`ingest_event`, `list_queue`) | `src/arckhe-openhuman/provider_surfaces/` |
+| **accessibility** | Contexto de foreground app (`foreground_context()`) | `src/arckhe-openhuman/accessibility/` |
 
 ## Layout do módulo
 
 ```text
-src/openhuman/desktop_companion/
+src/arckhe-openhuman/desktop_companion/
   mod.rs          — module exports (light)
   types.rs        — CompanionState enum, CompanionConfig, ConversationTurn, session param/result types
   session.rs      — singleton session lifecycle, state machine, TTL, conversation history

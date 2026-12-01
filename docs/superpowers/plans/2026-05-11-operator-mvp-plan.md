@@ -54,12 +54,12 @@ The fork should combine them by making OpenHuman the operator runtime and inbox 
 
 - Tauri desktop app and Rust sidecar runtime.
 - Controller registry in `src/core/all.rs`.
-- Domain layout under `src/openhuman/<domain>/`.
-- Composio controllers in `src/openhuman/composio/`.
+- Domain layout under `src/arckhe-openhuman/<domain>/`.
+- Composio controllers in `src/arckhe-openhuman/composio/`.
 - Frontend Composio API wrappers in `app/src/lib/composio/`.
 - Skills/runtime surfaces for app actions.
 - Memory store and memory tree ingestion/retrieval.
-- Capability catalog in `src/openhuman/about_app/`.
+- Capability catalog in `src/arckhe-openhuman/about_app/`.
 - Channels/controllers surface for external channels.
 - Voice, screen intelligence, provider surfaces, notifications, and subconscious/background work scaffolding.
 
@@ -82,7 +82,7 @@ The fork should combine them by making OpenHuman the operator runtime and inbox 
 Create a dedicated domain:
 
 ```text
-src/openhuman/operator/
+src/arckhe-openhuman/operator/
 |-- mod.rs
 |-- types.rs
 |-- store.rs
@@ -460,12 +460,12 @@ rg -n "GPL|MIT|license|License" README.md LICENSE* app src docs
 
 Files:
 
-- `src/openhuman/operator/types.rs`
-- `src/openhuman/operator/store.rs`
-- `src/openhuman/operator/schemas.rs`
-- `src/openhuman/operator/ops.rs`
-- `src/openhuman/operator/ops_tests.rs`
-- `src/openhuman/operator/mod.rs`
+- `src/arckhe-openhuman/operator/types.rs`
+- `src/arckhe-openhuman/operator/store.rs`
+- `src/arckhe-openhuman/operator/schemas.rs`
+- `src/arckhe-openhuman/operator/ops.rs`
+- `src/arckhe-openhuman/operator/ops_tests.rs`
+- `src/arckhe-openhuman/operator/mod.rs`
 - `src/core/all.rs`
 
 Tasks:
@@ -486,10 +486,10 @@ cargo check --manifest-path app/src-tauri/Cargo.toml
 
 Files:
 
-- `src/openhuman/operator/inbox_adapter.rs`
-- `src/openhuman/operator/preflight.rs`
-- `src/openhuman/operator/policy.rs`
-- `src/openhuman/operator/ops_tests.rs`
+- `src/arckhe-openhuman/operator/inbox_adapter.rs`
+- `src/arckhe-openhuman/operator/preflight.rs`
+- `src/arckhe-openhuman/operator/policy.rs`
+- `src/arckhe-openhuman/operator/ops_tests.rs`
 
 Tasks:
 
@@ -509,10 +509,10 @@ cargo test operator --manifest-path app/src-tauri/Cargo.toml
 
 Files:
 
-- `src/openhuman/operator/preflight.rs`
-- `src/openhuman/operator/evidence.rs`
-- `src/openhuman/operator/ops.rs`
-- `src/openhuman/operator/ops_tests.rs`
+- `src/arckhe-openhuman/operator/preflight.rs`
+- `src/arckhe-openhuman/operator/evidence.rs`
+- `src/arckhe-openhuman/operator/ops.rs`
+- `src/arckhe-openhuman/operator/ops_tests.rs`
 
 Tasks:
 
@@ -556,10 +556,10 @@ pnpm --cwd app test -- --run operator
 
 Files:
 
-- `src/openhuman/operator/connectors.rs`
-- `src/openhuman/operator/preflight.rs`
-- `src/openhuman/operator/evidence.rs`
-- `src/openhuman/composio/` only if narrow changes are required
+- `src/arckhe-openhuman/operator/connectors.rs`
+- `src/arckhe-openhuman/operator/preflight.rs`
+- `src/arckhe-openhuman/operator/evidence.rs`
+- `src/arckhe-openhuman/composio/` only if narrow changes are required
 
 Tasks:
 

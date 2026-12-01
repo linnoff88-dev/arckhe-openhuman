@@ -56,7 +56,7 @@ describe('<MemoryGraph />', () => {
     mocks.previewWorkspaceText.mockResolvedValue({
       path: 'memory_tree/content/wiki/summaries/topic-workspace-one/L2/summary-A.md',
       absolutePath:
-        '/Users/me/openhuman/memory_tree/content/wiki/summaries/topic-workspace-one/L2/summary-A.md',
+        '/Users/me/arckhe-openhuman/memory_tree/content/wiki/summaries/topic-workspace-one/L2/summary-A.md',
       contents: '# Summary\n\nWorkspace one notes',
       truncated: false,
       sizeBytes: 30,
@@ -211,7 +211,7 @@ describe('<MemoryGraph />', () => {
     mocks.previewWorkspaceText.mockResolvedValueOnce({
       path: 'memory_tree/content/wiki/summaries/topic-workspace-one/L2/summary-A.md',
       absolutePath:
-        '/Users/me/openhuman/memory_tree/content/wiki/summaries/topic-workspace-one/L2/summary-A.md',
+        '/Users/me/arckhe-openhuman/memory_tree/content/wiki/summaries/topic-workspace-one/L2/summary-A.md',
       contents: '# Summary',
       truncated: true,
       sizeBytes: 100_000,

@@ -76,7 +76,7 @@ interface RawSkillsReadResourceResult {
 /**
  * Parameters accepted by `openhuman.skills_create`.
  *
- * Matches the wire shape defined in `src/openhuman/skills/schemas.rs`
+ * Matches the wire shape defined in `src/arckhe-openhuman/skills/schemas.rs`
  * (`SkillsCreateParams`) — `allowedTools` is rekeyed to `allowed-tools` on
  * the JSON-RPC envelope per SKILL.md frontmatter convention (with
  * `allowed_tools` accepted as an alias by the Rust deserializer).
@@ -273,7 +273,7 @@ export const skillsApi = {
   /**
    * Remove an installed user-scope SKILL.md skill via `openhuman.skills_uninstall`.
    *
-   * Only user-scope installs (`~/.openhuman/skills/<name>/`) are supported.
+   * Only user-scope installs (`~/.arckhe-openhuman/skills/<name>/`) are supported.
    * Project-scope and legacy skills are read-only — trying to uninstall one
    * returns a backend error surfaced as a rejected promise. The Rust side
    * canonicalises paths and refuses names with separators / traversal

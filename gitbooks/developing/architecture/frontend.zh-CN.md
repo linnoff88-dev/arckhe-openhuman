@@ -56,8 +56,8 @@ OpenHuman 的桌面 UI 是一个 **React 19** 应用 (`app/src/`)，它：
 
 * 使用 **Redux Toolkit** 配合持久化来管理与会话相关的状态
 * 通过 **REST** (`apiClient`) 和 **Socket.io** (`socketService`) 连接后端
-* 通过 **`coreRpcClient`** / Tauri **`core_rpc_relay`** 调用 **Rust 核心**进程（JSON-RPC 方法实现在仓库根目录 `src/openhuman/` 中，通过 `core_server` 暴露）
-* 从捆绑的 `src/openhuman/agent/prompts`（仓库根目录）和打包时的 Tauri **`ai_get_config`** 加载 **AI 提示**
+* 通过 **`coreRpcClient`** / Tauri **`core_rpc_relay`** 调用 **Rust 核心**进程（JSON-RPC 方法实现在仓库根目录 `src/arckhe-openhuman/` 中，通过 `core_server` 暴露）
+* 从捆绑的 `src/arckhe-openhuman/agent/prompts`（仓库根目录）和打包时的 Tauri **`ai_get_config`** 加载 **AI 提示**
 * 在 `lib/mcp/` 下使用 **最小 MCP 风格**辅助层（传输、验证），而非大型的仓库内 Telegram MCP 工具包
 
 ### 入口点

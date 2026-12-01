@@ -23,7 +23,7 @@ OpenHuman é um desktop AI assistant com um **core em Rust** rodando in-process 
 
 ## 2. Mapa de Módulos
 
-### Core (`src/openhuman/`) — 66 domains
+### Core (`src/arckhe-openhuman/`) — 66 domains
 
 | Categoria | Domains |
 |---|---|
@@ -43,8 +43,8 @@ OpenHuman é um desktop AI assistant com um **core em Rust** rodando in-process 
 | `src/core/jsonrpc.rs` | JSON-RPC sobre HTTP, method dispatch |
 | `src/core/socketio.rs` | Socket.IO server, struct `WebChannelEvent` para streaming |
 | `src/core/auth.rs` | HTTP Basic Auth handler |
-| `src/openhuman/http_host/rpc.rs` | Endpoint JSON-RPC (funçêo `list()`) |
-| `src/openhuman/http_host/auth.rs` | Header `WWW-Authenticate`, `unauthorized_response()` |
+| `src/arckhe-openhuman/http_host/rpc.rs` | Endpoint JSON-RPC (funçêo `list()`) |
+| `src/arckhe-openhuman/http_host/auth.rs` | Header `WWW-Authenticate`, `unauthorized_response()` |
 
 ### Event Bus (`src/core/event_bus/`)
 
@@ -103,7 +103,7 @@ request_native_global(method, req)   → call e wait pela response
 ### Boundary 3: Skill Runtime (Removido)
 
 - Runtime QuickJS / `rquickjs` foi **removido** (PR #1061)
-- `src/openhuman/skills/` é agora metadata-only
+- `src/arckhe-openhuman/skills/` é agora metadata-only
 - Sem execuçêo dinâmica de código a partir de skill packages
 
 **Risco:** Significativamente reduzido vs. arquitetura prévia.
@@ -118,7 +118,7 @@ request_native_global(method, req)   → call e wait pela response
 
 ### Boundary 5: Arquivo de Config do MCP Server
 
-- O settings panel gera `~/.config/openhuman/mcp.json` para MCP clients externos
+- O settings panel gera `~/.config/arckhe-openhuman/mcp.json` para MCP clients externos
 - Config escrito via `settings.mcpServer.openConfigFile` / `writeFile`
 - Path exposto via `settings.mcpServer.configFilePath`
 
@@ -163,7 +163,7 @@ Settings frontend → core RPC (JSON-RPC sobre HTTP + Basic Auth)
 
 1. **Prompt injection a partir de mensagens de canal** — domain `prompt_injection` existe; precisa verificar se está aplicado a todos os paths inbound de canal e nêo só ao chat UI
 2. **Sanitization de output de MCP tool** — output de MCP tool externo flui para o agent context sem filtering óbvio
-3. **Permissões do diretório de config** — modelo de permissêo de `~/.config/openhuman/` e `mcp.json` nêo foi revisado
+3. **Permissões do diretório de config** — modelo de permissêo de `~/.config/arckhe-openhuman/` e `mcp.json` nêo foi revisado
 4. **Encryption de credential** — domain `encryption` usado para encryption at-rest; modelo de key management nêo está claro
 5. **CSP de WebView** — webviews embutidas (Telegram, Discord, etc.) carregadas sob CEF — precisa verificar headers CSP e restrições de iframe
 6. **`OPENHUMAN_CORE_TOKEN` no env do processo** — bearer token na env var; visível via `/proc/self/environ` no Linux ou inspeçêo de processo no macOS
@@ -182,7 +182,7 @@ Settings frontend → core RPC (JSON-RPC sobre HTTP + Basic Auth)
 
 - [ ] Auditar cobertura do domain `prompt_injection` — está aplicado a todos os paths inbound de canal?
 - [ ] Documentar key management do domain `encryption`
-- [ ] Checar permissões de arquivo em `~/.config/openhuman/`
+- [ ] Checar permissões de arquivo em `~/.config/arckhe-openhuman/`
 - [ ] Adicionar rate limiting ao endpoint HTTP JSON-RPC
 - [ ] Documentar expectativas de handling de output de MCP tool
 - [ ] Revisar lifetime e escopo de exposiçêo de `OPENHUMAN_CORE_TOKEN`

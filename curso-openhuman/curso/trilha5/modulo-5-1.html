@@ -43,7 +43,35 @@
     .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
     code { background: rgba(13,148,136,0.12); color: #2dd4bf; padding: 1px 6px; border-radius: 4px; font-size: 0.875em; }
     html:not(.dark) code { background: rgba(13,148,136,0.08); color: #0d9488; }
-  </style>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 
@@ -110,7 +138,7 @@
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
         OpenHuman nêo é um monolito grande — é um <strong class="text-teal-400">conjunto de domínios pequenos</strong>
-        que conversam por fronteiras explícitas. Domain logic vive em <code>src/openhuman/&lt;dominio&gt;/</code>,
+        que conversam por fronteiras explícitas. Domain logic vive em <code>src/arckhe-openhuman/&lt;dominio&gt;/</code>,
         transporte vive em <code>src/core/</code>, e ninguém invade ninguém.
       </p>
 
@@ -127,7 +155,7 @@
         <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
           <h4 class="font-bold text-emerald-400 mb-4">✓ Faz</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Novo domínio em <code>src/openhuman/&lt;dom&gt;/mod.rs</code> + irmêos</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Novo domínio em <code>src/arckhe-openhuman/&lt;dom&gt;/mod.rs</code> + irmêos</span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Controller no registry, schemas em <code>schemas.rs</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>mod.rs só exporta; lógica em <code>ops.rs</code>/<code>store.rs</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Arquivos ≤500 linhas; quebra quando crescer</span></li>
@@ -136,7 +164,7 @@
         <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
           <h4 class="font-bold text-red-400 mb-4">✗ Nêo faz</h4>
           <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Novo <code>*.rs</code> standalone no root de <code>src/openhuman/</code></span></li>
+            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Novo <code>*.rs</code> standalone no root de <code>src/arckhe-openhuman/</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Branches por domínio em <code>src/core/cli.rs</code> ou <code>jsonrpc.rs</code></span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Lógica pesada em <code>src/core/</code> (é só transporte)</span></li>
             <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Arquitetura paralela porque "fica mais fácil"</span></li>
@@ -177,7 +205,7 @@
           <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
             <h4 class="font-semibold text-white mb-2">Implementar em Rust</h4>
             <p class="text-sm text-neutral-400 mb-3">Domínio + schemas + unit tests</p>
-            <p class="text-neutral-300 text-sm">Lógica em <code>src/openhuman/&lt;dom&gt;/</code>, schemas registrados, unit tests passando em isolamento antes de continuar.</p>
+            <p class="text-neutral-300 text-sm">Lógica em <code>src/arckhe-openhuman/&lt;dom&gt;/</code>, schemas registrados, unit tests passando em isolamento antes de continuar.</p>
           </div>
         </div>
         <div class="flex items-start space-x-4">
@@ -234,7 +262,7 @@
       </p>
 
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto">
-<pre class="text-neutral-300">src/openhuman/<span class="text-teal-400">cron</span>/
+<pre class="text-neutral-300">src/arckhe-openhuman/<span class="text-teal-400">cron</span>/
 ├── mod.rs          <span class="text-neutral-500">// só exporta — `mod schemas; mod ops; ...`</span>
 ├── types.rs        <span class="text-neutral-500">// structs/enums do domínio</span>
 ├── store.rs        <span class="text-neutral-500">// persistência</span>
@@ -377,7 +405,7 @@ $ pnpm debug rust json_rpc_e2e
       <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">📚</span> Onde mexer</h3>
         <ul class="space-y-2 text-neutral-300 text-sm">
-          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><code>src/openhuman/about_app/</code> — capability catalog</span></li>
+          <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><code>src/arckhe-openhuman/about_app/</code> — capability catalog</span></li>
           <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><code>AGENTS.md</code> — quando regras/contratos mudam</span></li>
           <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span><code>gitbooks/developing/architecture*.md</code> — narrativa estrutural</span></li>
           <li class="flex items-start space-x-2"><span class="text-teal-400 mt-1">•</span><span>rustdoc dos módulos que ganharam comportamento novo</span></li>

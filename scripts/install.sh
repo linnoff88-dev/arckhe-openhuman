@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # OpenHuman Installer (macOS/Linux)
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.sh | bash
 
 set -euo pipefail
 
@@ -55,7 +55,7 @@ Options:
   --verbose         Enable verbose output
 
 Examples:
-  curl -fsSL https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.sh | bash
   curl -fsSL ... | bash -s -- --dry-run
 EOF
 }
@@ -125,7 +125,7 @@ case "${OS_RAW}" in
   Linux) OS="linux" ;;
   CYGWIN*|MINGW*|MSYS*)
     log_err "Windows detected. Use PowerShell installer:"
-    echo "  irm https://raw.githubusercontent.com/tinyhumansai/openhuman/main/scripts/install.ps1 | iex"
+    echo "  irm https://raw.githubusercontent.com/tinyhumansai/arckhe-openhuman/main/scripts/install.ps1 | iex"
     exit 1
     ;;
   *)

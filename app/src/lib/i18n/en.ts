@@ -3156,9 +3156,9 @@ const en: TranslationMap = {
   'skills.create.name': 'Name',
   'skills.create.namePlaceholder': 'e.g. Trade Journal',
   'skills.create.scope': 'Scope',
-  'skills.create.scopeProjectHint': '/.openhuman/skills/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/skills/',
   'skills.create.scopeUserHint':
-    'Written to ~/.openhuman/skills/<slug>/SKILL.md — available across all workspaces.',
+    'Written to ~/.arckhe-openhuman/skills/<slug>/SKILL.md — available across all workspaces.',
   'skills.create.slugLabel': 'Slug',
   'skills.create.subtitle': 'SKILL.md',
   'skills.create.tags': 'Tags',
@@ -3197,7 +3197,7 @@ const en: TranslationMap = {
     'Only direct `.md` links work. For GitHub, link to a file (github.com/owner/repo/blob/.../SKILL.md) - tree and repo roots are not installed.',
   'skills.install.errors.unsupportedUrlTitle': 'URL form not supported',
   'skills.install.errors.writeFailedHint':
-    'The workspace skills directory was not writable. Check filesystem permissions for `<workspace>/.openhuman/skills/`.',
+    'The workspace skills directory was not writable. Check filesystem permissions for `<workspace>/.arckhe-openhuman/skills/`.',
   'skills.install.errors.writeFailedTitle': 'Could not write SKILL.md',
   'skills.install.fetchLog': 'Fetch log',
   'skills.install.fetchingPrefix': 'Fetching',

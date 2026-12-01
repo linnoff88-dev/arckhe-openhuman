@@ -257,7 +257,7 @@ describe('Voice mode — offline STT contract (voice_status RPC)', () => {
   // cloud has not yet been built. The config field `local_ai.stt_provider`
   // selects the provider but does not gate cloud fallback when local fails.
   //
-  // Filed as product gap: src/openhuman/voice/ops.rs currently has no
+  // Filed as product gap: src/arckhe-openhuman/voice/ops.rs currently has no
   // offline-only enforcement path. When implemented, the new RPC behaviour
   // should be tested here and the skip removed.
   it.skip('5.3 — offline mode enabled + local assets missing → explicit "missing local STT" error, no cloud fallback', async () => {

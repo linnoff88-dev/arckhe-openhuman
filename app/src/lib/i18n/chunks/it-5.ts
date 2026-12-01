@@ -290,9 +290,9 @@ const it5: TranslationMap = {
   'skills.create.name': 'Nome',
   'skills.create.namePlaceholder': 'es. Trade Journal',
   'skills.create.scope': 'Ambito',
-  'skills.create.scopeProjectHint': '/.openhuman/skills/',
+  'skills.create.scopeProjectHint': '/.arckhe-openhuman/skills/',
   'skills.create.scopeUserHint':
-    'Scritto in ~/.openhuman/skills/<slug>/SKILL.md — disponibile in tutti i workspace.',
+    'Scritto in ~/.arckhe-openhuman/skills/<slug>/SKILL.md — disponibile in tutti i workspace.',
   'skills.create.slugLabel': 'Etichetta slug',
   'skills.create.subtitle': 'SKILL.md',
   'skills.create.tags': 'Tag',
@@ -698,7 +698,7 @@ const it5: TranslationMap = {
     "Funzionano solo i collegamenti diretti `.md`. Per GitHub, collegamento a un file (github.com/owner/repo/blob/.../SKILL.md): l'albero e le radici del repository non sono installati.",
   'skills.install.errors.unsupportedUrlTitle': 'URL modulo non supportato',
   'skills.install.errors.writeFailedHint':
-    "La directory delle competenze dell'area di lavoro non era scrivibile. Controlla i permessi del filesystem per `<workspace>/.openhuman/skills/`.",
+    "La directory delle competenze dell'area di lavoro non era scrivibile. Controlla i permessi del filesystem per `<workspace>/.arckhe-openhuman/skills/`.",
   'skills.install.errors.writeFailedTitle': 'Impossibile scrivere SKILL.md',
   'skills.install.fetchingPrefix': 'Recupero di',
   'skills.install.fetchingSuffix': 'ciò può richiedere fino al timeout configurato.',

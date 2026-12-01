@@ -30,7 +30,7 @@ Ações de escrita suportadas:
 
 ## Arquitetura
 
-Implementaçêo vive em `src/openhuman/tools/impl/network/polymarket.rs` com módulos helper:
+Implementaçêo vive em `src/arckhe-openhuman/tools/impl/network/polymarket.rs` com módulos helper:
 
 - `clob_auth.rs`: derivaçêo de credencial L1 + headers HMAC L2
 - `polymarket_orders.rs`: assinatura de typed-data EIP-712 de order
@@ -118,7 +118,7 @@ Se allowance é insuficiente, approval deve ser executado separadamente (wallet 
 
 ## Estratégia de Teste
 
-Testes unitários ficam em `src/openhuman/tools/impl/network/polymarket_tests.rs` mais testes de módulo helper.
+Testes unitários ficam em `src/arckhe-openhuman/tools/impl/network/polymarket_tests.rs` mais testes de módulo helper.
 
 - Testes de read-path e retry behavior existentes permanecem cobertos.
 - Cobertura adicionada para ações de read autenticadas, write approval gating e Polygon allowance reads.

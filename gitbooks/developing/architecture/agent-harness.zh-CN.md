@@ -150,7 +150,7 @@ OpenHuman 是**多智能体**的。与用户聊天的智能体是 **Orchestrator
 | `morning_briefing` | 由 cron 运行的精选每日摘要。 |
 | `welcome` / `help` | Onboarding 流程。 |
 
-自定义原型作为 TOML 文件发布在 `$OPENHUMAN_WORKSPACE/agents/*.toml`（或 `~/.openhuman/agents/*.toml` 用于用户全局专家）。自定义定义在 id 冲突时覆盖内置定义。
+自定义原型作为 TOML 文件发布在 `$OPENHUMAN_WORKSPACE/agents/*.toml`（或 `~/.arckhe-openhuman/agents/*.toml` 用于用户全局专家）。自定义定义在 id 冲突时覆盖内置定义。
 
 ### 运行子智能体
 
@@ -196,7 +196,7 @@ Chat        (快速，UX 聚焦 —— 例如 orchestrator 使用 `chat` 提示)
 
 **强制执行。** 两层：
 
-1. **加载时（静态）。** [`agents::loader::validate_tier_hierarchy`](../../../src/openhuman/agent/agents/loader.rs) 在合并的注册表（内置 + workspace TOML）上运行，并拒绝启动列出同级或 worker-with-subagents 条目的注册表。内置原型在编译测试时检查；用户发布的 TOML 在 workspace 加载时检查。
+1. **加载时（静态）。** [`agents::loader::validate_tier_hierarchy`](../../../src/arckhe-openhuman/agent/agents/loader.rs) 在合并的注册表（内置 + workspace TOML）上运行，并拒绝启动列出同级或 worker-with-subagents 条目的注册表。内置原型在编译测试时检查；用户发布的 TOML 在 workspace 加载时检查。
 2. **运行时深度门禁（动态）。** 独立于 tier，子智能体 runner 通过 task-local 计数器将总生成链深度限制为 `MAX_SPAWN_DEPTH = 3`，该计数器在 `run_subagent` 之间递增，作为 `SpawnDepthExceeded` 智能体错误展示。这使得一个删除了 tier 注释的用户发布 TOML 仍然无法递归超过三跳。
 
 > **状态：** 加载时 tier 检查、`agent_tier` 字段和运行时深度计数器 task-local 已上线。深度由静态加载器契约和运行时 `MAX_SPAWN_DEPTH = 3` 守卫共同限制。
@@ -283,7 +283,7 @@ harness 使用 task-local `ParentExecutionContext` 将父状态线程化到子�
 
 ## 代码中该看哪里
 
-harness 完全位于 `src/openhuman/agent/` 下。该目录中的 README 枚举了公共表面；负载最重的文件是：
+harness 完全位于 `src/arckhe-openhuman/agent/` 下。该目录中的 README 枚举了公共表面；负载最重的文件是：
 
 | 文件 / 目录 | 里面有什么 |
 | ----------------------------- | ----------------------------------------------------------------- |
