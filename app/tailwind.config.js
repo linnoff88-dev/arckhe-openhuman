@@ -90,7 +90,7 @@ module.exports = {
           100: '#FEF3C7',
           200: '#FDE68A',
           300: '#FCD34D',
-          400: '#FBBF24',
+          400: '#AA85B1',
           500: '#E8A728',   // Alert Orange (Figma)
           600: '#D97706',
           700: '#B45309',
