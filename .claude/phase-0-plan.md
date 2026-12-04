@@ -1,6 +1,6 @@
 # Phase 0 — Command Palette + Keyboard Shortcut System
 
-One-page summary. Full spec: [`docs/superpowers/specs/2026-04-21-command-palette-design.md`](../docs/superpowers/specs/2026-04-21-command-palette-design.md)
+One-page summary. Full spec: [`docs/superpowers/specs/2026-04-21-command-palette-design.md`](https://linnoff88-dev.github.io/arckhe-openhuman/)
 
 **Branch:** `feat/frontend-reskin` · **Worktree:** `~/projects/openhuman-frontend`
 

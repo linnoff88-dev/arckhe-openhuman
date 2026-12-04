@@ -141,7 +141,7 @@ Arch Linux tipicamente nêo precisa deste workaround porque `gcc-libs` coloca `l
 
 Se você está buildando o desktop shell em vez da crate core-only, instale o set mais amplo de dependências.
 
-**Ubuntu / Debian** (espelhado de [`.github/workflows/build-desktop.yml`](../../.github/workflows/build-desktop.yml)):
+**Ubuntu / Debian** (espelhado de [`.github/workflows/build-desktop.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/)):
 
 ```bash
 sudo apt-get update

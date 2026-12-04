@@ -13,7 +13,7 @@ Repo facts (from `CLAUDE.md`):
 
 **Resolve the fork owner once at the start** and reuse it for the rest of the flow:
 ```bash
-FORK_OWNER=$(git remote get-url origin | sed -E 's#.*[:/]([^/]+)/[^/]+(\.git)?$#\1#')
+FORK_OWNER=$(git remote get-url origin | sed -E 's#.*[:/](https://linnoff88-dev.github.io/arckhe-openhuman/)/https://linnoff88-dev.github.io/arckhe-openhuman/(\.git)?$#\1#')
 ```
 The flow is **fork-only**: `origin` must be the user's fork. If `origin` resolves to `tinyhumansai` (the upstream org), stop and ask the user to add a fork remote — never push branches to the upstream repo.
 

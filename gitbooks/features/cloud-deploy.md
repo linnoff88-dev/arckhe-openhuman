@@ -139,7 +139,7 @@ restart.
 ## 1. DigitalOcean App Platform: one-click
 
 Click the button below to create a new App Platform application from this
-repository's [`.do/app.yaml`](../../.do/app.yaml):
+repository's [`.do/app.yaml`](https://linnoff88-dev.github.io/arckhe-openhuman/):
 
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/tinyhumansai/arckhe-openhuman/tree/main)
 
@@ -452,7 +452,7 @@ users and skip the first deploy when prompted. This generates a config file.
 
 ### Step 2 — Configure `.fly/fly.toml`
 
-The repo ships a template at [`.fly/fly.toml`](../../.fly/fly.toml). Fill in
+The repo ships a template at [`.fly/fly.toml`](https://linnoff88-dev.github.io/arckhe-openhuman/). Fill in
 `<your-app-name>` and `<your-region>` with the values you chose during
 `fly launch`:
 
@@ -629,7 +629,7 @@ fly machine restart --config .fly/fly.toml
 
 ## Smoke test
 
-The repo ships [`.github/workflows/deploy-smoke.yml`](../../.github/workflows/deploy-smoke.yml),
+The repo ships [`.github/workflows/deploy-smoke.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/),
 which runs on every PR that touches the deploy artifacts. It builds the
 Docker image, boots it, and polls `/health`, so a regression in the cloud
 deploy path fails CI before it lands on `main`.

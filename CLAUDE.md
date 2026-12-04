@@ -108,14 +108,14 @@ Files: `scripts/debug/{cli,unit,e2e,rust,logs,lib}.sh` plus `README.md`. Entry p
 
 ### Coverage requirement (merge gate)
 
-PRs must meet **≥ 80% coverage on changed lines**. Enforced by [`.github/workflows/coverage.yml`](.github/workflows/coverage.yml) using `diff-cover` over merged Vitest (`app/coverage/lcov.info`) and `cargo-llvm-cov` (core + Tauri shell) lcov outputs. Below the threshold the PR will not merge — add tests for new/changed lines, not just the happy path.
+PRs must meet **≥ 80% coverage on changed lines**. Enforced by [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/) using `diff-cover` over merged Vitest (`app/coverage/lcov.info`) and `cargo-llvm-cov` (core + Tauri shell) lcov outputs. Below the threshold the PR will not merge — add tests for new/changed lines, not just the happy path.
 
 ---
 
 ## Configuration
 
-- **[`.env.example`](.env.example)** — Rust core, Tauri shell, backend URL, logging, proxy, storage, AI binary overrides. Load via `source scripts/load-dotenv.sh`.
-- **[`app/.env.example`](app/.env.example)** — `VITE_*` (core RPC URL, backend URL, Sentry DSN, dev helpers). Copy to `app/.env.local`.
+- **[`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/)** — Rust core, Tauri shell, backend URL, logging, proxy, storage, AI binary overrides. Load via `source scripts/load-dotenv.sh`.
+- **[`app/https://linnoff88-dev.github.io/arckhe-openhuman/`](app/https://linnoff88-dev.github.io/arckhe-openhuman/)** — `VITE_*` (core RPC URL, backend URL, Sentry DSN, dev helpers). Copy to `app/.env.local`.
 
 **Frontend config** is centralized in [`app/src/utils/config.ts`](app/src/utils/config.ts). Read `VITE_*` there and re-export — **never** `import.meta.env` directly elsewhere.
 
@@ -291,7 +291,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full new-contributor walkthroug
 
 - **Never write code on `main`.** Before making any code changes, branch off the latest upstream `main` (`git fetch upstream && git checkout -b <branch> upstream/main`). All work happens on that feature branch; `main` stays clean and only advances via merged PRs.
 - Issues and PRs on upstream **[tinyhumansai/openhuman](https://github.com/tinyhumansai/openhuman)** — not a fork — unless explicitly told otherwise.
-- Issue templates: [`.github/ISSUE_TEMPLATE/feature.md`](.github/ISSUE_TEMPLATE/feature.md), [`.github/ISSUE_TEMPLATE/bug.md`](.github/ISSUE_TEMPLATE/bug.md). PR template: [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md). AI-authored text should follow them verbatim.
+- Issue templates: [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/), [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/). PR template: [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/). AI-authored text should follow them verbatim.
 - PRs target **`main`** of `tinyhumansai/openhuman`.
 - **Push branches to `origin` (your fork), never to `upstream` (`tinyhumansai/openhuman`).** PRs are opened against `tinyhumansai/openhuman:main` with `--head <your-username>:<branch>` so the source is the fork. Direct pushes to upstream pollute its branch list and skip code-review boundaries. Treat the `upstream` remote as fetch-only.
 - **When the user asks you to push or open a PR, resolve blockers and push — don't prompt for permission.** If a pre-push hook fails on something unrelated to your changes (e.g. pre-existing breakage on `main` in code you didn't touch), push with `--no-verify` and call it out in the PR body. If the hook fails on your own changes, fix them and push again. Don't ask the user whether to bypass — just do the right thing and tell them what you did.

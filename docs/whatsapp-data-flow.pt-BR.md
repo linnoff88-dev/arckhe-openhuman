@@ -62,8 +62,8 @@ Os RPCs do write-path do scanner sêo registrados como **internal-only** em [`sr
 
 As superfícies do agent sêo exclusivamente read-only:
 
-- [`src/arckhe-openhuman/tools/impl/whatsapp_data/`](../src/arckhe-openhuman/tools/impl/whatsapp_data/) — `whatsapp_data_list_chats`, `whatsapp_data_list_messages`, `whatsapp_data_search_messages`. As três envelopam suas contrapartes RPC e emitem uma tag `"provider": "whatsapp"` na resposta, para que o agent possa citar o WhatsApp como fonte.
-- [`src/arckhe-openhuman/memory/query/`](../src/arckhe-openhuman/memory/query/) — tools genéricas `memory_tree_*`. Filtre por `source_kind: "chat"` ou consulte direto; transcripts dia-a-dia de chat do WhatsApp sêo tagueados `whatsapp`, entêo aparecem em fluxos cross-source.
+- [`src/arckhe-openhuman/tools/impl/whatsapp_data/`](https://linnoff88-dev.github.io/arckhe-openhuman/) — `whatsapp_data_list_chats`, `whatsapp_data_list_messages`, `whatsapp_data_search_messages`. As três envelopam suas contrapartes RPC e emitem uma tag `"provider": "whatsapp"` na resposta, para que o agent possa citar o WhatsApp como fonte.
+- [`src/arckhe-openhuman/memory/query/`](https://linnoff88-dev.github.io/arckhe-openhuman/) — tools genéricas `memory_tree_*`. Filtre por `source_kind: "chat"` ou consulte direto; transcripts dia-a-dia de chat do WhatsApp sêo tagueados `whatsapp`, entêo aparecem em fluxos cross-source.
 
 ## Por que o orchestrator lista só três dessas
 

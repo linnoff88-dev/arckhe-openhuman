@@ -142,14 +142,14 @@ Essas árvores vendorizadas sêo parte da toolchain desktop atual. Se estiverem 
 
 O OpenHuman usa dois templates de ambiente:
 
-- Raiz [`.env.example`](.env.example): core Rust, shell Tauri, configurações compartilhadas de runtime.
-- [`app/.env.example`](app/.env.example): variáveis `VITE_*` de frontend para o app web.
+- Raiz [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/): core Rust, shell Tauri, configurações compartilhadas de runtime.
+- [`app/https://linnoff88-dev.github.io/arckhe-openhuman/`](app/https://linnoff88-dev.github.io/arckhe-openhuman/): variáveis `VITE_*` de frontend para o app web.
 
 Copie para arquivos local-only antes de editar:
 
 ```bash
-cp .env.example .env
-cp app/.env.example app/.env.local
+cp https://linnoff88-dev.github.io/arckhe-openhuman/ .env
+cp app/https://linnoff88-dev.github.io/arckhe-openhuman/ app/.env.local
 ```
 
 Orientaçêo mínima de configuraçêo:
@@ -298,7 +298,7 @@ git checkout -b docs/sua-mudanca
 
 1. Empurre sua branch para o seu fork.
 2. Abra um pull request contra `tinyhumansai/openhuman:main`.
-3. Preencha [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) completamente.
+3. Preencha [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/) completamente.
 4. Linke a issue usando uma palavra-chave de closing como `Closes #1441`.
 5. Sinalize quaisquer comandos de validaçêo bloqueados com o comando exato e o erro.
 

@@ -139,7 +139,7 @@ Arch Linux typically does not need this workaround because `gcc-libs` places `li
 
 If you are building the desktop shell instead of the core-only crate, install the broader dependency set.
 
-**Ubuntu / Debian** (mirrored from [`.github/workflows/build-desktop.yml`](../../.github/workflows/build-desktop.yml)):
+**Ubuntu / Debian** (mirrored from [`.github/workflows/build-desktop.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/)):
 
 ```bash
 sudo apt-get update

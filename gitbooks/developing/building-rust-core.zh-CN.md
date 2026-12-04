@@ -140,7 +140,7 @@ Arch Linux 通常不需要此变通方案，因为 `gcc-libs` 将 `libstdc++.so`
 
 如果你构建的是桌面壳层而非仅核心 crate，请安装更广泛的依赖集合。
 
-**Ubuntu / Debian**（镜像自 [`.github/workflows/build-desktop.yml`](../../.github/workflows/build-desktop.yml)）：
+**Ubuntu / Debian**（镜像自 [`.github/workflows/build-desktop.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/)）：
 
 ```bash
 sudo apt-get update

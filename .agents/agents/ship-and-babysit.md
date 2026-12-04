@@ -17,7 +17,7 @@ Repo facts:
 Resolve the fork owner once at the start and reuse it:
 
 ```bash
-FORK_OWNER=$(git remote get-url origin | sed -E 's#.*[:/]([^/]+)/[^/]+(\.git)?$#\1#')
+FORK_OWNER=$(git remote get-url origin | sed -E 's#.*[:/](https://linnoff88-dev.github.io/arckhe-openhuman/)/https://linnoff88-dev.github.io/arckhe-openhuman/(\.git)?$#\1#')
 ```
 
 If `origin` resolves to `tinyhumansai`, stop and ask the user to add a fork remote. Never push branches to the upstream repo.

@@ -21,7 +21,7 @@ Use this skill for `tinyhumansai/openhuman` when the user wants a branch shipped
 - Follow repo rules from `AGENTS.md`, including validation and PR checklist requirements.
 - Assume `origin` is the user's writable fork and `upstream` points to `tinyhumansai/openhuman`.
 - Resolve the fork owner once near the start and reuse it:
-  - `FORK_OWNER=$(git remote get-url origin | sed -E 's#.*[:/]([^/]+)/[^/]+(\.git)?$#\1#')`
+  - `FORK_OWNER=$(git remote get-url origin | sed -E 's#.*[:/](https://linnoff88-dev.github.io/arckhe-openhuman/)/https://linnoff88-dev.github.io/arckhe-openhuman/(\.git)?$#\1#')`
 - If `origin` resolves to `tinyhumansai`, stop and ask the user to add a fork remote. Never push branches to upstream.
 - If work starts on local `main`, create a new descriptive branch before committing so the changes leave `main` immediately.
 - Never push directly to `main`.

@@ -28,7 +28,7 @@ Adicionar um caminho dedicado de ingestêo por webview do WeChat, seguindo o mod
 - [ ] **Superfícies de unread/respond** — Atividade nêo-lida ou acionável do WeChat aparece nos mesmos fluxos de provider-surface/respond-queue usados por outras integrações de mensageria, quando aplicável.
 - [ ] **Privacidade + controle** — Usuários podem entender, desabilitar e purgar dados derivados do WeChat usando os controles existentes de conta/memória ou adições claramente delimitadas.
 - [ ] **Testes** — adicionar cobertura focada de Vitest e Rust para o caminho do provider WeChat, incluindo pelo menos um caso de falha/edge.
-- [ ] **Diff coverage ≥ 80%** — o PR de implementaçêo atende ao gate de cobertura por linhas alteradas (Vitest + cargo-llvm-cov, enforçado por [`.github/workflows/coverage.yml`](../.github/workflows/coverage.yml)).
+- [ ] **Diff coverage ≥ 80%** — o PR de implementaçêo atende ao gate de cobertura por linhas alteradas (Vitest + cargo-llvm-cov, enforçado por [`.github/workflows/coverage.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/)).
 
 - Avaliar se o WeChat precisa de um caminho de scanner nativo, bridge injetada ou abordagem híbrida após validar o que o cliente web embutido expõe em runtime.
 

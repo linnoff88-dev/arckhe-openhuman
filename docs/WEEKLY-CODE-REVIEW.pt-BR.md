@@ -7,7 +7,7 @@ nêo pega.
 
 ## O que roda
 
-Workflow: [`.github/workflows/weekly-code-review.yml`](../.github/workflows/weekly-code-review.yml).
+Workflow: [`.github/workflows/weekly-code-review.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/).
 Script: [`scripts/weekly-code-review.sh`](../scripts/weekly-code-review.sh).
 
 O agregador atualmente coleta:

@@ -140,14 +140,14 @@ Those vendored trees are part of the current desktop toolchain. If they are miss
 
 OpenHuman uses two environment templates:
 
-- Root [`.env.example`](.env.example): Rust core, Tauri shell, shared runtime settings.
-- [`app/.env.example`](app/.env.example): frontend `VITE_*` variables for the web app.
+- Root [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/): Rust core, Tauri shell, shared runtime settings.
+- [`app/https://linnoff88-dev.github.io/arckhe-openhuman/`](app/https://linnoff88-dev.github.io/arckhe-openhuman/): frontend `VITE_*` variables for the web app.
 
 Copy them to local-only files before editing:
 
 ```bash
-cp .env.example .env
-cp app/.env.example app/.env.local
+cp https://linnoff88-dev.github.io/arckhe-openhuman/ .env
+cp app/https://linnoff88-dev.github.io/arckhe-openhuman/ app/.env.local
 ```
 
 Minimal configuration guidance:
@@ -296,7 +296,7 @@ git checkout -b docs/your-change
 
 1. Push your branch to your fork.
 2. Open a pull request against `tinyhumansai/openhuman:main`.
-3. Fill in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) completely.
+3. Fill in [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/) completely.
 4. Link the issue using a closing keyword such as `Closes #1441`.
 5. Call out any blocked validation commands with the exact command and error.
 

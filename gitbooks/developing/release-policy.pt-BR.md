@@ -47,10 +47,10 @@ Dois workflows first-class do GitHub Actions, um por ambiente. Escolha por inten
 
 | Workflow                                                | Branch    | Bumps   | Tags pushed                | Concurrency group       | Use quando                                                              |
 | ------------------------------------------------------- | --------- | ------- | -------------------------- | ----------------------- | ----------------------------------------------------------------------- |
-| [`release-staging.yml`](../../.github/workflows/release-staging.yml) | `main`    | só `patch` | `v<version>-staging`        | `release-staging`       | Cortando um build de staging para QA. Roda frequente; semver estreito. |
-| [`release-production.yml`](../../.github/workflows/release-production.yml) | `main`    | `patch` / `minor` / `major` (só em `main_head`) | `v<version>`                | `release-production`    | Promovendo uma tag de staging validada, ou hotfixando do HEAD do `main`. |
+| [`release-staging.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/) | `main`    | só `patch` | `v<version>-staging`        | `release-staging`       | Cortando um build de staging para QA. Roda frequente; semver estreito. |
+| [`release-production.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/) | `main`    | `patch` / `minor` / `major` (só em `main_head`) | `v<version>`                | `release-production`    | Promovendo uma tag de staging validada, ou hotfixando do HEAD do `main`. |
 
-O pipeline matrix de build / sign / Sentry-DIF / artifact-upload usado por ambos os fluxos vive em [`.github/workflows/build-desktop.yml`](../../.github/workflows/build-desktop.yml) como workflow reutilizável `workflow_call`. Os dois workflows top-level acima sêo donos de ref resolution, version bumping, tagging e publish/cleanup; o build em si é compartilhado.
+O pipeline matrix de build / sign / Sentry-DIF / artifact-upload usado por ambos os fluxos vive em [`.github/workflows/build-desktop.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/) como workflow reutilizável `workflow_call`. Os dois workflows top-level acima sêo donos de ref resolution, version bumping, tagging e publish/cleanup; o build em si é compartilhado.
 
 ### Cortando um build de staging
 

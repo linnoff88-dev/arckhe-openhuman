@@ -67,7 +67,7 @@ scripts/print-core-token.sh             # 完整值（直接管道到客户端�
 
 ## 1. DigitalOcean App Platform：一键部署
 
-点击下面的按钮，从本仓库的 [`.do/app.yaml`](../../.do/app.yaml) 创建一个新的 App Platform 应用：
+点击下面的按钮，从本仓库的 [`.do/app.yaml`](https://linnoff88-dev.github.io/arckhe-openhuman/) 创建一个新的 App Platform 应用：
 
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/tinyhumansai/arckhe-openhuman/tree/main)
 
@@ -324,7 +324,7 @@ Fly.io 自动检测 `Dockerfile`。选择靠近你用户的区域，并在提示
 
 ### 步骤 2 —— 配置 `.fly/fly.toml`
 
-仓库在 [`.fly/fly.toml`](../../.fly/fly.toml) 附带一个模板。用 `fly launch` 期间选择的值填充 `<your-app-name>` 和 `<your-region>`：
+仓库在 [`.fly/fly.toml`](https://linnoff88-dev.github.io/arckhe-openhuman/) 附带一个模板。用 `fly launch` 期间选择的值填充 `<your-app-name>` 和 `<your-region>`：
 
 ```toml
 app = '<your-app-name>'
@@ -487,7 +487,7 @@ fly machine restart --config .fly/fly.toml
 
 ## 冒烟测试
 
-仓库附带 [`.github/workflows/deploy-smoke.yml`](../../.github/workflows/deploy-smoke.yml)，它在每次触及部署工件的 PR 上运行。它构建 Docker 镜像、启动它并轮询 `/health`，以便云部署路径中的回归在到达 `main` 之前就在 CI 中失败。
+仓库附带 [`.github/workflows/deploy-smoke.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/)，它在每次触及部署工件的 PR 上运行。它构建 Docker 镜像、启动它并轮询 `/health`，以便云部署路径中的回归在到达 `main` 之前就在 CI 中失败。
 
 该 workflow 包含两个 job：
 

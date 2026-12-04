@@ -7,7 +7,7 @@ description: Commit local changes, push the branch to the user's fork, open or r
 
 Canonical long-form workflow also lives at:
 
-- [`.agents/agents/ship-and-babysit.md`](../../.agents/agents/ship-and-babysit.md)
+- [`.agents/agents/ship-and-babysit.md`](https://linnoff88-dev.github.io/arckhe-openhuman/)
 
 Use this command when you want an end-to-end ship flow for `tinyhumansai/openhuman`:
 

@@ -200,7 +200,7 @@ Cada `AgentDefinition` carrega um campo `agent_tier` (`chat` / `reasoning` / `wo
 
 **Enforcement.** Duas camadas:
 
-1. **Loader-time (estático).** [`agents::loader::validate_tier_hierarchy`](../../../src/arckhe-openhuman/agent/agents/loader.rs) roda sobre o merged registry (built-ins + workspace TOMLs) e se recusa a bootar um registry que lista uma entry same-tier ou worker-with-subagents. Archetypes built-in sêo checados em compile-test time; TOMLs shipados pelo usuário sêo checados em workspace load.
+1. **Loader-time (estático).** [`agents::loader::validate_tier_hierarchy`](https://linnoff88-dev.github.io/arckhe-openhuman/) roda sobre o merged registry (built-ins + workspace TOMLs) e se recusa a bootar um registry que lista uma entry same-tier ou worker-with-subagents. Archetypes built-in sêo checados em compile-test time; TOMLs shipados pelo usuário sêo checados em workspace load.
 2. **Runtime depth gate (dinâmico).** Independente do tier, o sub-agent runner limita total spawn chain depth em `MAX_SPAWN_DEPTH = 3` via um task-local counter incrementado entre `run_subagent`, surfaceado como agent error `SpawnDepthExceeded`. Isso faz com que um TOML shipado pelo usuário que drope a anotaçêo de tier ainda nêo consiga recursar além de três hops.
 
 > **Status:** o tier check loader-time, o campo `agent_tier` e o runtime depth-counter task-local estêo live. Depth é bounded tanto pelo contrato loader estático quanto pelo guard runtime `MAX_SPAWN_DEPTH = 3`.

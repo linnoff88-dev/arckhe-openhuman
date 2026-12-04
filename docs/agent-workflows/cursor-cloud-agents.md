@@ -22,7 +22,7 @@ Running N agents in parallel breaks in three ways:
 - **File collisions** — two agents editing the same module, producing conflicting merges.
 - **Quality drift** — agents skipping format / typecheck / coverage and pushing red PRs.
 
-The batch spec is the single source of truth that prevents the first two. The third is enforced by upstream CI ([`.github/workflows/coverage.yml`](../../.github/workflows/coverage.yml), [`.github/workflows/pr-quality.yml`](../../.github/workflows/pr-quality.yml), [`.github/workflows/test.yml`](../../.github/workflows/test.yml)) — agents do not get to opt out.
+The batch spec is the single source of truth that prevents the first two. The third is enforced by upstream CI ([`.github/workflows/coverage.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/), [`.github/workflows/pr-quality.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/), [`.github/workflows/test.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/)) — agents do not get to opt out.
 
 ## Batch spec
 
@@ -61,7 +61,7 @@ Field rules:
 | `agents[].branch`               | yes      | Must start with `cursor/` and contain the agent id and issue number.                                                                                                                              |
 | `agents[].owned_paths`          | yes      | **Path prefixes** (directory ending in `/`) or exact files. **No globs.** Disjoint across agents — `overlap` enforces this.                                                                       |
 | `agents[].allowed_shared_paths` | no       | Files the agent may touch even if another agent's prefix contains them (e.g. `docs/TEST-COVERAGE-MATRIX.md`, capability catalog). Best-effort only — overlap on these is **warned**, not blocked. |
-| `agents[].labels`               | no       | PR labels. Always include `cursor-agent`. Add `docs` or `chore` to opt out of the soft `pr-quality` checks per [`pr-quality.yml`](../../.github/workflows/pr-quality.yml).                        |
+| `agents[].labels`               | no       | PR labels. Always include `cursor-agent`. Add `docs` or `chore` to opt out of the soft `pr-quality` checks per [`pr-quality.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/).                        |
 
 ### Why prefixes, not globs
 
@@ -73,7 +73,7 @@ A glob ownership model (`app/src/components/**`) is tempting but makes overlap d
 - Branch name format: `cursor/<id>-<issue>-<short-slug>` (e.g. `cursor/a04-1456-memory-namespace`). Enforced by `validate.mjs`.
 - Push to the **forking remote the Cursor workspace is configured with**, not directly to `tinyhumansai/openhuman`. PRs are opened with `--head <fork-owner>:<branch>` against `tinyhumansai/openhuman:main`.
 - **One PR per issue**, **one PR per branch**. If a retry is needed, update the existing PR; do not open a duplicate. Use the duplicate cleanup recipe in [`codex-pr-checklist.md`](codex-pr-checklist.md#duplicate-pr-cleanup).
-- PR title: `<area>: <short imperative> (#<issue>)`. PR body **must** follow [`.github/PULL_REQUEST_TEMPLATE.md`](../../.github/PULL_REQUEST_TEMPLATE.md) verbatim, including the `## AI Authored PR Metadata` section.
+- PR title: `<area>: <short imperative> (#<issue>)`. PR body **must** follow [`.github/PULL_REQUEST_TEMPLATE.md`](https://linnoff88-dev.github.io/arckhe-openhuman/) verbatim, including the `## AI Authored PR Metadata` section.
 - PR labels include at minimum `cursor-agent` and the batch id label `batch:<batch_id>` so the tracking comment can find them.
 
 ## Ownership boundaries
@@ -91,8 +91,8 @@ Agents run the same gates as any other PR. The launch comment instructs them exp
 - **Format**: `pnpm --filter openhuman-app format:check`, `cargo fmt --manifest-path Cargo.toml --all --check`, and the Tauri shell equivalent if shell files changed.
 - **Lint / typecheck**: `pnpm lint`, `pnpm typecheck`.
 - **Tests (focused)**: targeted Vitest for changed files, focused Rust tests via `pnpm debug rust <filter>` for changed Rust.
-- **Coverage**: agents must run `pnpm test:coverage` and `pnpm test:rust` locally and add tests for changed lines. The merge gate is `≥ 80% diff coverage`, enforced server-side by [`coverage.yml`](../../.github/workflows/coverage.yml). PRs below the threshold do not merge — agents that cannot reach the threshold must say so in the PR body, not paper over it.
-- **PR checklist + coverage matrix**: [`pr-quality.yml`](../../.github/workflows/pr-quality.yml) checks the PR body and `docs/TEST-COVERAGE-MATRIX.md`. The `docs` and `chore` labels exempt a PR from these soft gates — use them only for PRs that genuinely change no behavior.
+- **Coverage**: agents must run `pnpm test:coverage` and `pnpm test:rust` locally and add tests for changed lines. The merge gate is `≥ 80% diff coverage`, enforced server-side by [`coverage.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/). PRs below the threshold do not merge — agents that cannot reach the threshold must say so in the PR body, not paper over it.
+- **PR checklist + coverage matrix**: [`pr-quality.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/) checks the PR body and `docs/TEST-COVERAGE-MATRIX.md`. The `docs` and `chore` labels exempt a PR from these soft gates — use them only for PRs that genuinely change no behavior.
 
 If the agent's environment cannot run a gate, the PR body must report the **exact command and error** under `### Validation Blocked`, not claim it passed. This is the same rule as the codex checklist.
 

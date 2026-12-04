@@ -140,7 +140,7 @@ restart.
 ## 1. DigitalOcean App Platform: one-click
 
 Clique no botêo abaixo para criar uma nova App Platform application deste
-[`.do/app.yaml`](../../.do/app.yaml) do repositório:
+[`.do/app.yaml`](https://linnoff88-dev.github.io/arckhe-openhuman/) do repositório:
 
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/tinyhumansai/arckhe-openhuman/tree/main)
 
@@ -449,7 +449,7 @@ seus usuários e pule o primeiro deploy quando perguntado. Isto gera um arquivo 
 
 ### Step 2 — Configure `.fly/fly.toml`
 
-O repo ship um template em [`.fly/fly.toml`](../../.fly/fly.toml). Preencha
+O repo ship um template em [`.fly/fly.toml`](https://linnoff88-dev.github.io/arckhe-openhuman/). Preencha
 `<your-app-name>` e `<your-region>` com os valores que você escolheu durante
 `fly launch`:
 
@@ -626,7 +626,7 @@ fly machine restart --config .fly/fly.toml
 
 ## Smoke test
 
-O repo ship [`.github/workflows/deploy-smoke.yml`](../../.github/workflows/deploy-smoke.yml),
+O repo ship [`.github/workflows/deploy-smoke.yml`](https://linnoff88-dev.github.io/arckhe-openhuman/),
 que roda em todo PR que toca os deploy artifacts. Builda a
 imagem Docker, boota, e polleia `/health`, entêo uma regressêo no cloud
 deploy path falha CI antes de aterrissar em `main`.

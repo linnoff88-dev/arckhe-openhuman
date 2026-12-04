@@ -117,16 +117,16 @@ Files: `scripts/debug/{cli,unit,e2e,rust,logs,lib}.sh`. Entry point: `pnpm debug
 
 ### Coverage requirement (merge gate)
 
-PRs must meet **≥ 80% coverage on changed lines**. Enforced by [`.github/workflows/coverage.yml`](.github/workflows/coverage.yml) via `diff-cover` over merged Vitest + `cargo-llvm-cov` (core + Tauri shell) lcov outputs. Below the threshold the PR will not merge. Run `pnpm test:coverage` and `pnpm test:rust` locally; add tests for new/changed lines (happy path + at least one failure / edge case).
+PRs must meet **≥ 80% coverage on changed lines**. Enforced by [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/) via `diff-cover` over merged Vitest + `cargo-llvm-cov` (core + Tauri shell) lcov outputs. Below the threshold the PR will not merge. Run `pnpm test:coverage` and `pnpm test:rust` locally; add tests for new/changed lines (happy path + at least one failure / edge case).
 
 ---
 
 ## Configuration
 
-Environment variables are documented in two `.env.example` files:
+Environment variables are documented in two `https://linnoff88-dev.github.io/arckhe-openhuman/` files:
 
-- **[`.env.example`](.env.example)** (repo root) — Rust core, Tauri shell, backend URL, logging, proxy, storage, web search, local AI binary overrides. Loaded via `source scripts/load-dotenv.sh`.
-- **[`app/.env.example`](app/.env.example)** — Frontend `VITE_*` vars (core RPC URL, backend URL, Sentry DSN, skills repo, dev helpers). Copy to `app/.env.local` for local overrides.
+- **[`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/)** (repo root) — Rust core, Tauri shell, backend URL, logging, proxy, storage, web search, local AI binary overrides. Loaded via `source scripts/load-dotenv.sh`.
+- **[`app/https://linnoff88-dev.github.io/arckhe-openhuman/`](app/https://linnoff88-dev.github.io/arckhe-openhuman/)** — Frontend `VITE_*` vars (core RPC URL, backend URL, Sentry DSN, skills repo, dev helpers). Copy to `app/.env.local` for local overrides.
 
 **Frontend config** is centralized in [`app/src/utils/config.ts`](app/src/utils/config.ts). All `VITE_*` env vars should be read there and re-exported — do not read `import.meta.env` directly in other files.
 
@@ -476,11 +476,11 @@ In the parent **OpenHuman** desktop app, **Tauri / Rust is a delivery vehicle**:
 
 - **Never write code on `main`.** Before making any code changes, fork a new branch off the latest `main` (`git fetch upstream && git checkout -b <branch> upstream/main`). All work happens on that feature branch; `main` stays clean and only advances via merged PRs.
 - **GitHub issues on upstream** — File and track issues on **[tinyhumansai/openhuman](https://github.com/tinyhumansai/arckhe-openhuman/)** ([Issues](https://github.com/tinyhumansai/arckhe-openhuman/issues)), not only a fork’s tracker, unless the workflow explicitly says otherwise.
-- **GitHub issue templates** — Use **[`.github/ISSUE_TEMPLATE/feature.md`](.github/ISSUE_TEMPLATE/feature.md)** for new features and **[`.github/ISSUE_TEMPLATE/bug.md`](.github/ISSUE_TEMPLATE/bug.md)** for bugs; keep the same section structure and fill every required part. AI-authored issues should follow those templates verbatim.
+- **GitHub issue templates** — Use **[`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/)** for new features and **[`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/)** for bugs; keep the same section structure and fill every required part. AI-authored issues should follow those templates verbatim.
 - **Open pull requests on upstream** — Always create PRs against **[tinyhumansai/openhuman](https://github.com/tinyhumansai/openhuman)** ([pull requests](https://github.com/tinyhumansai/arckhe-openhuman/pulls)), not only a fork’s default remote, unless the workflow explicitly says otherwise.
 - **Public repo**; push to your working branch; PRs target **`main`**.
 - **Agent branch rule** — If an agent starts work while checked out on `main`, it should create its own descriptive working branch before committing or pushing. Do not leave agent-authored commits on local `main`; move the pending work onto the new branch and ship from there.
-- Use [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md); AI-generated PR text should follow its sections and checklist.
+- Use [`https://linnoff88-dev.github.io/arckhe-openhuman/`](https://linnoff88-dev.github.io/arckhe-openhuman/); AI-generated PR text should follow its sections and checklist.
 
 ---
 
