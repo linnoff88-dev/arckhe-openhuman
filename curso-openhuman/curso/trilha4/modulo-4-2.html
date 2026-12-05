@@ -1,377 +1,48 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4.2 CEF e webview accounts | OpenHuman Mastery</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-amber-400 { color: #6C67BD; }
-    html:not(.dark) .bg-amber-500\/20 { background-color: rgba(217,119,6,0.12); }
-    html:not(.dark) .bg-amber-500\/10 { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .border-amber-500\/30 { border-color: rgba(217,119,6,0.25); }
-    html:not(.dark) .hover\:bg-amber-500\/30:hover { background-color: rgba(217,119,6,0.18); }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .bg-amber-600 { background-color: #b45309; }
-    html:not(.dark) .hover\:bg-amber-500:hover { background-color: #d97706; }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-    .dark .border-dark-600 { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Domínios</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicas Avançadas</span></a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Operaçêo</span></a>
-          <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Maestria</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-amber-400">Início</a><span>/</span>
-      <a href="index.html" class="hover:text-amber-400">Trilha 4</a><span>/</span>
-      <span class="text-amber-400">Módulo 4.2</span>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.2</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🖼️ CEF e webview accounts</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">Por que o OpenHuman empacota Chromium inteiro, o que o Chrome DevTools Protocol destrava, e a regra de ouro que mantém os webviews de terceiros longe de virar superfície de ataque.</p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">55</div><div class="text-xs text-neutral-400">Minutos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Runtime</div><div class="text-xs text-neutral-400">Tipo</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- TÓPICO 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">🌐 CEF vs WebKit/WebView2</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Tauri padrêo usa o webview <strong class="text-amber-400">nativo do sistema</strong>: WKWebView no macOS, WebView2 no Windows, WebKitGTK no Linux. Funciona bem para renderizar o app. Tem uma limitaçêo fatal: <strong class="text-red-400">nenhum deles expõe Chrome DevTools Protocol</strong>. Sem CDP, todo o "OpenHuman sabe o que tá acontecendo no Slack" morre.</p>
-
-      <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O que CDP destrava</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>Target.getTargets</code> — descobre toda página e service worker no processo.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>IndexedDB.requestData</code> — anda o storage local de um app terceiro sem rodar JS na página.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>DOMSnapshot.captureSnapshot</code> — leitura read-only do DOM sem disparar reatividade do framework.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>Runtime.evaluate</code> — one-shot ephemeral reads (um único JSON serializer, nunca uma bridge permanente).</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>Page.addScriptToEvaluateOnNewDocument</code> — shim renderer-side antes do JS da página rodar (raro, justificado).</span></li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <h4 class="font-bold text-neutral-100 mb-2">WKWebView</h4>
-          <p class="text-xs text-neutral-500 mb-2">macOS nativo</p>
-          <p class="text-sm text-red-400">✗ Sem CDP</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <h4 class="font-bold text-neutral-100 mb-2">WebView2</h4>
-          <p class="text-xs text-neutral-500 mb-2">Windows nativo</p>
-          <p class="text-sm text-red-400">✗ Sem CDP exposto</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl border border-amber-500/30 p-5">
-          <h4 class="font-bold text-amber-400 mb-2">CEF</h4>
-          <p class="text-xs text-neutral-500 mb-2">Chromium embedded</p>
-          <p class="text-sm text-emerald-400">✓ CDP em :19222</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Por que CDP é load-bearing</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">--remote-debugging-port=19222</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">CEF 146.4.1</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Fork tinyhumansai/tauri-cef</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">🛠️ Vendored tauri-cli</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">CEF nêo chega no app por mágica. O <code>cargo-tauri</code> stock <strong class="text-red-400">NêO sabe</strong> empacotar Chromium em <code>Contents/Frameworks/</code>. Resultado: bundle quebrado, panic em <code>cef::library_loader::LibraryLoader::new</code>. Por isso o repo vendoriza uma CLI customizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code>.</p>
-
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Sintoma quando você usa stock CLI</h3>
-        <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">$ pnpm tauri build
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>4.2 CEF e webview accounts | OpenHuman Mastery</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.font-mono,code,pre{font-family:'JetBrains Mono',monospace}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-amber-400{color:#6c67bd}html:not(.dark) .bg-amber-500\/20{background-color:rgba(217,119,6,.12)}html:not(.dark) .bg-amber-500\/10{background-color:rgba(217,119,6,.08)}html:not(.dark) .border-amber-500\/30{border-color:rgba(217,119,6,.25)}html:not(.dark) .hover\:bg-amber-500\/30:hover{background-color:rgba(217,119,6,.18)}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .bg-amber-600{background-color:#b45309}html:not(.dark) .hover\:bg-amber-500:hover{background-color:#d97706}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Domínios</span></a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicas Avançadas</span></a> <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Operação</span></a> <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Maestria</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../../index.html" class="hover:text-amber-400">Início</a><span>/</span> <a href="index.html" class="hover:text-amber-400">Trilha 4</a><span>/</span> <span class="text-amber-400">Módulo 4.2</span> </div> </nav> <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.2</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🖼️ CEF e webview accounts</h1> <p class="text-lg text-neutral-400 max-w-3xl">Por que o OpenHuman empacota Chromium inteiro, o que o Chrome DevTools Protocol destrava, e a regra de ouro que mantém os webviews de terceiros longe de virar superfície de ataque.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">55</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Runtime</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🌐 CEF vs WebKit/WebView2</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Tauri padrão usa o webview <strong class="text-amber-400">nativo do sistema</strong>: WKWebView no macOS, WebView2 no Windows, WebKitGTK no Linux. Funciona bem para renderizar o app. Tem uma limitação fatal: <strong class="text-red-400">nenhum deles expõe Chrome DevTools Protocol</strong>. Sem CDP, todo o "OpenHuman sabe o que tá acontecendo no Slack" morre.</p> <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O que CDP destrava</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>Target.getTargets</code> — descobre toda página e service worker no processo.</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>IndexedDB.requestData</code> — anda o storage local de um app terceiro sem rodar JS na página.</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>DOMSnapshot.captureSnapshot</code> — leitura read-only do DOM sem disparar reatividade do framework.</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>Runtime.evaluate</code> — one-shot ephemeral reads (um único JSON serializer, nunca uma bridge permanente).</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><code>Page.addScriptToEvaluateOnNewDocument</code> — shim renderer-side antes do JS da página rodar (raro, justificado).</span></li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-neutral-100 mb-2">WKWebView</h4> <p class="text-xs text-neutral-500 mb-2">macOS nativo</p> <p class="text-sm text-red-400">✗ Sem CDP</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-neutral-100 mb-2">WebView2</h4> <p class="text-xs text-neutral-500 mb-2">Windows nativo</p> <p class="text-sm text-red-400">✗ Sem CDP exposto</p> </div> <div class="bg-dark-800 rounded-xl border border-amber-500/30 p-5"> <h4 class="font-bold text-amber-400 mb-2">CEF</h4> <p class="text-xs text-neutral-500 mb-2">Chromium embedded</p> <p class="text-sm text-emerald-400">✓ CDP em :19222</p> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Por que CDP é load-bearing</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">--remote-debugging-port=19222</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">CEF 146.4.1</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Fork tinyhumansai/tauri-cef</div></div> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🛠️ Vendored tauri-cli</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">CEF não chega no app por mágica. O <code>cargo-tauri</code> stock <strong class="text-red-400">Não sabe</strong> empacotar Chromium em <code>Contents/Frameworks/</code>. Resultado: bundle quebrado, panic em <code>cef::library_loader::LibraryLoader::new</code>. Por isso o repo vendoriza uma CLI customizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code>.</p> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Sintoma quando você usa stock CLI</h3> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">$ pnpm tauri build
 thread 'main' panicked at 'failed to load CEF library':
   cef::library_loader::LibraryLoader::new
-  Resource not found in Contents/Frameworks/Chromium Embedded Framework.framework</pre>
-        <p class="text-neutral-300 mt-3 text-sm">Diagnosticar essa mensagem custa horas. <code>scripts/ensure-tauri-cli.sh</code> existe pra você nunca cair nela.</p>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">A guard rail automática</h3>
-        <p class="text-neutral-300 mb-3 text-sm">Todo script Tauri (<code>pnpm dev:app</code>, <code>cargo tauri build</code>) chama antes:</p>
-        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">pnpm tauri:ensure
+  Resource not found in Contents/Frameworks/Chromium Embedded Framework.framework</pre> <p class="text-neutral-300 mt-3 text-sm">Diagnosticar essa mensagem custa horas. <code>scripts/ensure-tauri-cli.sh</code> existe pra você nunca cair nela.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3 text-neutral-100">A guard rail automática</h3> <p class="text-neutral-300 mb-3 text-sm">Todo script Tauri (<code>pnpm dev:app</code>, <code>cargo tauri build</code>) chama antes:</p> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">pnpm tauri:ensure
 <span class="text-neutral-500"># equivale a:</span>
 bash scripts/ensure-tauri-cli.sh
 <span class="text-neutral-500"># instala/atualiza:</span>
-cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</pre>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por que [patch.crates-io]</h3>
-        <p class="text-neutral-300">Em <code>app/src-tauri/Cargo.toml</code> todo crate Tauri é apontado para o fork via <code>[patch.crates-io]</code>. Sem isso, <code>cargo</code> baixaria os crates upstream e o CEF runtime nêo bateria com o que a CLI bundla.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Stock CLI quebra bundle</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">ensure-tauri-cli.sh</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">[patch.crates-io]</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">iOS NêO usa CEF CLI</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 3 -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">🔍 Scanners por provider</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Cada provider que roda como webview embedded tem um <strong class="text-amber-400">scanner Rust</strong> com WebSocket de longa duraçêo para o CDP em <code>:19222</code>. Tick em cadência fixa, lê o que precisa via CDP, posta direto no core como <code>openhuman.memory_doc_ingest</code>. A memória cresce mesmo com a janela do app fechada.</p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden mb-6">
-        <table class="w-full text-sm">
-          <thead class="bg-dark-700">
-            <tr><th class="text-left p-3 text-amber-400">Scanner</th><th class="text-left p-3 text-amber-400">Cadência</th><th class="text-left p-3 text-amber-400">O que faz</th></tr>
-          </thead>
-          <tbody class="divide-y divide-dark-600 text-neutral-300">
-            <tr><td class="p-3 font-mono">whatsapp_scanner</td><td class="p-3">2s DOM + 30s IDB</td><td class="p-3">Lê message stores, puxa metadata de mídia</td></tr>
-            <tr><td class="p-3 font-mono">telegram_scanner</td><td class="p-3">2s DOM + 30s IDB</td><td class="p-3">+ QR-login hand-off para Telegram Desktop nativo</td></tr>
-            <tr><td class="p-3 font-mono">slack_scanner</td><td class="p-3">30s IDB walk</td><td class="p-3">Puro IDB — sem DOM scrape</td></tr>
-            <tr><td class="p-3 font-mono">discord_scanner</td><td class="p-3">Periódico</td><td class="p-3">Channel + DM state via CDP</td></tr>
-            <tr><td class="p-3 font-mono">meet_scanner</td><td class="p-3">Periódico</td><td class="p-3">Live captions + participant state</td></tr>
-            <tr><td class="p-3 font-mono">imessage_scanner</td><td class="p-3">Periódico</td><td class="p-3"><strong class="text-amber-400">Sem webview.</strong> Lê chat.db direto no macOS</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Por que isolamento por account</h3>
-        <p class="text-neutral-300 text-sm mb-3">Cada account ganha um diretório próprio em <code>{app_local_data_dir}/webview_accounts/{id}/</code>. Dois workspaces Slack = dois browser profiles separados. Cookies, IndexedDB, service workers — tudo isolado.</p>
-        <p class="text-neutral-300 text-sm">Sem isso, logar duas contas Slack faria as duas competirem pelo mesmo storage e a sessêo pulava aleatoriamente. Código: <code>app/src-tauri/src/webview_accounts/mod.rs</code>.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">WebSocket longa duraçêo</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">memory_doc_ingest direto</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">webview:event payload</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Account isolation por dir</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 4 - REGRA OURO -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">🚫 Regra zero-injection</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">A regra mais importante deste módulo. Os webviews <code>acct_*</code> carregando origens de terceiros (web.telegram.org, slack.com, web.whatsapp.com, discord.com, browserscan) <strong class="text-red-400">nêo devem crescer NENHUM novo JavaScript injetado</strong>. Os providers migrados rodam com ZERO JS injetado sob CEF, por design.</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Comportamento novo nos <strong>CEF handlers</strong>: <code>on_navigation</code>, <code>on_new_window</code>, <code>LoadHandler::OnLoadStart</code>, <code>CefRequestHandler</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>CDP do scanner</strong>: <code>Network.*</code>, <code>Emulation.*</code>, <code>Input.*</code>, <code>Page.*</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Hooks Rust de notificaçêo/IPC — nunca cruzar para o renderer</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quando nêo der pra fazer assim, <strong>levantar a limitaçêo</strong>, nêo shipar init script</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Criar <code>.js</code> novo em <code>app/src-tauri/src/webview_accounts/</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Acrescentar bloco a <code>build_init_script</code> / <code>RUNTIME_JS</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Disparar script via CDP <code>Page.addScriptToEvaluateOnNewDocument</code> ou <code>Runtime.evaluate</code> nesses webviews</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Só esse caso vai ser exceçêo" — nêo vai, vira norma</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🛡️</span> Por que essa regra existe</h3>
-        <p class="text-neutral-300 mb-2">Qualquer script controlado pelo host que roda dentro de origem terceira é:</p>
-        <ul class="space-y-1 text-neutral-300 text-sm">
-          <li>→ <strong>Superfície de ataque</strong>: bug nosso vira XSS no Slack do usuário.</li>
-          <li>→ <strong>Estado contaminado</strong>: page state muda em runtime de forma nêo-determinística.</li>
-          <li>→ <strong>Quebra de garantia</strong>: o usuário acha que tá num Slack puro. Nêo está.</li>
-          <li>→ <strong>Detectável</strong>: providers fingerprintam scripts injetados e bloqueiam contas.</li>
-        </ul>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Grandfathering</h3>
-        <p class="text-neutral-300 text-sm">Providers <code>gmail</code>, <code>linkedin</code> e <code>google-meet</code> têm injeçêo legacy (recipe files + <code>runtime.js</code> bridge). Está <strong>grandfathered</strong>: pode existir, deve <strong>encolher</strong>, nunca crescer. PRs que adicionarem aí vêo pegar review pesado.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Zero JS = design choice</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">CEF handlers + CDP only</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Limitaçêo > workaround</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Legacy só pode encolher</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 5 -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">⚙️ CDP handlers — Network, Emulation, Input, Page</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Quase tudo que você quer fazer "de fora" num webview tem domínio CDP equivalente. Pensa em CDP como a <strong class="text-amber-400">API oficial do Chromium</strong> — qualquer coisa que o DevTools faz, você faz programaticamente.</p>
-
-      <div class="space-y-6 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">N</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold text-white mb-1">Network</h4>
-            <p class="text-sm text-neutral-400 mb-2">Interceptar request/response, ler payloads, falsear headers.</p>
-            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Network.enable
+cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por que [patch.crates-io]</h3> <p class="text-neutral-300">Em <code>app/src-tauri/Cargo.toml</code> todo crate Tauri é apontado para o fork via <code>[patch.crates-io]</code>. Sem isso, <code>cargo</code> baixaria os crates upstream e o CEF runtime não bateria com o que a CLI bundla.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Stock CLI quebra bundle</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">ensure-tauri-cli.sh</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">[patch.crates-io]</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">iOS Não usa CEF CLI</div></div> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🔍 Scanners por provider</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Cada provider que roda como webview embedded tem um <strong class="text-amber-400">scanner Rust</strong> com WebSocket de longa duração para o CDP em <code>:19222</code>. Tick em cadência fixa, lê o que precisa via CDP, posta direto no core como <code>openhuman.memory_doc_ingest</code>. A memória cresce mesmo com a janela do app fechada.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden mb-6"> <table class="w-full text-sm"> <thead class="bg-dark-700"> <tr><th class="text-left p-3 text-amber-400">Scanner</th><th class="text-left p-3 text-amber-400">Cadência</th><th class="text-left p-3 text-amber-400">O que faz</th></tr> </thead> <tbody class="divide-y divide-dark-600 text-neutral-300"> <tr><td class="p-3 font-mono">whatsapp_scanner</td><td class="p-3">2s DOM + 30s IDB</td><td class="p-3">Lê message stores, puxa metadata de mídia</td></tr> <tr><td class="p-3 font-mono">telegram_scanner</td><td class="p-3">2s DOM + 30s IDB</td><td class="p-3">+ QR-login hand-off para Telegram Desktop nativo</td></tr> <tr><td class="p-3 font-mono">slack_scanner</td><td class="p-3">30s IDB walk</td><td class="p-3">Puro IDB — sem DOM scrape</td></tr> <tr><td class="p-3 font-mono">discord_scanner</td><td class="p-3">Periódico</td><td class="p-3">Channel + DM state via CDP</td></tr> <tr><td class="p-3 font-mono">meet_scanner</td><td class="p-3">Periódico</td><td class="p-3">Live captions + participant state</td></tr> <tr><td class="p-3 font-mono">imessage_scanner</td><td class="p-3">Periódico</td><td class="p-3"><strong class="text-amber-400">Sem webview.</strong> Lê chat.db direto no macOS</td></tr> </tbody> </table> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3 text-neutral-100">Por que isolamento por account</h3> <p class="text-neutral-300 text-sm mb-3">Cada account ganha um diretório próprio em <code>{app_local_data_dir}/webview_accounts/{id}/</code>. Dois workspaces Slack = dois browser profiles separados. Cookies, IndexedDB, service workers — tudo isolado.</p> <p class="text-neutral-300 text-sm">Sem isso, logar duas contas Slack faria as duas competirem pelo mesmo storage e a sessão pulava aleatoriamente. Código: <code>app/src-tauri/src/webview_accounts/mod.rs</code>.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">WebSocket longa duração</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">memory_doc_ingest direto</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">webview:event payload</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Account isolation por dir</div></div> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🚫 Regra zero-injection</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">A regra mais importante deste módulo. Os webviews <code>acct_*</code> carregando origens de terceiros (web.telegram.org, slack.com, web.whatsapp.com, discord.com, browserscan) <strong class="text-red-400">não devem crescer NENHUM novo JavaScript injetado</strong>. Os providers migrados rodam com ZERO JS injetado sob CEF, por design.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Comportamento novo nos <strong>CEF handlers</strong>: <code>on_navigation</code>, <code>on_new_window</code>, <code>LoadHandler::OnLoadStart</code>, <code>CefRequestHandler</code></span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>CDP do scanner</strong>: <code>Network.*</code>, <code>Emulation.*</code>, <code>Input.*</code>, <code>Page.*</code></span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Hooks Rust de notificação/IPC — nunca cruzar para o renderer</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quando não der pra fazer assim, <strong>levantar a limitação</strong>, não shipar init script</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O que Não fazer</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Criar <code>.js</code> novo em <code>app/src-tauri/src/webview_accounts/</code></span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Acrescentar bloco a <code>build_init_script</code> / <code>RUNTIME_JS</code></span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Disparar script via CDP <code>Page.addScriptToEvaluateOnNewDocument</code> ou <code>Runtime.evaluate</code> nesses webviews</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Só esse caso vai ser exceção" — não vai, vira norma</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🛡️</span> Por que essa regra existe</h3> <p class="text-neutral-300 mb-2">Qualquer script controlado pelo host que roda dentro de origem terceira é:</p> <ul class="space-y-1 text-neutral-300 text-sm"> <li>→ <strong>Superfície de ataque</strong>: bug nosso vira XSS no Slack do usuário.</li> <li>→ <strong>Estado contaminado</strong>: page state muda em runtime de forma não-determinística.</li> <li>→ <strong>Quebra de garantia</strong>: o usuário acha que tá num Slack puro. Não está.</li> <li>→ <strong>Detectável</strong>: providers fingerprintam scripts injetados e bloqueiam contas.</li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3 text-neutral-100">Grandfathering</h3> <p class="text-neutral-300 text-sm">Providers <code>gmail</code>, <code>linkedin</code> e <code>google-meet</code> têm injeção legacy (recipe files + <code>runtime.js</code> bridge). Está <strong>grandfathered</strong>: pode existir, deve <strong>encolher</strong>, nunca crescer. PRs que adicionarem aí vão pegar review pesado.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Zero JS = design choice</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">CEF handlers + CDP only</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Limitação > workaround</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Legacy só pode encolher</div></div> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">⚙️ CDP handlers — Network, Emulation, Input, Page</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Quase tudo que você quer fazer "de fora" num webview tem domínio CDP equivalente. Pensa em CDP como a <strong class="text-amber-400">API oficial do Chromium</strong> — qualquer coisa que o DevTools faz, você faz programaticamente.</p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">N</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Network</h4> <p class="text-sm text-neutral-400 mb-2">Interceptar request/response, ler payloads, falsear headers.</p> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Network.enable
 Network.requestWillBeSent → log + filtro
-Network.responseReceived  → captura body via getResponseBody</pre>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">E</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold text-white mb-1">Emulation</h4>
-            <p class="text-sm text-neutral-400 mb-2">Mudar user-agent, timezone, locale, viewport.</p>
-            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Emulation.setUserAgentOverride { userAgent, platform, ... }
-Emulation.setTimezoneOverride { timezoneId: <span class="text-amber-400">"America/Sao_Paulo"</span> }</pre>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">I</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold text-white mb-1">Input</h4>
-            <p class="text-sm text-neutral-400 mb-2">Sintetizar mouse/teclado direto no renderer. O usuário nêo vê.</p>
-            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Input.dispatchMouseEvent { type: <span class="text-amber-400">"mousePressed"</span>, x, y, button: <span class="text-amber-400">"left"</span> }
-Input.dispatchKeyEvent   { type: <span class="text-amber-400">"keyDown"</span>, text: <span class="text-amber-400">"a"</span> }</pre>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">P</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold text-white mb-1">Page</h4>
-            <p class="text-sm text-neutral-400 mb-2">Ciclo de vida da página: navegaçêo, recarregar, screenshot.</p>
-            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Page.navigate { url }
+Network.responseReceived  → captura body via getResponseBody</pre> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">E</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Emulation</h4> <p class="text-sm text-neutral-400 mb-2">Mudar user-agent, timezone, locale, viewport.</p> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Emulation.setUserAgentOverride { userAgent, platform, ... }
+Emulation.setTimezoneOverride { timezoneId: <span class="text-amber-400">"America/Sao_Paulo"</span> }</pre> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">I</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Input</h4> <p class="text-sm text-neutral-400 mb-2">Sintetizar mouse/teclado direto no renderer. O usuário não vê.</p> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Input.dispatchMouseEvent { type: <span class="text-amber-400">"mousePressed"</span>, x, y, button: <span class="text-amber-400">"left"</span> }
+Input.dispatchKeyEvent   { type: <span class="text-amber-400">"keyDown"</span>, text: <span class="text-amber-400">"a"</span> }</pre> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">P</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Page</h4> <p class="text-sm text-neutral-400 mb-2">Ciclo de vida da página: navegação, recarregar, screenshot.</p> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">Page.navigate { url }
 Page.captureScreenshot { format: <span class="text-amber-400">"png"</span> }
-Page.lifecycleEvent → DOMContentLoaded / load</pre>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">CDP = API oficial</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Sintetiza input sem JS</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">CefRequestHandler nativo</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Network intercept &gt; fetch hook</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 6 -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">🔌 Audit de plugins Tauri</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">A regra zero-injection morre se você adiciona um plugin Tauri sem auditar. Vários plugins oficiais <strong class="text-red-400">injetam JS por padrêo</strong> em todos os webviews — incluindo os de terceiros. O caso famoso é <code>tauri-plugin-opener</code>.</p>
-
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> A pegadinha do tauri-plugin-opener</h3>
-        <p class="text-neutral-300 mb-3 text-sm">Por padrêo, este plugin instala <code>init-iife.js</code>: um listener global de click que chama <code>plugin:opener|open_url</code> via HTTP-IPC. Adiciona-se em TODOS os webviews registrados no app.</p>
-        <pre class="font-mono text-xs text-neutral-300 overflow-x-auto bg-dark-900 p-3 rounded">// init-iife.js (injetado em CADA webview)
+Page.lifecycleEvent → DOMContentLoaded / load</pre> </div> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">CDP = API oficial</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Sintetiza input sem JS</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">CefRequestHandler nativo</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Network intercept &gt; fetch hook</div></div> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🔌 Audit de plugins Tauri</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">A regra zero-injection morre se você adiciona um plugin Tauri sem auditar. Vários plugins oficiais <strong class="text-red-400">injetam JS por padrão</strong> em todos os webviews — incluindo os de terceiros. O caso famoso é <code>tauri-plugin-opener</code>.</p> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">🚨</span> A pegadinha do tauri-plugin-opener</h3> <p class="text-neutral-300 mb-3 text-sm">Por padrão, este plugin instala <code>init-iife.js</code>: um listener global de click que chama <code>plugin:opener|open_url</code> via HTTP-IPC. Adiciona-se em TODOS os webviews registrados no app.</p> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto bg-dark-900 p-3 rounded">// init-iife.js (injetado em CADA webview)
 (function() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
@@ -379,69 +50,12 @@ Page.lifecycleEvent → DOMContentLoaded / load</pre>
       window.__TAURI_INTERNALS__.invoke('plugin:opener|open_url', { url: a.href });
     }
   });
-})();</pre>
-        <p class="text-neutral-300 mt-3 text-sm">Resultado: cada page click no WhatsApp Web passa por código nosso. Quebra zero-injection sem aviso.</p>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">A correçêo</h3>
-        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">// app/src-tauri/src/lib.rs
+})();</pre> <p class="text-neutral-300 mt-3 text-sm">Resultado: cada page click no WhatsApp Web passa por código nosso. Quebra zero-injection sem aviso.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3 text-neutral-100">A correção</h3> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">// app/src-tauri/src/lib.rs
 .plugin(
     tauri_plugin_opener::Builder::new()
         <span class="text-emerald-400">.open_js_links_on_click(false)</span>  <span class="text-neutral-500">// opta out do init-iife</span>
         .build()
-)</pre>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🔎</span> Checklist ao adicionar qualquer plugin</h3>
-        <ul class="space-y-2 text-neutral-300 text-sm">
-          <li>1. Leia o source: procure por <code>js_init_script</code>, <code>init-iife.js</code>, <code>build_init_script</code>.</li>
-          <li>2. Se houver, ache a flag de opt-out (geralmente <code>.no_*</code> ou <code>.disable_*</code>).</li>
-          <li>3. Se nêo houver opt-out, considere <strong>nêo usar o plugin</strong> e reimplementar à mêo.</li>
-          <li>4. Documente no PR: "plugin X auditado, JS init: SIM/NêO, opt-out aplicado: SIM".</li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">js_init_script é vetor</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">open_js_links_on_click(false)</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Auditar todo plugin novo</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">PR body: declarar audit</div></div>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2>
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">CEF é load-bearing</strong><span class="text-neutral-400"> — única runtime que expõe CDP.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Vendored tauri-cli</strong><span class="text-neutral-400"> — stock quebra bundle, ensure-tauri-cli.sh corrige.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Scanners por provider</strong><span class="text-neutral-400"> — Rust + WebSocket CDP, tick fixo.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Zero JS injection</strong><span class="text-neutral-400"> — regra dura para webviews migrados.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">CDP é a API</strong><span class="text-neutral-400"> — Network, Emulation, Input, Page para tudo.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Audit todo plugin</strong><span class="text-neutral-400"> — opener é a pegadinha, outros existem.</span></div></div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-amber-400 mb-2">Próximo módulo:</h3>
-          <p class="text-neutral-300">4.3 — 📱 Cliente iOS (experimental)</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="modulo-4-1.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo anterior</a>
-          <a href="modulo-4-3.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Próximo Módulo →</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>OpenHuman Mastery — 2026</p></div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+)</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🔎</span> Checklist ao adicionar qualquer plugin</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li>1. Leia o source: procure por <code>js_init_script</code>, <code>init-iife.js</code>, <code>build_init_script</code>.</li> <li>2. Se houver, ache a flag de opt-out (geralmente <code>.no_*</code> ou <code>.disable_*</code>).</li> <li>3. Se não houver opt-out, considere <strong>não usar o plugin</strong> e reimplementar à mão.</li> <li>4. Documente no PR: "plugin X auditado, JS init: SIM/Não, opt-out aplicado: SIM".</li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">js_init_script é vetor</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">open_js_links_on_click(false)</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Auditar todo plugin novo</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">PR body: declarar audit</div></div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">CEF é load-bearing</strong><span class="text-neutral-400"> — única runtime que expõe CDP.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Vendored tauri-cli</strong><span class="text-neutral-400"> — stock quebra bundle, ensure-tauri-cli.sh corrige.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Scanners por provider</strong><span class="text-neutral-400"> — Rust + WebSocket CDP, tick fixo.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Zero JS injection</strong><span class="text-neutral-400"> — regra dura para webviews migrados.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">CDP é a API</strong><span class="text-neutral-400"> — Network, Emulation, Input, Page para tudo.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Audit todo plugin</strong><span class="text-neutral-400"> — opener é a pegadinha, outros existem.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-amber-400 mb-2">Próximo módulo:</h3> <p class="text-neutral-300">4.3 — 📱 Cliente iOS (experimental)</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="modulo-4-1.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo anterior</a> <a href="modulo-4-3.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>OpenHuman Mastery — 2026</p></div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const dIcon = document.getElementById('theme-toggle-dark-icon');
     const lIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -452,7 +66,45 @@ Page.lifecycleEvent → DOMContentLoaded / load</pre>
       dIcon.classList.toggle('hidden'); lIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

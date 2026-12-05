@@ -1,424 +1,38 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 1.1 - O que é OpenHuman | OpenHuman Mastery</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 1.1 - O que é OpenHuman | OpenHuman Mastery</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5, 150, 105, 0.10); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5, 150, 105, 0.18); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185, 28, 28, 0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185, 28, 28, 0.25); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .hover\:text-rose-400:hover { color: #9f1239; }
-    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(225, 29, 72, 0.08); }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🤖</span>
-            <span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
-          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuir</span></a>
-          <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshoot</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-emerald-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-emerald-400">Trilha 1</a>
-      <span>/</span>
-      <span class="text-emerald-400">Módulo 1.1</span>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧭 O que é OpenHuman</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">Conheça o produto na essência: missêo, problema atacado, casos de uso reais e por que ele é diferente de qualquer SaaS de IA que você já usou.</p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">35</div><div class="text-xs text-neutral-400">Minutos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
-
-    <!-- TOPICO 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">🎯 Visêo e missêo</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        A frase-marca do OpenHuman é direta: <strong class="text-emerald-400">"Personal AI super intelligence: local memory, managed services where needed, simple and powerful."</strong> Cada palavra carrega uma decisêo arquitetural.
-      </p>
-
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🧬</span> Decomposiçêo da missêo</h3>
-        <ul class="space-y-3 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Personal:</strong> um agente por humano, nêo um chatbot multi-tenant compartilhado.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Local memory:</strong> embeddings, threads e contexto vivem no seu disco, nêo em servidores de terceiros.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Managed services where needed:</strong> pragmatismo — usa cloud para LLMs e relays quando faz sentido, sem dogma.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Simple and powerful:</strong> harness aberto, extensível, sem fricçêo para o usuário final.</span></li>
-        </ul>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica</h3>
-        <p class="text-neutral-300">Toda decisêo técnica do OpenHuman pode ser justificada voltando a essa frase. Quando algo parecer estranho na arquitetura, releia a missêo — provavelmente faz sentido sob essa luz.</p>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PESSOAL</div><div class="text-sm">Um por usuário</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">LOCAL</div><div class="text-sm">Memória no disco</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PRAGMÁTICO</div><div class="text-sm">Cloud quando útil</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">ABERTO</div><div class="text-sm">Harness extensível</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">⚠️ Problema que resolve</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Comunidades modernas vivem em uma <strong class="text-emerald-400">diáspora digital</strong>: Slack para o time, Discord para a comunidade pública, WhatsApp para o suporte, Gmail para parceiros, Meet para reuniões, Telegram para o grupo dos VIPs. Ninguém tem o contexto inteiro — nem você, nem seu chatbot.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Sem OpenHuman</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Mesma pergunta respondida 5 vezes em 5 canais diferentes</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Onboarding manual em cada nova ferramenta</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Decisões perdidas em DMs que ninguém arquiva</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Bot que só conhece o canal onde foi adicionado</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Cada SaaS quer assinatura própria</span></li>
-          </ul>
-        </div>
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Com OpenHuman</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Um agente que vê todos os canais conectados</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Memória compartilhada entre threads e fontes</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Captura automática de decisões e contexto</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Respostas consistentes vindas da mesma base</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Custo previsível, sem multiplicar SaaS</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">FRAGMENTAÇêO</div><div class="text-sm">N canais</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">CONTEXTO</div><div class="text-sm">Compartilhado</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">FAN-IN</div><div class="text-sm">Mensagens unificadas</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">CUSTO</div><div class="text-sm">Único</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 3 - Timeline de casos -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">💼 Casos de uso reais</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Quatro perfis onde o OpenHuman já mostra retorno claro hoje. Nêo é "para tudo" — é para esses casos primeiro.
-      </p>
-
-      <div class="space-y-6 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold mb-2">Operações comunitárias</h4>
-            <p class="text-sm text-neutral-400 mb-3">Moderaçêo, onboarding, FAQs de Discord/Slack</p>
-            <p class="text-neutral-300 text-sm">O agente lê mensagens, identifica novatos, responde dúvidas recorrentes consultando a memória local da comunidade e escala para humanos só quando precisa.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold mb-2">Suporte distribuído</h4>
-            <p class="text-sm text-neutral-400 mb-3">WhatsApp, Gmail, Telegram convergindo numa inbox</p>
-            <p class="text-neutral-300 text-sm">Em vez de monitorar três apps, o operador trabalha em uma única tela. O agente classifica, sugere resposta e aprende com as edições humanas.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold mb-2">Automaçêo multi-canal</h4>
-            <p class="text-sm text-neutral-400 mb-3">Webhooks, cron, skills personalizadas</p>
-            <p class="text-neutral-300 text-sm">Evento entra por webhook → memória atualizada → notificaçêo postada no canal certo. Sem Zapier no meio, sem dado vazando.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">4</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold mb-2">Meet com agente</h4>
-            <p class="text-sm text-neutral-400 mb-3">Transcriçêo, action items, captura de decisões</p>
-            <p class="text-neutral-300 text-sm">O <code>meet_agent</code> participa da chamada, transcreve, gera resumos e empurra decisões para a memória — para o agente lembrar na próxima conversa.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">COMMUNITY</div><div class="text-sm">Moderaçêo</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">SUPORTE</div><div class="text-sm">Inbox única</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">AUTOMAÇêO</div><div class="text-sm">Webhooks + cron</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">MEET</div><div class="text-sm">Agente ao vivo</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 4 - Diferenciais -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">⭐ Diferenciais</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Três pilares que separam OpenHuman de chatbots SaaS: <strong class="text-emerald-400">privacidade por construçêo</strong>, <strong class="text-emerald-400">performance nativa</strong> e <strong class="text-emerald-400">abertura auditável</strong>.
-      </p>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔒</span> Por que privacidade local importa</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li><strong>Mensagens privadas:</strong> ler Slack/WhatsApp/iMessage sem espelhar em servidor de terceiros é impossível em SaaS de IA tradicional.</li>
-          <li><strong>Compliance:</strong> GDPR, LGPD e contratos com clientes ficam triviais quando os dados nêo saem da máquina do operador.</li>
-          <li><strong>Continuidade:</strong> serviço fora do ar? OpenHuman continua local — você nêo fica refém de uptime de terceiro.</li>
-        </ul>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-4 flex items-center"><span class="mr-2">🦀</span> Por que Rust + Tauri</h3>
-        <div class="font-mono text-sm bg-dark-900 rounded-lg p-4 text-neutral-300 border border-dark-600">
-<span class="text-emerald-400"># Comparaçêo grossa (instalaçêo típica)</span>
-<span class="text-neutral-400">Electron app similar:</span> ~250 MB
-<span class="text-neutral-400">OpenHuman (Tauri + CEF):</span> ~120 MB
-<span class="text-neutral-400">RAM ociosa:</span>          ~150 MB vs ~400 MB
-<span class="text-neutral-400">Startup:</span>             1-2 s vs 4-6 s
-        </div>
-        <p class="text-neutral-400 text-sm mt-3">Números aproximados, variam por plataforma. O ponto é: o usuário sente.</p>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PRIVACIDADE</div><div class="text-sm">Local-first</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PERFORMANCE</div><div class="text-sm">Rust nativo</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">BINÁRIO</div><div class="text-sm">Tauri enxuto</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">ABERTO</div><div class="text-sm">Auditável</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 5 - Arquitetura macro -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">🧱 Arquitetura macro</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Visêo de 10 mil metros, sem detalhar (isso é o Módulo 1.2). Aqui vale fixar o <strong class="text-emerald-400">vocabulário das três camadas</strong>.
-      </p>
-
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏛️</span> As três camadas em uma frase cada</h3>
-        <ul class="space-y-3 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">①</span><span><strong>Core (Rust):</strong> a inteligência. Domínios, persistência, agente, memória, RPC.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">②</span><span><strong>Shell (Tauri):</strong> o veículo desktop. Janelas, lifecycle, IPC, integraçêo com OS.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">③</span><span><strong>App (React + Vite):</strong> a interface. Telas, navegaçêo, redux, providers — apresenta e orquestra, nêo decide.</span></li>
-        </ul>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica de mentalidade</h3>
-        <p class="text-neutral-300">"Onde mora essa lógica?" deveria ser a primeira pergunta antes de abrir qualquer PR. Resposta errada = código no lugar errado = débito técnico no merge.</p>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">CORE</div><div class="text-sm">Rust autoritativo</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">SHELL</div><div class="text-sm">Tauri desktop</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">APP</div><div class="text-sm">React + Vite</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PONTE</div><div class="text-sm">JSON-RPC</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 6 - Quem deveria usar -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">👥 Quem deveria usar</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Ser honesto sobre o <strong class="text-emerald-400">fit</strong> evita frustraçêo. OpenHuman nêo é para todo mundo — pelo menos nêo hoje.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Fit forte</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Operadores de comunidade ativos em 3+ canais</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Builders / power users desktop</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Equipes pequenas (1-15) com fluxo intenso</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quem prefere local-first por princípio</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Fit fraco (hoje)</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Usuário casual querendo chat genérico</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quem só tem dispositivos móveis</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Empresa que exige multi-tenant em servidor central</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quem nêo quer manter um app instalado</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📱</span> E o iOS?</h3>
-        <p class="text-neutral-300">Existe um cliente iOS <strong>experimental</strong> que conecta no core desktop via tunnel criptografado. Nêo roda core no telefone — é um companheiro. Ver Trilha 4 (Avançado) para detalhes.</p>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PRIMÁRIO</div><div class="text-sm">Desktop</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">USUÁRIO</div><div class="text-sm">Operador / builder</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">EQUIPE</div><div class="text-sm">Pequena/média</div></div>
-        <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">VALOR</div><div class="text-sm">Local-first</div></div>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🌱</span> Resumo do Módulo</h2>
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Personal AI super intelligence</strong><span class="text-neutral-400"> — missêo norteia toda decisêo técnica</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Resolve fragmentaçêo multi-canal</strong><span class="text-neutral-400"> — um agente, contexto compartilhado</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Casos hoje</strong><span class="text-neutral-400"> — community ops, suporte, automaçêo, meet</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Diferenciais</strong><span class="text-neutral-400"> — local-first, Rust+Tauri, open source</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Três camadas</strong><span class="text-neutral-400"> — core Rust, shell Tauri, app React</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Fit honesto</strong><span class="text-neutral-400"> — desktop, operadores, builders, equipes pequenas</span></div></div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3>
-          <p class="text-neutral-300">1.2 — 🏗️ Arquitetura (núcleo Rust in-process, JSON-RPC, CEF, providers React)</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a>
-          <a href="modulo-1-2.html" class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors">Próximo Módulo →</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>OpenHuman Mastery — 2026</p></div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.1)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-rose-400:hover{color:#9f1239}html:not(.dark) .hover\:bg-rose-500\/10:hover{background-color:rgba(225,29,72,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/30{border-color:rgba(108,103,189,.35)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🤖</span> <span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a> <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a> <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuir</span></a> <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshoot</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../../index.html" class="hover:text-emerald-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-emerald-400">Trilha 1</a> <span>/</span> <span class="text-emerald-400">Módulo 1.1</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧭 O que é OpenHuman</h1> <p class="text-lg text-neutral-400 max-w-3xl">Conheça o produto na essência: missão, problema atacado, casos de uso reais e por que ele é diferente de qualquer SaaS de IA que você já usou.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">35</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🎯 Visão e missão</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> A frase-marca do OpenHuman é direta: <strong class="text-emerald-400">"Personal AI super intelligence: local memory, managed services where needed, simple and powerful."</strong> Cada palavra carrega uma decisão arquitetural. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🧬</span> Decomposição da missão</h3> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Personal:</strong> um agente por humano, não um chatbot multi-tenant compartilhado.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Local memory:</strong> embeddings, threads e contexto vivem no seu disco, não em servidores de terceiros.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Managed services where needed:</strong> pragmatismo — usa cloud para LLMs e relays quando faz sentido, sem dogma.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Simple and powerful:</strong> harness aberto, extensível, sem fricção para o usuário final.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica</h3> <p class="text-neutral-300">Toda decisão técnica do OpenHuman pode ser justificada voltando a essa frase. Quando algo parecer estranho na arquitetura, releia a missão — provavelmente faz sentido sob essa luz.</p> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PESSOAL</div><div class="text-sm">Um por usuário</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">LOCAL</div><div class="text-sm">Memória no disco</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PRAGMÁTICO</div><div class="text-sm">Cloud quando útil</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">ABERTO</div><div class="text-sm">Harness extensível</div></div> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">⚠️ Problema que resolve</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Comunidades modernas vivem em uma <strong class="text-emerald-400">diáspora digital</strong>: Slack para o time, Discord para a comunidade pública, WhatsApp para o suporte, Gmail para parceiros, Meet para reuniões, Telegram para o grupo dos VIPs. Ninguém tem o contexto inteiro — nem você, nem seu chatbot. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Sem OpenHuman</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Mesma pergunta respondida 5 vezes em 5 canais diferentes</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Onboarding manual em cada nova ferramenta</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Decisões perdidas em DMs que ninguém arquiva</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Bot que só conhece o canal onde foi adicionado</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Cada SaaS quer assinatura própria</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Com OpenHuman</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Um agente que vê todos os canais conectados</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Memória compartilhada entre threads e fontes</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Captura automática de decisões e contexto</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Respostas consistentes vindas da mesma base</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Custo previsível, sem multiplicar SaaS</span></li> </ul> </div> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">FRAGMENTAÇão</div><div class="text-sm">N canais</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">CONTEXTO</div><div class="text-sm">Compartilhado</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">FAN-IN</div><div class="text-sm">Mensagens unificadas</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">CUSTO</div><div class="text-sm">Único</div></div> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">💼 Casos de uso reais</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Quatro perfis onde o OpenHuman já mostra retorno claro hoje. Não é "para tudo" — é para esses casos primeiro. </p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold mb-2">Operações comunitárias</h4> <p class="text-sm text-neutral-400 mb-3">Moderação, onboarding, FAQs de Discord/Slack</p> <p class="text-neutral-300 text-sm">O agente lê mensagens, identifica novatos, responde dúvidas recorrentes consultando a memória local da comunidade e escala para humanos só quando precisa.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold mb-2">Suporte distribuído</h4> <p class="text-sm text-neutral-400 mb-3">WhatsApp, Gmail, Telegram convergindo numa inbox</p> <p class="text-neutral-300 text-sm">Em vez de monitorar três apps, o operador trabalha em uma única tela. O agente classifica, sugere resposta e aprende com as edições humanas.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold mb-2">Automação multi-canal</h4> <p class="text-sm text-neutral-400 mb-3">Webhooks, cron, skills personalizadas</p> <p class="text-neutral-300 text-sm">Evento entra por webhook → memória atualizada → notificação postada no canal certo. Sem Zapier no meio, sem dado vazando.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">4</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold mb-2">Meet com agente</h4> <p class="text-sm text-neutral-400 mb-3">Transcrição, action items, captura de decisões</p> <p class="text-neutral-300 text-sm">O <code>meet_agent</code> participa da chamada, transcreve, gera resumos e empurra decisões para a memória — para o agente lembrar na próxima conversa.</p> </div> </div> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">COMMUNITY</div><div class="text-sm">Moderação</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">SUPORTE</div><div class="text-sm">Inbox única</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">AUTOMAÇão</div><div class="text-sm">Webhooks + cron</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">MEET</div><div class="text-sm">Agente ao vivo</div></div> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">⭐ Diferenciais</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Três pilares que separam OpenHuman de chatbots SaaS: <strong class="text-emerald-400">privacidade por construção</strong>, <strong class="text-emerald-400">performance nativa</strong> e <strong class="text-emerald-400">abertura auditável</strong>. </p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔒</span> Por que privacidade local importa</h3> <ul class="space-y-2 text-neutral-300"> <li><strong>Mensagens privadas:</strong> ler Slack/WhatsApp/iMessage sem espelhar em servidor de terceiros é impossível em SaaS de IA tradicional.</li> <li><strong>Compliance:</strong> GDPR, LGPD e contratos com clientes ficam triviais quando os dados não saem da máquina do operador.</li> <li><strong>Continuidade:</strong> serviço fora do ar? OpenHuman continua local — você não fica refém de uptime de terceiro.</li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-4 flex items-center"><span class="mr-2">🦀</span> Por que Rust + Tauri</h3> <div class="font-mono text-sm bg-dark-900 rounded-lg p-4 text-neutral-300 border border-dark-600"> <span class="text-emerald-400"># Comparação grossa (instalação típica)</span> <span class="text-neutral-400">Electron app similar:</span> ~250 MB <span class="text-neutral-400">OpenHuman (Tauri + CEF):</span> ~120 MB <span class="text-neutral-400">RAM ociosa:</span> ~150 MB vs ~400 MB <span class="text-neutral-400">Startup:</span> 1-2 s vs 4-6 s </div> <p class="text-neutral-400 text-sm mt-3">Números aproximados, variam por plataforma. O ponto é: o usuário sente.</p> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PRIVACIDADE</div><div class="text-sm">Local-first</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PERFORMANCE</div><div class="text-sm">Rust nativo</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">BINÁRIO</div><div class="text-sm">Tauri enxuto</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">ABERTO</div><div class="text-sm">Auditável</div></div> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🧱 Arquitetura macro</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Visão de 10 mil metros, sem detalhar (isso é o Módulo 1.2). Aqui vale fixar o <strong class="text-emerald-400">vocabulário das três camadas</strong>. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏛️</span> As três camadas em uma frase cada</h3> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">①</span><span><strong>Core (Rust):</strong> a inteligência. Domínios, persistência, agente, memória, RPC.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">②</span><span><strong>Shell (Tauri):</strong> o veículo desktop. Janelas, lifecycle, IPC, integração com OS.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">③</span><span><strong>App (React + Vite):</strong> a interface. Telas, navegação, redux, providers — apresenta e orquestra, não decide.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica de mentalidade</h3> <p class="text-neutral-300">"Onde mora essa lógica?" deveria ser a primeira pergunta antes de abrir qualquer PR. Resposta errada = código no lugar errado = débito técnico no merge.</p> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">CORE</div><div class="text-sm">Rust autoritativo</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">SHELL</div><div class="text-sm">Tauri desktop</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">APP</div><div class="text-sm">React + Vite</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PONTE</div><div class="text-sm">JSON-RPC</div></div> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">👥 Quem deveria usar</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Ser honesto sobre o <strong class="text-emerald-400">fit</strong> evita frustração. OpenHuman não é para todo mundo — pelo menos não hoje. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Fit forte</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Operadores de comunidade ativos em 3+ canais</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Builders / power users desktop</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Equipes pequenas (1-15) com fluxo intenso</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quem prefere local-first por princípio</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Fit fraco (hoje)</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Usuário casual querendo chat genérico</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quem só tem dispositivos móveis</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Empresa que exige multi-tenant em servidor central</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quem não quer manter um app instalado</span></li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📱</span> E o iOS?</h3> <p class="text-neutral-300">Existe um cliente iOS <strong>experimental</strong> que conecta no core desktop via tunnel criptografado. Não roda core no telefone — é um companheiro. Ver Trilha 4 (Avançado) para detalhes.</p> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">PRIMÁRIO</div><div class="text-sm">Desktop</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">USUÁRIO</div><div class="text-sm">Operador / builder</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">EQUIPE</div><div class="text-sm">Pequena/média</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 text-xs font-semibold mb-1">VALOR</div><div class="text-sm">Local-first</div></div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🌱</span> Resumo do Módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Personal AI super intelligence</strong><span class="text-neutral-400"> — missão norteia toda decisão técnica</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Resolve fragmentação multi-canal</strong><span class="text-neutral-400"> — um agente, contexto compartilhado</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Casos hoje</strong><span class="text-neutral-400"> — community ops, suporte, automação, meet</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Diferenciais</strong><span class="text-neutral-400"> — local-first, Rust+Tauri, open source</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Três camadas</strong><span class="text-neutral-400"> — core Rust, shell Tauri, app React</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Fit honesto</strong><span class="text-neutral-400"> — desktop, operadores, builders, equipes pequenas</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">1.2 — 🏗️ Arquitetura (núcleo Rust in-process, JSON-RPC, CEF, providers React)</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a> <a href="modulo-1-2.html" class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>OpenHuman Mastery — 2026</p></div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -429,7 +43,45 @@
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

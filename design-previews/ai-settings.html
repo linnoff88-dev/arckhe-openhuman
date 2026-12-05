@@ -1,20 +1,35 @@
-<!doctype html>
-<html lang="en">
-  <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenHuman · AI settings (preview)</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet" />
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
+<!doctype html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>OpenHuman · AI settings (preview)</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
@@ -44,352 +59,11 @@
             },
           },
         },
-      };
-    </script>
-
-    <script defer src="https://unpkg.com/alpinejs@3.13.5/dist/cdn.min.js"></script>
-    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-
-    <style>
-      html, body {
-        font-family: 'Inter', system-ui, sans-serif;
-        background: #F5F5F5;
-        color: #171717;
-      }
-      [x-cloak] { display: none !important; }
-      .ring-inset { --tw-ring-inset: inset; }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-  </head>
-  <body class="min-h-screen py-8">
-    <!-- Approximates the WrappedSettingsPage container: max-w-lg, rounded-2xl, shadow-soft -->
-    <div class="mx-auto max-w-lg overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-soft">
-      <!-- SettingsHeader (matches real component: px-5 pt-5 pb-3, text-sm font-semibold) -->
-      <div class="px-5 pb-3 pt-5">
-        <div class="flex items-center">
-          <button class="mr-2 flex h-6 w-6 items-center justify-center rounded-full text-stone-500 hover:bg-stone-100">
-            <i data-lucide="chevron-left" class="h-4 w-4"></i>
-          </button>
-          <nav class="mr-1">
-            <ol class="flex items-center gap-1">
-              <li class="flex items-center gap-1">
-                <span class="text-xs text-stone-400">Settings</span>
-                <i data-lucide="chevron-right" class="h-3 w-3 text-stone-300"></i>
-              </li>
-            </ol>
-          </nav>
-          <h2 class="text-sm font-semibold text-stone-900">AI</h2>
-          <span class="ml-auto font-mono text-[9px] uppercase tracking-widest text-stone-300">preview</span>
-        </div>
-      </div>
-
-      <div x-data="aiSettings()" x-init="$nextTick(() => lucide.createIcons())" x-cloak class="space-y-4 p-4">
-        <!-- ─── Cloud providers ─────────────────────────────────────── -->
-        <section class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-semibold uppercase tracking-wide text-stone-500">Cloud providers</h3>
-            <button class="inline-flex items-center gap-1 rounded-md border border-stone-200 px-2 py-1 text-xs font-medium text-stone-700 hover:border-primary-300 hover:bg-primary-50/40 hover:text-primary-700">
-              <i data-lucide="plus" class="h-3 w-3"></i> Add
-            </button>
-          </div>
-
-          <div class="space-y-2">
-            <template x-for="p in draft.cloudProviders" :key="p.id">
-              <div
-                class="group relative flex overflow-hidden rounded-lg border"
-                :class="
+      }; </script> <script defer="defer" src="https://unpkg.com/alpinejs@3.13.5/dist/cdn.min.js"></script> <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script> <style>body,html{font-family:Inter,system-ui,sans-serif;background:#f5f5f5;color:#171717}[x-cloak]{display:none!important}.ring-inset{--tw-ring-inset:inset}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="min-h-screen py-8"> <div class="mx-auto max-w-lg overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-soft"> <div class="px-5 pb-3 pt-5"> <div class="flex items-center"> <button class="mr-2 flex h-6 w-6 items-center justify-center rounded-full text-stone-500 hover:bg-stone-100"> <i data-lucide="chevron-left" class="h-4 w-4"></i> </button> <nav class="mr-1"> <ol class="flex items-center gap-1"> <li class="flex items-center gap-1"> <span class="text-xs text-stone-400">Settings</span> <i data-lucide="chevron-right" class="h-3 w-3 text-stone-300"></i> </li> </ol> </nav> <h2 class="text-sm font-semibold text-stone-900">AI</h2> <span class="ml-auto font-mono text-[9px] uppercase tracking-widest text-stone-300">preview</span> </div> </div> <div x-data="aiSettings()" x-init="$nextTick(() => lucide.createIcons())" x-cloak class="space-y-4 p-4"> <section class="space-y-3"> <div class="flex items-center justify-between"> <h3 class="text-xs font-semibold uppercase tracking-wide text-stone-500">Cloud providers</h3> <button class="inline-flex items-center gap-1 rounded-md border border-stone-200 px-2 py-1 text-xs font-medium text-stone-700 hover:border-primary-300 hover:bg-primary-50/40 hover:text-primary-700"> <i data-lucide="plus" class="h-3 w-3"></i> Add </button> </div> <div class="space-y-2"> <template x-for="p in draft.cloudProviders" :key="p.id"> <div class="group relative flex overflow-hidden rounded-lg border" :class="
                   p.id === draft.primaryCloudId
                     ? 'border-primary-300 bg-primary-50/30 ring-1 ring-primary-100'
                     : 'border-stone-200 bg-stone-50'
-                ">
-                <div class="w-0.5 shrink-0" :class="providerMeta[p.type].rail"></div>
-                <div class="flex flex-1 flex-col gap-2 p-3">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="text-sm font-semibold text-stone-900" x-text="p.label"></span>
-                      <span
-                        x-show="p.id === draft.primaryCloudId"
-                        class="rounded bg-primary-500 px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-widest text-white">
-                        Primary
-                      </span>
-                      <span
-                        class="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium ring-1 ring-inset"
-                        :class="providerMeta[p.type].pill">
-                        <i :data-lucide="providerMeta[p.type].icon" class="h-3 w-3"></i>
-                        <span x-text="providerMeta[p.type].label"></span>
-                      </span>
-                    </div>
-                    <div class="flex shrink-0 items-center gap-0.5">
-                      <button
-                        x-show="p.id !== draft.primaryCloudId"
-                        @click="draft.primaryCloudId = p.id; recordDirty();"
-                        class="rounded px-1.5 py-0.5 text-[11px] font-medium text-primary-600 hover:bg-primary-100/60">
-                        Set primary
-                      </button>
-                      <button class="rounded p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700">
-                        <i data-lucide="pencil-line" class="h-3 w-3"></i>
-                      </button>
-                      <button
-                        x-show="p.type !== 'openhuman'"
-                        class="rounded p-1 text-stone-400 hover:bg-coral-50 hover:text-coral-600">
-                        <i data-lucide="trash-2" class="h-3 w-3"></i>
-                      </button>
-                    </div>
-                  </div>
-                  <template x-if="p.type === 'openhuman'">
-                    <div class="text-xs text-stone-500">Signed-in default · no configuration needed</div>
-                  </template>
-                  <template x-if="p.type !== 'openhuman'">
-                    <dl class="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-[11px]">
-                      <dt class="text-stone-400">Endpoint</dt>
-                      <dd class="truncate font-mono text-stone-700" x-text="p.endpoint"></dd>
-                      <dt class="text-stone-400">Key</dt>
-                      <dd class="flex items-center gap-1 truncate font-mono text-stone-700">
-                        <i data-lucide="key" class="h-2.5 w-2.5 text-stone-400"></i>
-                        <span class="truncate" x-text="p.maskedKey"></span>
-                      </dd>
-                      <dt class="text-stone-400">Model</dt>
-                      <dd class="truncate font-mono text-stone-700" x-text="p.defaultModel"></dd>
-                    </dl>
-                  </template>
-                </div>
-              </div>
-            </template>
-          </div>
-        </section>
-
-        <!-- ─── Local provider ──────────────────────────────────────── -->
-        <section class="space-y-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wide text-stone-500">Local provider</h3>
-
-          <div class="overflow-hidden rounded-lg border border-stone-200 bg-stone-50">
-            <div class="flex items-center gap-2 border-b border-stone-200 px-3 py-2.5">
-              <span class="relative inline-flex h-2 w-2 items-center justify-center">
-                <span class="absolute inset-0 animate-glow-pulse rounded-full bg-sage-500"></span>
-              </span>
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-medium capitalize text-stone-900">running</div>
-                <div class="font-mono text-[10px] text-stone-400">ollama · v0.3.14</div>
-              </div>
-              <button class="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-white px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50">
-                <i data-lucide="power" class="h-3 w-3"></i> Stop
-              </button>
-              <button class="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-white px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50">
-                <i data-lucide="refresh-cw" class="h-3 w-3"></i> Update
-              </button>
-            </div>
-
-            <ul class="divide-y divide-stone-200">
-              <template x-for="m in installedModels" :key="m.id">
-                <li class="flex items-center gap-2 px-3 py-2">
-                  <i data-lucide="cpu" class="h-3 w-3 text-stone-400"></i>
-                  <span class="flex-1 truncate font-mono text-xs text-stone-800" x-text="m.id"></span>
-                  <span class="font-mono text-[10px] text-stone-400" x-text="formatBytes(m.sizeBytes)"></span>
-                  <button class="rounded p-1 text-stone-400 hover:bg-coral-50 hover:text-coral-600">
-                    <i data-lucide="trash-2" class="h-3 w-3"></i>
-                  </button>
-                </li>
-              </template>
-            </ul>
-            <div class="border-t border-stone-200 px-3 py-2">
-              <button class="inline-flex items-center gap-1 rounded-md border border-dashed border-stone-300 bg-white px-2 py-1 text-xs font-medium text-stone-600 hover:border-primary-400 hover:text-primary-700">
-                <i data-lucide="download" class="h-3 w-3"></i> Pull a model
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ─── Workload routing ────────────────────────────────────── -->
-        <section class="space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-semibold uppercase tracking-wide text-stone-500">Workload routing</h3>
-            <div class="inline-flex items-center rounded-full bg-stone-100 p-0.5">
-              <button @click="applyPreset('cloud')" class="rounded-full px-2 py-0.5 text-[10px] font-medium text-stone-600 hover:text-stone-900">
-                Cloud
-              </button>
-              <button @click="applyPreset('local')" class="rounded-full px-2 py-0.5 text-[10px] font-medium text-stone-600 hover:text-stone-900">
-                Local
-              </button>
-              <button @click="applyPreset('mixed')" class="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-stone-900 shadow-subtle ring-1 ring-stone-200">
-                Mixed
-              </button>
-            </div>
-          </div>
-
-          <div class="rounded-lg border border-stone-200 bg-stone-50 px-3">
-            <div class="pt-3">
-              <div class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Chat</div>
-              <div class="divide-y divide-stone-200">
-                <template x-for="w in chatWorkloads" :key="w.id">
-                  <div class="space-y-2 py-2.5" x-data="{ w: w }">
-                    <div class="flex items-start justify-between gap-2">
-                      <div class="min-w-0">
-                        <div class="text-sm font-medium text-stone-900" x-text="w.label"></div>
-                        <div class="truncate text-xs text-stone-500" x-text="w.description"></div>
-                      </div>
-                      <div class="inline-flex shrink-0 items-center rounded bg-stone-100 p-0.5">
-                        <button @click="setRouting(w.id, { kind: 'primary' })" :class="tabClass(draft.routing[w.id].kind === 'primary')">Primary</button>
-                        <button @click="setCloud(w.id)" :class="tabClass(draft.routing[w.id].kind === 'cloud')">Cloud</button>
-                        <button @click="setLocal(w.id)" :class="tabClass(draft.routing[w.id].kind === 'local')">Local</button>
-                      </div>
-                    </div>
-                    <template x-if="draft.routing[w.id].kind === 'primary'">
-                      <div class="text-right font-mono text-[11px] text-stone-400" x-text="'↳ ' + resolvedLabel(w.id)"></div>
-                    </template>
-                    <template x-if="draft.routing[w.id].kind === 'cloud'">
-                      <div class="flex items-center justify-end gap-1.5">
-                        <select
-                          @change="onCloudProviderChange($event, w.id)"
-                          class="rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200">
-                          <template x-for="cp in draft.cloudProviders" :key="cp.id">
-                            <option :value="cp.id" :selected="draft.routing[w.id].providerId === cp.id" x-text="providerMeta[cp.type].label"></option>
-                          </template>
-                        </select>
-                        <template x-if="selectedCloudType(w.id) !== 'openhuman'">
-                          <input
-                            :value="draft.routing[w.id].model"
-                            @input="draft.routing[w.id].model = $event.target.value; recordDirty();"
-                            class="w-28 rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200" />
-                        </template>
-                      </div>
-                    </template>
-                    <template x-if="draft.routing[w.id].kind === 'local'">
-                      <div class="flex justify-end">
-                        <select
-                          @change="draft.routing[w.id].model = $event.target.value; recordDirty();"
-                          class="rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200">
-                          <template x-for="m in installedModels" :key="m.id">
-                            <option :value="m.id" :selected="draft.routing[w.id].model === m.id" x-text="m.id"></option>
-                          </template>
-                        </select>
-                      </div>
-                    </template>
-                  </div>
-                </template>
-              </div>
-            </div>
-
-            <div class="pb-3 pt-3">
-              <div class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Background</div>
-              <div class="divide-y divide-stone-200">
-                <template x-for="w in bgWorkloads" :key="w.id">
-                  <div class="space-y-2 py-2.5" x-data="{ w: w }">
-                    <div class="flex items-start justify-between gap-2">
-                      <div class="min-w-0">
-                        <div class="text-sm font-medium text-stone-900" x-text="w.label"></div>
-                        <div class="truncate text-xs text-stone-500" x-text="w.description"></div>
-                      </div>
-                      <div class="inline-flex shrink-0 items-center rounded bg-stone-100 p-0.5">
-                        <button @click="setRouting(w.id, { kind: 'primary' })" :class="tabClass(draft.routing[w.id].kind === 'primary')">Primary</button>
-                        <button @click="setCloud(w.id)" :class="tabClass(draft.routing[w.id].kind === 'cloud')">Cloud</button>
-                        <button @click="setLocal(w.id)" :class="tabClass(draft.routing[w.id].kind === 'local')">Local</button>
-                      </div>
-                    </div>
-                    <template x-if="draft.routing[w.id].kind === 'primary'">
-                      <div class="text-right font-mono text-[11px] text-stone-400" x-text="'↳ ' + resolvedLabel(w.id)"></div>
-                    </template>
-                    <template x-if="draft.routing[w.id].kind === 'cloud'">
-                      <div class="flex items-center justify-end gap-1.5">
-                        <select
-                          @change="onCloudProviderChange($event, w.id)"
-                          class="rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200">
-                          <template x-for="cp in draft.cloudProviders" :key="cp.id">
-                            <option :value="cp.id" :selected="draft.routing[w.id].providerId === cp.id" x-text="providerMeta[cp.type].label"></option>
-                          </template>
-                        </select>
-                        <template x-if="selectedCloudType(w.id) !== 'openhuman'">
-                          <input
-                            :value="draft.routing[w.id].model"
-                            @input="draft.routing[w.id].model = $event.target.value; recordDirty();"
-                            class="w-28 rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200" />
-                        </template>
-                      </div>
-                    </template>
-                    <template x-if="draft.routing[w.id].kind === 'local'">
-                      <div class="flex justify-end">
-                        <select
-                          @change="draft.routing[w.id].model = $event.target.value; recordDirty();"
-                          class="rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200">
-                          <template x-for="m in installedModels" :key="m.id">
-                            <option :value="m.id" :selected="draft.routing[w.id].model === m.id" x-text="m.id"></option>
-                          </template>
-                        </select>
-                      </div>
-                    </template>
-                  </div>
-                </template>
-              </div>
-            </div>
-          </div>
-
-          <div class="text-[11px] text-stone-500">
-            Primary resolves to
-            <span class="font-mono text-stone-700" x-text="primaryResolvedLabel()"></span>
-          </div>
-        </section>
-
-        <!-- Sticky save bar -->
-        <div
-          x-show="isDirty"
-          x-transition:enter="transition transform duration-300 ease-out"
-          x-transition:enter-start="opacity-0 translate-y-3"
-          x-transition:enter-end="opacity-100 translate-y-0"
-          class="pointer-events-none sticky bottom-3 z-20 flex justify-center px-1">
-          <div class="pointer-events-auto flex w-full items-center gap-2 rounded-lg border border-stone-200 bg-white/95 px-3 py-2 shadow-float backdrop-blur-md">
-            <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-amber-50 text-amber-600">
-              <i data-lucide="circle-alert" class="h-3.5 w-3.5"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-medium text-stone-900">
-                <span x-text="diffSummary.length"></span>
-                unsaved change<span x-text="diffSummary.length === 1 ? '' : 's'"></span>
-              </div>
-              <div class="truncate font-mono text-[10px] text-stone-500" x-text="diffSummaryText()"></div>
-            </div>
-            <button
-              @click="discard()"
-              class="rounded-md border border-stone-200 px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50">
-              Discard
-            </button>
-            <button
-              @click="save()"
-              class="inline-flex items-center gap-1 rounded-md bg-primary-500 px-2.5 py-1 text-xs font-medium text-white hover:bg-primary-600">
-              <i data-lucide="check" class="h-3 w-3"></i> Save
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script>
-      function aiSettings() {
+                "> <div class="w-0.5 shrink-0" :class="providerMeta[p.type].rail"></div> <div class="flex flex-1 flex-col gap-2 p-3"> <div class="flex items-start justify-between gap-2"> <div class="flex flex-wrap items-center gap-1.5"> <span class="text-sm font-semibold text-stone-900" x-text="p.label"></span> <span x-show="p.id === draft.primaryCloudId" class="rounded bg-primary-500 px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-widest text-white"> Primary </span> <span class="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium ring-1 ring-inset" :class="providerMeta[p.type].pill"> <i :data-lucide="providerMeta[p.type].icon" class="h-3 w-3"></i> <span x-text="providerMeta[p.type].label"></span> </span> </div> <div class="flex shrink-0 items-center gap-0.5"> <button x-show="p.id !== draft.primaryCloudId" @click="draft.primaryCloudId = p.id; recordDirty();" class="rounded px-1.5 py-0.5 text-[11px] font-medium text-primary-600 hover:bg-primary-100/60"> Set primary </button> <button class="rounded p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700"> <i data-lucide="pencil-line" class="h-3 w-3"></i> </button> <button x-show="p.type !== 'openhuman'" class="rounded p-1 text-stone-400 hover:bg-coral-50 hover:text-coral-600"> <i data-lucide="trash-2" class="h-3 w-3"></i> </button> </div> </div> <template x-if="p.type === 'openhuman'"> <div class="text-xs text-stone-500">Signed-in default · no configuration needed</div> </template> <template x-if="p.type !== 'openhuman'"> <dl class="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-[11px]"> <dt class="text-stone-400">Endpoint</dt> <dd class="truncate font-mono text-stone-700" x-text="p.endpoint"></dd> <dt class="text-stone-400">Key</dt> <dd class="flex items-center gap-1 truncate font-mono text-stone-700"> <i data-lucide="key" class="h-2.5 w-2.5 text-stone-400"></i> <span class="truncate" x-text="p.maskedKey"></span> </dd> <dt class="text-stone-400">Model</dt> <dd class="truncate font-mono text-stone-700" x-text="p.defaultModel"></dd> </dl> </template> </div> </div> </template> </div> </section> <section class="space-y-3"> <h3 class="text-xs font-semibold uppercase tracking-wide text-stone-500">Local provider</h3> <div class="overflow-hidden rounded-lg border border-stone-200 bg-stone-50"> <div class="flex items-center gap-2 border-b border-stone-200 px-3 py-2.5"> <span class="relative inline-flex h-2 w-2 items-center justify-center"> <span class="absolute inset-0 animate-glow-pulse rounded-full bg-sage-500"></span> </span> <div class="min-w-0 flex-1"> <div class="text-sm font-medium capitalize text-stone-900">running</div> <div class="font-mono text-[10px] text-stone-400">ollama · v0.3.14</div> </div> <button class="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-white px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"> <i data-lucide="power" class="h-3 w-3"></i> Stop </button> <button class="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-white px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"> <i data-lucide="refresh-cw" class="h-3 w-3"></i> Update </button> </div> <ul class="divide-y divide-stone-200"> <template x-for="m in installedModels" :key="m.id"> <li class="flex items-center gap-2 px-3 py-2"> <i data-lucide="cpu" class="h-3 w-3 text-stone-400"></i> <span class="flex-1 truncate font-mono text-xs text-stone-800" x-text="m.id"></span> <span class="font-mono text-[10px] text-stone-400" x-text="formatBytes(m.sizeBytes)"></span> <button class="rounded p-1 text-stone-400 hover:bg-coral-50 hover:text-coral-600"> <i data-lucide="trash-2" class="h-3 w-3"></i> </button> </li> </template> </ul> <div class="border-t border-stone-200 px-3 py-2"> <button class="inline-flex items-center gap-1 rounded-md border border-dashed border-stone-300 bg-white px-2 py-1 text-xs font-medium text-stone-600 hover:border-primary-400 hover:text-primary-700"> <i data-lucide="download" class="h-3 w-3"></i> Pull a model </button> </div> </div> </section> <section class="space-y-3"> <div class="flex items-center justify-between gap-2"> <h3 class="text-xs font-semibold uppercase tracking-wide text-stone-500">Workload routing</h3> <div class="inline-flex items-center rounded-full bg-stone-100 p-0.5"> <button @click="applyPreset('cloud')" class="rounded-full px-2 py-0.5 text-[10px] font-medium text-stone-600 hover:text-stone-900"> Cloud </button> <button @click="applyPreset('local')" class="rounded-full px-2 py-0.5 text-[10px] font-medium text-stone-600 hover:text-stone-900"> Local </button> <button @click="applyPreset('mixed')" class="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-stone-900 shadow-subtle ring-1 ring-stone-200"> Mixed </button> </div> </div> <div class="rounded-lg border border-stone-200 bg-stone-50 px-3"> <div class="pt-3"> <div class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Chat</div> <div class="divide-y divide-stone-200"> <template x-for="w in chatWorkloads" :key="w.id"> <div class="space-y-2 py-2.5" x-data="{ w: w }"> <div class="flex items-start justify-between gap-2"> <div class="min-w-0"> <div class="text-sm font-medium text-stone-900" x-text="w.label"></div> <div class="truncate text-xs text-stone-500" x-text="w.description"></div> </div> <div class="inline-flex shrink-0 items-center rounded bg-stone-100 p-0.5"> <button @click="setRouting(w.id, { kind: 'primary' })" :class="tabClass(draft.routing[w.id].kind === 'primary')">Primary</button> <button @click="setCloud(w.id)" :class="tabClass(draft.routing[w.id].kind === 'cloud')">Cloud</button> <button @click="setLocal(w.id)" :class="tabClass(draft.routing[w.id].kind === 'local')">Local</button> </div> </div> <template x-if="draft.routing[w.id].kind === 'primary'"> <div class="text-right font-mono text-[11px] text-stone-400" x-text="'↳ ' + resolvedLabel(w.id)"></div> </template> <template x-if="draft.routing[w.id].kind === 'cloud'"> <div class="flex items-center justify-end gap-1.5"> <select @change="onCloudProviderChange($event, w.id)" class="rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200"> <template x-for="cp in draft.cloudProviders" :key="cp.id"> <option :value="cp.id" :selected="draft.routing[w.id].providerId === cp.id" x-text="providerMeta[cp.type].label"></option> </template> </select> <template x-if="selectedCloudType(w.id) !== 'openhuman'"> <input :value="draft.routing[w.id].model" @input="draft.routing[w.id].model = $event.target.value; recordDirty();" class="w-28 rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200"> </template> </div> </template> <template x-if="draft.routing[w.id].kind === 'local'"> <div class="flex justify-end"> <select @change="draft.routing[w.id].model = $event.target.value; recordDirty();" class="rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200"> <template x-for="m in installedModels" :key="m.id"> <option :value="m.id" :selected="draft.routing[w.id].model === m.id" x-text="m.id"></option> </template> </select> </div> </template> </div> </template> </div> </div> <div class="pb-3 pt-3"> <div class="text-[10px] font-semibold uppercase tracking-wide text-stone-400">Background</div> <div class="divide-y divide-stone-200"> <template x-for="w in bgWorkloads" :key="w.id"> <div class="space-y-2 py-2.5" x-data="{ w: w }"> <div class="flex items-start justify-between gap-2"> <div class="min-w-0"> <div class="text-sm font-medium text-stone-900" x-text="w.label"></div> <div class="truncate text-xs text-stone-500" x-text="w.description"></div> </div> <div class="inline-flex shrink-0 items-center rounded bg-stone-100 p-0.5"> <button @click="setRouting(w.id, { kind: 'primary' })" :class="tabClass(draft.routing[w.id].kind === 'primary')">Primary</button> <button @click="setCloud(w.id)" :class="tabClass(draft.routing[w.id].kind === 'cloud')">Cloud</button> <button @click="setLocal(w.id)" :class="tabClass(draft.routing[w.id].kind === 'local')">Local</button> </div> </div> <template x-if="draft.routing[w.id].kind === 'primary'"> <div class="text-right font-mono text-[11px] text-stone-400" x-text="'↳ ' + resolvedLabel(w.id)"></div> </template> <template x-if="draft.routing[w.id].kind === 'cloud'"> <div class="flex items-center justify-end gap-1.5"> <select @change="onCloudProviderChange($event, w.id)" class="rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200"> <template x-for="cp in draft.cloudProviders" :key="cp.id"> <option :value="cp.id" :selected="draft.routing[w.id].providerId === cp.id" x-text="providerMeta[cp.type].label"></option> </template> </select> <template x-if="selectedCloudType(w.id) !== 'openhuman'"> <input :value="draft.routing[w.id].model" @input="draft.routing[w.id].model = $event.target.value; recordDirty();" class="w-28 rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200"> </template> </div> </template> <template x-if="draft.routing[w.id].kind === 'local'"> <div class="flex justify-end"> <select @change="draft.routing[w.id].model = $event.target.value; recordDirty();" class="rounded-md border border-stone-300 bg-white px-2 py-1 font-mono text-[11px] text-stone-800 focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-200"> <template x-for="m in installedModels" :key="m.id"> <option :value="m.id" :selected="draft.routing[w.id].model === m.id" x-text="m.id"></option> </template> </select> </div> </template> </div> </template> </div> </div> </div> <div class="text-[11px] text-stone-500"> Primary resolves to <span class="font-mono text-stone-700" x-text="primaryResolvedLabel()"></span> </div> </section> <div x-show="isDirty" x-transition:enter="transition transform duration-300 ease-out" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0" class="pointer-events-none sticky bottom-3 z-20 flex justify-center px-1"> <div class="pointer-events-auto flex w-full items-center gap-2 rounded-lg border border-stone-200 bg-white/95 px-3 py-2 shadow-float backdrop-blur-md"> <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-amber-50 text-amber-600"> <i data-lucide="circle-alert" class="h-3.5 w-3.5"></i> </div> <div class="min-w-0 flex-1"> <div class="text-xs font-medium text-stone-900"> <span x-text="diffSummary.length"></span> unsaved change<span x-text="diffSummary.length === 1 ? '' : 's'"></span> </div> <div class="truncate font-mono text-[10px] text-stone-500" x-text="diffSummaryText()"></div> </div> <button @click="discard()" class="rounded-md border border-stone-200 px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"> Discard </button> <button @click="save()" class="inline-flex items-center gap-1 rounded-md bg-primary-500 px-2.5 py-1 text-xs font-medium text-white hover:bg-primary-600"> <i data-lucide="check" class="h-3 w-3"></i> Save </button> </div> </div> </div> </div> <script> function aiSettings() {
         const providerMeta = {
           openhuman: { label: 'OpenHuman', icon: 'shield', rail: 'bg-primary-500', pill: 'bg-primary-50 text-primary-700 ring-primary-200' },
           openai: { label: 'OpenAI', icon: 'wand', rail: 'bg-sage-500', pill: 'bg-sage-50 text-sage-700 ring-sage-200' },
@@ -552,7 +226,45 @@
           discard() { this.draft = JSON.parse(JSON.stringify(this.saved)); },
           recordDirty() { this.$nextTick(() => lucide.createIcons()); },
         };
-      }
-    </script>
-  </body>
-</html>
+      } </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -1,189 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 5.2 · Testes em 3 níveis | OpenHuman Mastery</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-teal-400 { color: #0d9488; }
-    html:not(.dark) .bg-teal-500\/20 { background-color: rgba(13, 148, 136, 0.12); }
-    html:not(.dark) .bg-teal-500\/10 { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .border-teal-500\/30 { border-color: rgba(13, 148, 136, 0.25); }
-    html:not(.dark) .hover\:bg-teal-500\/30:hover { background-color: rgba(13, 148, 136, 0.18); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    code { background: rgba(13,148,136,0.12); color: #2dd4bf; padding: 1px 6px; border-radius: 4px; font-size: 0.875em; }
-    html:not(.dark) code { background: rgba(13,148,136,0.08); color: #0d9488; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a>
-          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuiçêo</span></a>
-          <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshooting</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-teal-400">Início</a><span>/</span>
-      <a href="index.html" class="hover:text-teal-400">Trilha 5</a><span>/</span>
-      <span class="text-teal-400">Módulo 5.2</span>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.2</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧪 Testes em 3 níveis</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">
-        Vitest co-localizado, mock backend compartilhado, WDIO dual-platform e cargo + mock.
-        Plus o coverage gate de <strong class="text-teal-400">≥80% em linhas alteradas</strong> que bloqueia merge.
-      </p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">50</div><div class="text-xs text-neutral-400">Minutos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Prática</div><div class="text-xs text-neutral-400">Tipo</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- TOPICO 1 - Pirâmide -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">🎯 Três níveis, três responsabilidades</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Cada nível pega <strong class="text-teal-400">uma classe diferente de bug</strong>. Confiar só em E2E é caro e lento;
-        confiar só em unit é cego para integraçêo. Pirâmide tradicional, aplicada ao stack Rust + React + Tauri.
-      </p>
-
-      <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">📊</span> A pirâmide aplicada</h3>
-        <div class="space-y-4">
-          <div class="border-l-4 border-teal-500 pl-4">
-            <h4 class="font-semibold text-white mb-1">Unit (Vitest + cargo test) — base larga</h4>
-            <p class="text-sm text-neutral-300">Rápido (segundos), barato, alta granularidade. Pega bugs de lógica isolada.</p>
-          </div>
-          <div class="border-l-4 border-teal-500 pl-4">
-            <h4 class="font-semibold text-white mb-1">RPC E2E (json_rpc_e2e.rs) — meio</h4>
-            <p class="text-sm text-neutral-300">Médio (dezenas de segundos). Prova o contrato entre Rust e TS pelo transporte real.</p>
-          </div>
-          <div class="border-l-4 border-teal-500 pl-4">
-            <h4 class="font-semibold text-white mb-1">App E2E (WDIO) — topo estreito</h4>
-            <p class="text-sm text-neutral-300">Lento (minutos). Prova o fluxo completo no app empacotado, com webdriver.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra de ouro</h3>
-        <p class="text-neutral-300 text-sm">Teste <strong>comportamento visível ao usuário</strong>, nêo implementaçêo. Se o refactor nêo muda comportamento, o teste nêo deve quebrar. Se quebrou, ou o teste estava errado, ou o refactor mudou comportamento — em ambos os casos, decisêo de produto.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Velocidade</div><div class="text-sm font-semibold text-teal-400">Unit &gt; RPC &gt; E2E</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Foco</div><div class="text-sm font-semibold text-teal-400">Comportamento</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Sem flake</div><div class="text-sm font-semibold text-teal-400">Sem tempo real</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Sem rede</div><div class="text-sm font-semibold text-teal-400">Mock determinístico</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 2 - Vitest -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">⚡ Vitest: rápido e co-localizado</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Testes ficam <strong class="text-teal-400">ao lado do código</strong>, como <code>*.test.ts</code> / <code>*.test.tsx</code>.
-        Pastas <code>__tests__</code> separadas viram cemitério — co-localizaçêo força disciplina.
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto">
-<pre class="text-neutral-300"><span class="text-neutral-500"># Full suite</span>
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 5.2 · Testes em 3 níveis | OpenHuman Mastery</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-teal-400{color:#0d9488}html:not(.dark) .bg-teal-500\/20{background-color:rgba(13,148,136,.12)}html:not(.dark) .bg-teal-500\/10{background-color:rgba(13,148,136,.08)}html:not(.dark) .border-teal-500\/30{border-color:rgba(13,148,136,.25)}html:not(.dark) .hover\:bg-teal-500\/30:hover{background-color:rgba(13,148,136,.18)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) .border-primary\/30{border-color:rgba(108,103,189,.35)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}code{background:rgba(13,148,136,.12);color:#2dd4bf;padding:1px 6px;border-radius:4px;font-size:.875em}html:not(.dark) code{background:rgba(13,148,136,.08);color:#0d9488}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Estratégias</span></a> <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Contribuição</span></a> <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Troubleshooting</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../../index.html" class="hover:text-teal-400">Início</a><span>/</span> <a href="index.html" class="hover:text-teal-400">Trilha 5</a><span>/</span> <span class="text-teal-400">Módulo 5.2</span> </div> </nav> <header class="bg-gradient-to-br from-teal-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-xs font-semibold rounded-full mb-4">MÓDULO 5.2</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧪 Testes em 3 níveis</h1> <p class="text-lg text-neutral-400 max-w-3xl"> Vitest co-localizado, mock backend compartilhado, WDIO dual-platform e cargo + mock. Plus o coverage gate de <strong class="text-teal-400">≥80% em linhas alteradas</strong> que bloqueia merge. </p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">50</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Prática</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🎯 Três níveis, três responsabilidades</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Cada nível pega <strong class="text-teal-400">uma classe diferente de bug</strong>. Confiar só em E2E é caro e lento; confiar só em unit é cego para integração. Pirâmide tradicional, aplicada ao stack Rust + React + Tauri. </p> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">📊</span> A pirâmide aplicada</h3> <div class="space-y-4"> <div class="border-l-4 border-teal-500 pl-4"> <h4 class="font-semibold text-white mb-1">Unit (Vitest + cargo test) — base larga</h4> <p class="text-sm text-neutral-300">Rápido (segundos), barato, alta granularidade. Pega bugs de lógica isolada.</p> </div> <div class="border-l-4 border-teal-500 pl-4"> <h4 class="font-semibold text-white mb-1">RPC E2E (json_rpc_e2e.rs) — meio</h4> <p class="text-sm text-neutral-300">Médio (dezenas de segundos). Prova o contrato entre Rust e TS pelo transporte real.</p> </div> <div class="border-l-4 border-teal-500 pl-4"> <h4 class="font-semibold text-white mb-1">App E2E (WDIO) — topo estreito</h4> <p class="text-sm text-neutral-300">Lento (minutos). Prova o fluxo completo no app empacotado, com webdriver.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra de ouro</h3> <p class="text-neutral-300 text-sm">Teste <strong>comportamento visível ao usuário</strong>, não implementação. Se o refactor não muda comportamento, o teste não deve quebrar. Se quebrou, ou o teste estava errado, ou o refactor mudou comportamento — em ambos os casos, decisão de produto.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Velocidade</div><div class="text-sm font-semibold text-teal-400">Unit &gt; RPC &gt; E2E</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Foco</div><div class="text-sm font-semibold text-teal-400">Comportamento</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Sem flake</div><div class="text-sm font-semibold text-teal-400">Sem tempo real</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Sem rede</div><div class="text-sm font-semibold text-teal-400">Mock determinístico</div></div> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">⚡ Vitest: rápido e co-localizado</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Testes ficam <strong class="text-teal-400">ao lado do código</strong>, como <code>*.test.ts</code> / <code>*.test.tsx</code>. Pastas <code>__tests__</code> separadas viram cemitério — co-localização força disciplina. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto"> <pre class="text-neutral-300"><span class="text-neutral-500"># Full suite</span>
 $ pnpm test
 
 <span class="text-neutral-500"># Com coverage</span>
@@ -197,60 +43,7 @@ $ pnpm debug unit Foo -t "renders" --verbose     <span class="text-neutral-500">
 
 <span class="text-neutral-500"># Ver logs salvos</span>
 $ pnpm debug logs last --tail 100
-</pre>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Bom teste Vitest</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Testa render + interaçêo do usuário</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Usa helpers de <code>app/src/test/</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mocka <code>coreRpcClient</code>, nêo <code>fetch</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Roda em &lt;100ms cada</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Teste frágil</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Asserta estado interno do componente</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Depende de <code>setTimeout</code> real</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Faz request HTTP real</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Cobre só happy path</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Config</div><div class="text-sm font-semibold text-teal-400">vitest.config.ts</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Setup</div><div class="text-sm font-semibold text-teal-400">test/setup.ts</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Helpers</div><div class="text-sm font-semibold text-teal-400">app/src/test/</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Cobertura</div><div class="text-sm font-semibold text-teal-400">lcov.info</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 3 - Mock backend -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">🎭 Mock backend compartilhado</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Um único mock backend serve <strong class="text-teal-400">unit, RPC E2E e WDIO</strong>. Isso elimina drift de
-        comportamento entre níveis. Você muda o mock uma vez, todos os testes veem a nova realidade.
-      </p>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📦</span> Arquivos do mock</h3>
-        <ul class="space-y-2 text-neutral-300 text-sm">
-          <li>• <code>scripts/mock-api-core.mjs</code> — comportamento (handlers, dados in-memory)</li>
-          <li>• <code>scripts/mock-api-server.mjs</code> — server HTTP que expõe o core</li>
-          <li>• <code>app/test/e2e/mock-server.ts</code> — wrapper TS pro WDIO</li>
-        </ul>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto">
-<pre class="text-neutral-300"><span class="text-neutral-500"># Subir o mock manualmente (debug)</span>
+</pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Bom teste Vitest</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Testa render + interação do usuário</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Usa helpers de <code>app/src/test/</code></span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mocka <code>coreRpcClient</code>, não <code>fetch</code></span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Roda em &lt;100ms cada</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Teste frágil</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Asserta estado interno do componente</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Depende de <code>setTimeout</code> real</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Faz request HTTP real</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Cobre só happy path</span></li> </ul> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Config</div><div class="text-sm font-semibold text-teal-400">vitest.config.ts</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Setup</div><div class="text-sm font-semibold text-teal-400">test/setup.ts</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Helpers</div><div class="text-sm font-semibold text-teal-400">app/src/test/</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Cobertura</div><div class="text-sm font-semibold text-teal-400">lcov.info</div></div> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🎭 Mock backend compartilhado</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Um único mock backend serve <strong class="text-teal-400">unit, RPC E2E e WDIO</strong>. Isso elimina drift de comportamento entre níveis. Você muda o mock uma vez, todos os testes veem a nova realidade. </p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📦</span> Arquivos do mock</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• <code>scripts/mock-api-core.mjs</code> — comportamento (handlers, dados in-memory)</li> <li>• <code>scripts/mock-api-server.mjs</code> — server HTTP que expõe o core</li> <li>• <code>app/test/e2e/mock-server.ts</code> — wrapper TS pro WDIO</li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto"> <pre class="text-neutral-300"><span class="text-neutral-500"># Subir o mock manualmente (debug)</span>
 $ pnpm mock:api
 
 <span class="text-neutral-500"># Admin endpoints (uso programático nos testes)</span>
@@ -258,58 +51,7 @@ GET  /__admin/health     <span class="text-neutral-500"># health check</span>
 POST /__admin/reset      <span class="text-neutral-500"># volta ao estado inicial</span>
 POST /__admin/behavior   <span class="text-neutral-500"># injeta erro / latência / shape</span>
 GET  /__admin/requests   <span class="text-neutral-500"># lista requests recebidas</span>
-</pre>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🔄</span> Padrêo de uso em spec</h3>
-        <p class="text-neutral-300 text-sm mb-3">Antes de cada teste, faça <code>POST /__admin/reset</code> e configure o cenário via <code>/__admin/behavior</code>. Depois assertee usando <code>/__admin/requests</code> pra verificar que a UI chamou o que devia.</p>
-        <p class="text-neutral-300 text-sm">Resultado: testes determinísticos, sem ordem dependente, sem flake por estado residual.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Determinismo</div><div class="text-sm font-semibold text-teal-400">/__admin/reset</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Falhas</div><div class="text-sm font-semibold text-teal-400">/__admin/behavior</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Asserçêo</div><div class="text-sm font-semibold text-teal-400">/__admin/requests</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Único mock</div><div class="text-sm font-semibold text-teal-400">Sem drift</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 4 - WDIO -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">🌐 WDIO em dois sistemas</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        E2E roda contra o <strong class="text-teal-400">app empacotado</strong>, nêo contra dev server. CI usa Linux com
-        <code>tauri-driver</code>; dev local em macOS usa Appium Mac2 sobre o <code>.app</code>. Os dois caminhos têm que
-        funcionar antes do PR.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-          <h4 class="font-bold text-blue-400 mb-4">🐧 Linux (CI)</h4>
-          <ul class="space-y-2 text-neutral-300 text-sm">
-            <li>• <code>tauri-driver</code> + WebDriver :4444</li>
-            <li>• Sem janelas reais (headless)</li>
-            <li>• Usa Docker compose se necessário</li>
-            <li><code>docker compose -f e2e/docker-compose.yml run --rm e2e</code></li>
-          </ul>
-        </div>
-        <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-          <h4 class="font-bold text-purple-400 mb-4">🍎 macOS (local)</h4>
-          <ul class="space-y-2 text-neutral-300 text-sm">
-            <li>• Appium Mac2 (XCUITest :4723)</li>
-            <li>• Roda sobre o <code>.app</code> bundle</li>
-            <li>• Requer build prévio (<code>pnpm test:e2e:build</code>)</li>
-            <li>• Helpers nativos via <code>clickNativeButton</code></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto">
-<pre class="text-neutral-300"><span class="text-neutral-500"># Build + roda spec único (cria workspace temp limpo)</span>
+</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🔄</span> Padrão de uso em spec</h3> <p class="text-neutral-300 text-sm mb-3">Antes de cada teste, faça <code>POST /__admin/reset</code> e configure o cenário via <code>/__admin/behavior</code>. Depois assertee usando <code>/__admin/requests</code> pra verificar que a UI chamou o que devia.</p> <p class="text-neutral-300 text-sm">Resultado: testes determinísticos, sem ordem dependente, sem flake por estado residual.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Determinismo</div><div class="text-sm font-semibold text-teal-400">/__admin/reset</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Falhas</div><div class="text-sm font-semibold text-teal-400">/__admin/behavior</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Asserção</div><div class="text-sm font-semibold text-teal-400">/__admin/requests</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Único mock</div><div class="text-sm font-semibold text-teal-400">Sem drift</div></div> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🌐 WDIO em dois sistemas</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> E2E roda contra o <strong class="text-teal-400">app empacotado</strong>, não contra dev server. CI usa Linux com <code>tauri-driver</code>; dev local em macOS usa Appium Mac2 sobre o <code>.app</code>. Os dois caminhos têm que funcionar antes do PR. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">🐧 Linux (CI)</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• <code>tauri-driver</code> + WebDriver :4444</li> <li>• Sem janelas reais (headless)</li> <li>• Usa Docker compose se necessário</li> <li><code>docker compose -f e2e/docker-compose.yml run --rm e2e</code></li> </ul> </div> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">🍎 macOS (local)</h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• Appium Mac2 (XCUITest :4723)</li> <li>• Roda sobre o <code>.app</code> bundle</li> <li>• Requer build prévio (<code>pnpm test:e2e:build</code>)</li> <li>• Helpers nativos via <code>clickNativeButton</code></li> </ul> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto"> <pre class="text-neutral-300"><span class="text-neutral-500"># Build + roda spec único (cria workspace temp limpo)</span>
 $ pnpm test:e2e:build
 $ bash app/scripts/e2e-run-spec.sh test/e2e/specs/smoke.spec.ts smoke
 
@@ -318,40 +60,7 @@ $ pnpm test:e2e:all:flows
 
 <span class="text-neutral-500"># Debug runner</span>
 $ pnpm debug e2e test/e2e/specs/cron-jobs-flow.spec.ts cron-jobs --verbose
-</pre>
-      </div>
-
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Cuidado</h3>
-        <ul class="space-y-2 text-neutral-300 text-sm">
-          <li>• <strong>Nunca</strong> use seletores raw <code>XCUIElementType*</code> — fragiliza demais. Use <code>element-helpers.ts</code>.</li>
-          <li>• Nêo asserte presença de elemento DOM — asserte <strong>outcome</strong> (texto na tela, request no mock).</li>
-          <li>• Cada spec recebe workspace temp limpo via <code>OPENHUMAN_WORKSPACE</code>; nêo vaze estado entre specs.</li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Specs</div><div class="text-sm font-semibold text-teal-400">app/test/e2e/specs/</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Helpers</div><div class="text-sm font-semibold text-teal-400">element-helpers.ts</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Config</div><div class="text-sm font-semibold text-teal-400">wdio.conf.ts</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Workspace</div><div class="text-sm font-semibold text-teal-400">Temp por spec</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 5 - cargo + mock -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">🦀 cargo + mock: provar o contrato</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        <code>tests/json_rpc_e2e.rs</code> é onde o <strong class="text-teal-400">contrato RPC vive</strong>. Rodando contra o
-        mock backend, você prova que a serializaçêo, auth e shape do payload funcionam ponta a ponta — sem
-        precisar de UI.
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto">
-<pre class="text-neutral-300"><span class="text-neutral-500"># Suite Rust completa (sobe o mock automaticamente)</span>
+</pre> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Cuidado</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• <strong>Nunca</strong> use seletores raw <code>XCUIElementType*</code> — fragiliza demais. Use <code>element-helpers.ts</code>.</li> <li>• Não asserte presença de elemento DOM — asserte <strong>outcome</strong> (texto na tela, request no mock).</li> <li>• Cada spec recebe workspace temp limpo via <code>OPENHUMAN_WORKSPACE</code>; não vaze estado entre specs.</li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Specs</div><div class="text-sm font-semibold text-teal-400">app/test/e2e/specs/</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Helpers</div><div class="text-sm font-semibold text-teal-400">element-helpers.ts</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Config</div><div class="text-sm font-semibold text-teal-400">wdio.conf.ts</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Workspace</div><div class="text-sm font-semibold text-teal-400">Temp por spec</div></div> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🦀 cargo + mock: provar o contrato</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> <code>tests/json_rpc_e2e.rs</code> é onde o <strong class="text-teal-400">contrato RPC vive</strong>. Rodando contra o mock backend, você prova que a serialização, auth e shape do payload funcionam ponta a ponta — sem precisar de UI. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 font-mono text-sm overflow-x-auto"> <pre class="text-neutral-300"><span class="text-neutral-500"># Suite Rust completa (sobe o mock automaticamente)</span>
 $ pnpm test:rust
 
 <span class="text-neutral-500"># Um teste específico</span>
@@ -363,116 +72,7 @@ $ bash scripts/test-rust-with-mock.sh --test json_rpc_e2e -- cron::create
 <span class="text-neutral-500"># Debug runner</span>
 $ pnpm debug rust              <span class="text-neutral-500"># tudo</span>
 $ pnpm debug rust json_rpc_e2e <span class="text-neutral-500"># filtrado</span>
-</pre>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🧰</span> O que testar aqui</h3>
-        <ul class="space-y-2 text-neutral-300 text-sm">
-          <li>• Cada método RPC novo: happy path + erros de validaçêo</li>
-          <li>• Auth: chamada sem bearer → 401</li>
-          <li>• Shape: response casa com o que a UI vai parsear</li>
-          <li>• Lifecycle: create → list → update → delete numa única sequência</li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Suite</div><div class="text-sm font-semibold text-teal-400">tests/json_rpc_e2e.rs</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Wrapper</div><div class="text-sm font-semibold text-teal-400">test-rust-with-mock</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Auth</div><div class="text-sm font-semibold text-teal-400">Bearer token</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Lifecycle</div><div class="text-sm font-semibold text-teal-400">CRUD em sequência</div></div>
-      </div>
-    </section>
-
-    <!-- TOPICO 6 - Coverage gate -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">📊 Coverage gate ≥80%</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Nêo é cobertura global — é cobertura nas <strong class="text-teal-400">linhas que você acabou de mudar</strong>.
-        <code>diff-cover</code> roda no CI sobre o LCOV mergeado de Vitest + <code>cargo-llvm-cov</code> (core + Tauri shell).
-        Abaixo de 80%? PR nêo merge.
-      </p>
-
-      <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">⚙️</span> Como funciona</h3>
-        <ol class="space-y-2 text-neutral-300 text-sm">
-          <li><strong class="text-teal-400">1.</strong> CI roda <code>pnpm test:coverage</code> → gera <code>app/coverage/lcov.info</code></li>
-          <li><strong class="text-teal-400">2.</strong> CI roda <code>cargo-llvm-cov</code> sobre core + Tauri → gera LCOVs adicionais</li>
-          <li><strong class="text-teal-400">3.</strong> Workflow merge dos LCOVs</li>
-          <li><strong class="text-teal-400">4.</strong> <code>diff-cover</code> compara contra o diff do PR</li>
-          <li><strong class="text-teal-400">5.</strong> Falha se &lt;80% das linhas alteradas têm cobertura</li>
-        </ol>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Estratégia que passa</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Testar happy path <strong>e</strong> edge cases</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Cobrir <code>match</code>/<code>if</code> com branches</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Testar erros (<code>RpcOutcome::Err</code>)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Rodar coverage local antes de pushar</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Como falhar</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Adicionar lógica nova sem teste</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Testar só <code>render()</code> e ignorar interações</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Marcar todo <code>else</code> como "raro"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Esperar CI mostrar e só depois adicionar testes</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300 text-sm">Antes de pushar, rode <code>pnpm test:coverage</code> e olhe o <code>lcov-report/index.html</code>. Você vê em vermelho exatamente quais linhas precisam de teste. Resolva ali, evite o vai-e-vem com o CI.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Gate</div><div class="text-sm font-semibold text-teal-400">≥80% diff lines</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Tool</div><div class="text-sm font-semibold text-teal-400">diff-cover</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Rust</div><div class="text-sm font-semibold text-teal-400">cargo-llvm-cov</div></div>
-        <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Workflow</div><div class="text-sm font-semibold text-teal-400">coverage.yml</div></div>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Resumo do Módulo</h2>
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Três níveis</strong><span class="text-neutral-400"> — unit rápido, RPC médio, E2E lento mas completo</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Vitest co-localizado</strong><span class="text-neutral-400"> — testes ao lado do código, helpers compartilhados</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Mock backend único</strong><span class="text-neutral-400"> — admin endpoints (reset/behavior/requests)</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">WDIO dual-platform</strong><span class="text-neutral-400"> — tauri-driver no Linux, Appium Mac2 no macOS</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">cargo + mock</strong><span class="text-neutral-400"> — json_rpc_e2e prova contrato pelo transporte</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Coverage gate ≥80%</strong><span class="text-neutral-400"> — diff-cover em linhas alteradas, bloqueia merge</span></div></div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-teal-400 mb-2">Próximo Módulo:</h3>
-          <p class="text-neutral-300">5.3 — Git, PRs e CI (fork model, branch, hooks, i18n parity)</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="modulo-5-1.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo Anterior</a>
-          <a href="modulo-5-3.html" class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors">Próximo Módulo →</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>OpenHuman Mastery · 2026 · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🧰</span> O que testar aqui</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• Cada método RPC novo: happy path + erros de validação</li> <li>• Auth: chamada sem bearer → 401</li> <li>• Shape: response casa com o que a UI vai parsear</li> <li>• Lifecycle: create → list → update → delete numa única sequência</li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Suite</div><div class="text-sm font-semibold text-teal-400">tests/json_rpc_e2e.rs</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Wrapper</div><div class="text-sm font-semibold text-teal-400">test-rust-with-mock</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Auth</div><div class="text-sm font-semibold text-teal-400">Bearer token</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Lifecycle</div><div class="text-sm font-semibold text-teal-400">CRUD em sequência</div></div> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">📊 Coverage gate ≥80%</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Não é cobertura global — é cobertura nas <strong class="text-teal-400">linhas que você acabou de mudar</strong>. <code>diff-cover</code> roda no CI sobre o LCOV mergeado de Vitest + <code>cargo-llvm-cov</code> (core + Tauri shell). Abaixo de 80%? PR não merge. </p> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-xl border border-teal-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-teal-400 mb-4 flex items-center"><span class="mr-2">⚙️</span> Como funciona</h3> <ol class="space-y-2 text-neutral-300 text-sm"> <li><strong class="text-teal-400">1.</strong> CI roda <code>pnpm test:coverage</code> → gera <code>app/coverage/lcov.info</code></li> <li><strong class="text-teal-400">2.</strong> CI roda <code>cargo-llvm-cov</code> sobre core + Tauri → gera LCOVs adicionais</li> <li><strong class="text-teal-400">3.</strong> Workflow merge dos LCOVs</li> <li><strong class="text-teal-400">4.</strong> <code>diff-cover</code> compara contra o diff do PR</li> <li><strong class="text-teal-400">5.</strong> Falha se &lt;80% das linhas alteradas têm cobertura</li> </ol> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Estratégia que passa</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Testar happy path <strong>e</strong> edge cases</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Cobrir <code>match</code>/<code>if</code> com branches</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Testar erros (<code>RpcOutcome::Err</code>)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Rodar coverage local antes de pushar</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Como falhar</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Adicionar lógica nova sem teste</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Testar só <code>render()</code> e ignorar interações</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Marcar todo <code>else</code> como "raro"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Esperar CI mostrar e só depois adicionar testes</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300 text-sm">Antes de pushar, rode <code>pnpm test:coverage</code> e olhe o <code>lcov-report/index.html</code>. Você vê em vermelho exatamente quais linhas precisam de teste. Resolva ali, evite o vai-e-vem com o CI.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Gate</div><div class="text-sm font-semibold text-teal-400">≥80% diff lines</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Tool</div><div class="text-sm font-semibold text-teal-400">diff-cover</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Rust</div><div class="text-sm font-semibold text-teal-400">cargo-llvm-cov</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-xs text-neutral-500 mb-1">Workflow</div><div class="text-sm font-semibold text-teal-400">coverage.yml</div></div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-teal-900/40 via-dark-800 to-dark-800 rounded-xl border border-teal-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Resumo do Módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Três níveis</strong><span class="text-neutral-400"> — unit rápido, RPC médio, E2E lento mas completo</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Vitest co-localizado</strong><span class="text-neutral-400"> — testes ao lado do código, helpers compartilhados</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Mock backend único</strong><span class="text-neutral-400"> — admin endpoints (reset/behavior/requests)</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">WDIO dual-platform</strong><span class="text-neutral-400"> — tauri-driver no Linux, Appium Mac2 no macOS</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">cargo + mock</strong><span class="text-neutral-400"> — json_rpc_e2e prova contrato pelo transporte</span></div></div> <div class="flex items-start space-x-3"><span class="text-teal-400 mt-1">✓</span><div><strong class="text-white">Coverage gate ≥80%</strong><span class="text-neutral-400"> — diff-cover em linhas alteradas, bloqueia merge</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-teal-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">5.3 — Git, PRs e CI (fork model, branch, hooks, i18n parity)</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="modulo-5-1.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo Anterior</a> <a href="modulo-5-3.html" class="flex-1 text-center px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition-colors">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>OpenHuman Mastery · 2026 · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -483,7 +83,45 @@ $ pnpm debug rust json_rpc_e2e <span class="text-neutral-500"># filtrado</span>
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

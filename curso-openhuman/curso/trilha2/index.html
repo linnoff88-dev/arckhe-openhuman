@@ -1,13 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trilha 2: Instalaçêo & Configuraçêo | OpenHuman Mastery</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Trilha 2: Instalação & Configuração | OpenHuman Mastery</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -17,548 +39,7 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    /* Light mode - Base */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* Light mode - acento BLUE (T2) */
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37, 99, 235, 0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .hover\:bg-blue-500\/30:hover { background-color: rgba(37, 99, 235, 0.18); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .hover\:border-blue-500\/30:hover { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
-
-    /* Light mode - outras trilhas (nav) */
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .hover\:text-rose-400:hover { color: #9f1239; }
-    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(225, 29, 72, 0.08); }
-
-    /* Light mode - remove gradientes */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-
-    /* Light mode - cores especiais */
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-
-    /* Light mode - nav */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-
-    /* Dark mode - bordas suavizadas */
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- NAVIGATION -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🤖</span>
-            <span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors">
-            <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span>
-          </a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10">
-            <span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span>
-          </a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors">
-            <span class="sm:hidden">T3</span><span class="hidden sm:inline">Arquitetura</span>
-          </a>
-          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors">
-            <span class="sm:hidden">T4</span><span class="hidden sm:inline">Domínios</span>
-          </a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors">
-            <span class="sm:hidden">T5</span><span class="hidden sm:inline">Testes</span>
-          </a>
-          <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
-            <span class="sm:hidden">T6</span><span class="hidden sm:inline">Avançado</span>
-          </a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HEADER -->
-  <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">
-        TRILHA 2
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🔧 Instalaçêo & Configuraçêo</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">
-        Do <code class="text-blue-400">git clone</code> ao <code class="text-blue-400">pnpm dev:app</code>. Setup do ambiente, variáveis e o primeiro boot da Tauri shell com o core Rust em processo.
-      </p>
-
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-blue-400">3</div>
-          <div class="text-xs text-neutral-400">Módulos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-blue-400">18</div>
-          <div class="text-xs text-neutral-400">Tópicos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-blue-400">~2h</div>
-          <div class="text-xs text-neutral-400">Duraçêo</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-blue-400">Básico</div>
-          <div class="text-xs text-neutral-400">Nível</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- MAPA DA TRILHA -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-6">Mapa da trilha</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <a href="#modulo-2-1" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-blue-400 font-bold text-sm">2.1</span>
-            <span class="text-xs text-neutral-500">~45 min</span>
-          </div>
-          <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🛠️ Setup do ambiente</h3>
-          <p class="text-xs text-neutral-400">Node, Rust e o CEF vendorizado</p>
-        </a>
-        <a href="#modulo-2-2" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-blue-400 font-bold text-sm">2.2</span>
-            <span class="text-xs text-neutral-500">~40 min</span>
-          </div>
-          <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">⚙️ Variáveis e configuraçêo</h3>
-          <p class="text-xs text-neutral-400">Dois .env, um source of truth</p>
-        </a>
-        <a href="#modulo-2-3" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-blue-400 font-bold text-sm">2.3</span>
-            <span class="text-xs text-neutral-500">~40 min</span>
-          </div>
-          <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🚀 Primeira execuçêo</h3>
-          <p class="text-xs text-neutral-400">Boot, debug e mock API</p>
-        </a>
-      </div>
-    </section>
-
-    <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
-
-    <!-- MODULO 2.1 -->
-    <div id="modulo-2-1" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-blue-400 font-bold">2.1</span>
-          <span class="text-xs text-neutral-500">~45 min</span>
-        </div>
-        <h3 class="text-2xl font-bold mb-2">🛠️ Setup do ambiente</h3>
-        <p class="text-neutral-400 text-sm">Pré-requisitos, fork, dependências e por que o Tauri CLI é vendorizado.</p>
-      </div>
-
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">📋</span>
-            <div><span class="font-medium">Pré-requisitos</span><span class="text-neutral-500 text-sm ml-2">- Node, pnpm e Rust</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Node 20+, pnpm (gerenciado pelo campo <code>packageManager</code> do <code>package.json</code> raiz) e Rust toolchain estável com cargo. Plataformas: macOS, Linux ou Windows.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">O monorepo combina TypeScript (workspace <code>openhuman-app</code>) com o crate Rust <code>openhuman-core</code>. Faltar qualquer toolchain quebra o build.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">pnpm enforced via Corepack; Rust precisa de target nativo; macOS exige Xcode CLT; Linux exige libs de WebKit/CEF.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">🍴</span>
-            <div><span class="font-medium">Fork e clone do repositório</span><span class="text-neutral-500 text-sm ml-2">- Origin é o seu fork</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Contribuiçêo é via fork de <code>tinyhumansai/openhuman</code>. <code>origin</code> aponta para o SEU fork; <code>upstream</code> para o repo oficial (fetch-only).</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Push direto em <code>tinyhumansai</code> polui branches do upstream e ignora code review. Quem clonou upstream direto precisa renomear remotes uma vez.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Nunca trabalhar em <code>main</code>; branchar de <code>upstream/main</code>; PR sempre contra <code>tinyhumansai/openhuman:main</code>.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">📦</span>
-            <div><span class="font-medium">pnpm install</span><span class="text-neutral-500 text-sm ml-2">- Dependências do workspace</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A raiz é um pnpm workspace com <code>openhuman-repo</code> (privado) e o subworkspace <code>app/</code> que contém <code>openhuman-app</code>.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Rodar <code>npm install</code> ou <code>yarn</code> quebra a resoluçêo. O <code>packageManager</code> impõe pnpm via Corepack.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Comandos rodam da raiz; <code>pnpm dev</code> delega para o workspace <code>app</code>; pre-push hooks do Husky rodam <code>pnpm rust:check</code>.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">🧱</span>
-            <div><span class="font-medium">Vendored CEF-aware tauri-cli</span><span class="text-neutral-500 text-sm ml-2">- Stock CLI quebra</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O runtime é CEF (Chromium Embedded Framework). Só a CLI vendorizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code> empacota Chromium em <code>Contents/Frameworks/</code>.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A <code>@tauri-apps/cli</code> oficial gera bundle quebrado: panic em <code>cef::library_loader::LibraryLoader::new</code>. <code>scripts/ensure-tauri-cli.sh</code> garante a CLI correta automaticamente.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>pnpm tauri:ensure</code> roda antes de cada dev/build. Se sobrescrita: <code>cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code>.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">🦀</span>
-            <div><span class="font-medium">cargo check do core</span><span class="text-neutral-500 text-sm ml-2">- openhuman-core CLI</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Validar a lib <code>openhuman</code> e o binário <code>openhuman-core</code> compilam antes de subir a UI. O <code>Cargo.toml</code> raiz define o crate principal.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">O core é a fonte de verdade da lógica de negócio. Falhas aqui aparecem como crashes silenciosos no Tauri.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>cargo check --manifest-path Cargo.toml</code> e <code>cargo build --bin openhuman-core</code>. Tauri shell tem <code>Cargo.toml</code> separado em <code>app/src-tauri/</code>.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">✅</span>
-            <div><span class="font-medium">Verificaçêo do setup</span><span class="text-neutral-500 text-sm ml-2">- typecheck + lint + format</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Rodar <code>pnpm typecheck</code>, <code>pnpm lint</code> e <code>pnpm format:check</code> da raiz para confirmar que tudo compila e está formatado.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sêo os mesmos checks do CI. Passar localmente evita PR vermelho.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">ESLint <code>--cache</code>; Prettier + cargo fmt; <code>typecheck</code> e <code>compile</code> sêo aliases (<code>tsc --noEmit</code> no workspace <code>app</code>).</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <a href="modulo-2-1.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MODULO 2.2 -->
-    <div id="modulo-2-2" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-blue-400 font-bold">2.2</span>
-          <span class="text-xs text-neutral-500">~40 min</span>
-        </div>
-        <h3 class="text-2xl font-bold mb-2">⚙️ Variáveis e configuraçêo</h3>
-        <p class="text-neutral-400 text-sm">Dois <code>.env</code>, um <code>config.ts</code>, um TOML do core e o token bearer que cola tudo.</p>
-      </div>
-
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">🗂️</span>
-            <div><span class="font-medium">Arquitetura de configuraçêo</span><span class="text-neutral-500 text-sm ml-2">- Quem lê o quê</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Três camadas: <code>.env</code> raiz (Rust core + shell), <code>app/.env.local</code> (Vite/frontend) e TOML do core em <code>src/arckhe-openhuman/config/schema/</code>.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Misturar camadas é o erro #1 de onboarding. Variáveis <code>VITE_*</code> NêO funcionam no Rust; <code>OPENHUMAN_*</code> NêO chegam no browser.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Só vars <code>VITE_*</code> sêo expostas ao browser. O TOML é carregado por <code>src/arckhe-openhuman/config/schema/load.rs</code> com overrides por env.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">📄</span>
-            <div><span class="font-medium">.env raiz e load-dotenv.sh</span><span class="text-neutral-500 text-sm ml-2">- Core Rust e Tauri shell</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Copiar <code>.env.example</code> para <code>.env</code> e carregar com <code>source scripts/load-dotenv.sh</code>. Tags <code>[required]</code> e <code>[optional]</code> indicam o que precisa preencher.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm"><code>pnpm dev:app</code> já roda <code>load-dotenv.sh</code>. Mas para rodar <code>openhuman-core</code> standalone ou cargo tests, você precisa exportar manualmente.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Variáveis cobrem backend URL, logging, proxy, storage, AI binary overrides. <code>BACKEND_URL</code> default é <code>https://api.tinyhumans.ai</code>.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">🌐</span>
-            <div><span class="font-medium">app/.env.local e VITE_*</span><span class="text-neutral-500 text-sm ml-2">- Frontend Vite</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Copiar <code>app/.env.example</code> para <code>app/.env.local</code>. Vars <code>VITE_*</code> definem RPC URL do core, backend, DSN do Sentry e helpers de dev.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">No desktop, o usuário final NêO precisa setar essas vars — configura tudo na tela de login. Em dev você quer o <code>.env.local</code>.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Default RPC: <code>http://127.0.0.1:7788/rpc</code>. Precedência runtime: tela de login &gt; comando Tauri <code>core_rpc_url</code> &gt; <code>VITE_OPENHUMAN_CORE_RPC_URL</code> &gt; hardcoded.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">📑</span>
-            <div><span class="font-medium">config.ts: single source no frontend</span><span class="text-neutral-500 text-sm ml-2">- Nunca import.meta.env</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>app/src/utils/config.ts</code> centraliza a leitura de variáveis <code>VITE_*</code> e re-exporta. Outros módulos consomem dessa única fonte.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Acessar <code>import.meta.env</code> em qualquer lugar fragmenta config. Mudanças quebram em pontos imprevisíveis.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Regra: <strong>nunca</strong> <code>import.meta.env</code> fora de <code>config.ts</code>. Refatorações tocam um arquivo só.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">🔑</span>
-            <div><span class="font-medium">Variáveis críticas do core</span><span class="text-neutral-500 text-sm ml-2">- TOKEN, WORKSPACE, REUSE</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>OPENHUMAN_CORE_TOKEN</code> (bearer por launch), <code>OPENHUMAN_WORKSPACE</code> (redireciona storage), <code>OPENHUMAN_CORE_REUSE_EXISTING=1</code> (anexa em core externo).</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Em desktop o Tauri seta o TOKEN automático. Em Docker/cloud você precisa gerar (<code>openssl rand -hex 32</code>) e injetar.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Standalone: token escrito em <code>{workspace}/core.token</code> (0o600). E2E cria workspace temp limpo automaticamente.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">🧪</span>
-            <div><span class="font-medium">Modo staging</span><span class="text-neutral-500 text-sm ml-2">- OPENHUMAN_APP_ENV</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>OPENHUMAN_APP_ENV=staging</code> aponta para backend staging e usa workspace <code>~/.openhuman-staging</code>.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Isola dados de produçêo e bate em <code>staging-api.tinyhumans.ai</code>. Essencial para testar features de backend.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Mirror Vite: <code>VITE_OPENHUMAN_APP_ENV=staging</code> e <code>VITE_BACKEND_URL=https://staging-api.tinyhumans.ai</code>.</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <a href="modulo-2-2.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- MODULO 2.3 -->
-    <div id="modulo-2-3" class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-      <div class="p-6 border-b border-dark-600">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-blue-400 font-bold">2.3</span>
-          <span class="text-xs text-neutral-500">~40 min</span>
-        </div>
-        <h3 class="text-2xl font-bold mb-2">🚀 Primeira execuçêo</h3>
-        <p class="text-neutral-400 text-sm">Boot da Tauri shell, debug runners bounded, mock API e quality checks.</p>
-      </div>
-
-      <div class="divide-y divide-dark-600">
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="text-lg">⚡</span>
-            <div><span class="font-medium">dev vs dev:app</span><span class="text-neutral-500 text-sm ml-2">- Vite puro ou Tauri completo</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>pnpm dev</code> sobe só o Vite dev server. <code>pnpm dev:app</code> é o ciclo Tauri desktop completo com runtime CEF e core in-process.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem Tauri você nêo tem o core Rust — invokes de RPC falham. Use <code>dev</code> para iteraçêo de UI pura.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>dev:app</code> carrega env via <code>scripts/load-dotenv.sh</code> e chama <code>pnpm tauri:ensure</code> antes.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="text-lg">🔄</span>
-            <div><span class="font-medium">Fluxo de boot</span><span class="text-neutral-500 text-sm ml-2">- Core in-process, sem sidecar</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Tauri spawna o core como tokio task em processo (<code>CoreProcessHandle</code>). RPC HTTP em <code>127.0.0.1:&lt;port&gt;/rpc</code> autenticado por bearer hex.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">PR #1061 removeu o sidecar binário. <code>pnpm core:stage</code> hoje é no-op (só echo).</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Cmd+Q derruba o core junto com a GUI. Para debug standalone: <code>./target/debug/openhuman-core serve</code>.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="text-lg">🐛</span>
-            <div><span class="font-medium">Debug runners bounded</span><span class="text-neutral-500 text-sm ml-2">- pnpm debug unit/e2e/rust</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Wrappers em <code>scripts/debug/</code> que limitam stdout a tamanho amigável de agente e teiam o log completo em <code>target/debug-logs/</code>.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Vitest/WDIO/cargo direto despejam centenas de linhas. Os wrappers cortam ao essencial e gravam o resto.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>pnpm debug unit Foo</code>, <code>pnpm debug e2e smoke.spec.ts</code>, <code>pnpm debug rust</code>, <code>pnpm debug logs last --tail 100</code>.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="text-lg">🎭</span>
-            <div><span class="font-medium">Mock API server</span><span class="text-neutral-500 text-sm ml-2">- Compartilhado por unit e Rust</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Mock backend em <code>scripts/mock-api-server.mjs</code> com admin endpoints (<code>/__admin/health</code>, <code>/__admin/reset</code>, <code>/__admin/behavior</code>).</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Permite rodar testes sem rede real e sem flakes de timing. Usado por Vitest E2E e Rust tests via <code>scripts/test-rust-with-mock.sh</code>.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Rodar manualmente: <code>pnpm mock:api</code>. Para testes Rust: <code>pnpm test:rust</code> ou <code>bash scripts/test-rust-with-mock.sh --test json_rpc_e2e</code>.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="text-lg">🧹</span>
-            <div><span class="font-medium">Quality checks pré-commit</span><span class="text-neutral-500 text-sm ml-2">- typecheck, lint, format</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>pnpm typecheck</code> (alias <code>compile</code>), <code>pnpm lint</code>, <code>pnpm format</code> e <code>pnpm format:check</code> cobrem TS + Rust simultaneamente.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Husky pre-push roda <code>pnpm rust:check</code>. Coverage gate exige ≥80% nas linhas alteradas — checks locais previnem retrabalho.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>pnpm format</code> roda Prettier write + <code>cargo fmt</code>. <code>--no-verify</code> só para breakage nêo relacionado.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left">
-            <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="text-lg">🔧</span>
-            <div><span class="font-medium">Troubleshooting do primeiro boot</span><span class="text-neutral-500 text-sm ml-2">- CEF panic, porta, token</span></div>
-          </button>
-          <div class="topic-explanation px-6 pb-4">
-            <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-              <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Erros mais comuns: CLI errada (panic CEF), porta 7788 ocupada, token bearer divergente entre core e frontend.</p></div>
-              <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">90% dos problemas de onboarding caem em 3 categorias. Saber identificar economiza horas.</p></div>
-              <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>scripts/print-core-token.sh</code> inspeciona o token ativo. Mudar porta com <code>OPENHUMAN_CORE_PORT</code>. CEF: reinstalar a vendored CLI.</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-        <a href="modulo-2-3.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a>
-      </div>
-    </div>
-
-    <!-- NAVEGACAO INFERIOR -->
-    <div class="flex flex-col sm:flex-row gap-4 mt-12">
-      <a href="../trilha1/index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Trilha 1: Fundamentos</a>
-      <a href="../trilha3/index.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">Trilha 3: Arquitetura →</a>
-    </div>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>OpenHuman Mastery — 2026</p>
-    </div>
-  </footer>
-
-  <script>
-    function toggleTopic(button) {
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:bg-blue-500\/30:hover{background-color:rgba(37,99,235,.18)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:border-blue-500\/30:hover{border-color:rgba(37,99,235,.25)}html:not(.dark) .group:hover .group-hover\:text-blue-400{color:#2563eb}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-rose-400:hover{color:#9f1239}html:not(.dark) .hover\:bg-rose-500\/10:hover{background-color:rgba(225,29,72,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🤖</span> <span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span> </a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span> </a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Arquitetura</span> </a> <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Domínios</span> </a> <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"> <span class="sm:hidden">T5</span><span class="hidden sm:inline">Testes</span> </a> <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"> <span class="sm:hidden">T6</span><span class="hidden sm:inline">Avançado</span> </a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4"> TRILHA 2 </span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🔧 Instalação & Configuração</h1> <p class="text-lg text-neutral-400 max-w-3xl"> Do <code class="text-blue-400">git clone</code> ao <code class="text-blue-400">pnpm dev:app</code>. Setup do ambiente, variáveis e o primeiro boot da Tauri shell com o core Rust em processo. </p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">3</div> <div class="text-xs text-neutral-400">Módulos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">18</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">~2h</div> <div class="text-xs text-neutral-400">Duração</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">Básico</div> <div class="text-xs text-neutral-400">Nível</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-12"> <h2 class="text-2xl font-bold mb-6">Mapa da trilha</h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"> <a href="#modulo-2-1" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"> <span class="text-blue-400 font-bold text-sm">2.1</span> <span class="text-xs text-neutral-500">~45 min</span> </div> <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🛠️ Setup do ambiente</h3> <p class="text-xs text-neutral-400">Node, Rust e o CEF vendorizado</p> </a> <a href="#modulo-2-2" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"> <span class="text-blue-400 font-bold text-sm">2.2</span> <span class="text-xs text-neutral-500">~40 min</span> </div> <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">⚙️ Variáveis e configuração</h3> <p class="text-xs text-neutral-400">Dois .env, um source of truth</p> </a> <a href="#modulo-2-3" class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-5 transition-all"> <div class="flex items-center justify-between mb-2"> <span class="text-blue-400 font-bold text-sm">2.3</span> <span class="text-xs text-neutral-500">~40 min</span> </div> <h3 class="font-semibold mb-1 group-hover:text-blue-400 transition-colors">🚀 Primeira execução</h3> <p class="text-xs text-neutral-400">Boot, debug e mock API</p> </a> </div> </section> <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2> <div id="modulo-2-1" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-blue-400 font-bold">2.1</span> <span class="text-xs text-neutral-500">~45 min</span> </div> <h3 class="text-2xl font-bold mb-2">🛠️ Setup do ambiente</h3> <p class="text-neutral-400 text-sm">Pré-requisitos, fork, dependências e por que o Tauri CLI é vendorizado.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">📋</span> <div><span class="font-medium">Pré-requisitos</span><span class="text-neutral-500 text-sm ml-2">- Node, pnpm e Rust</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Node 20+, pnpm (gerenciado pelo campo <code>packageManager</code> do <code>package.json</code> raiz) e Rust toolchain estável com cargo. Plataformas: macOS, Linux ou Windows.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">O monorepo combina TypeScript (workspace <code>openhuman-app</code>) com o crate Rust <code>openhuman-core</code>. Faltar qualquer toolchain quebra o build.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">pnpm enforced via Corepack; Rust precisa de target nativo; macOS exige Xcode CLT; Linux exige libs de WebKit/CEF.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🍴</span> <div><span class="font-medium">Fork e clone do repositório</span><span class="text-neutral-500 text-sm ml-2">- Origin é o seu fork</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Contribuição é via fork de <code>tinyhumansai/openhuman</code>. <code>origin</code> aponta para o SEU fork; <code>upstream</code> para o repo oficial (fetch-only).</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Push direto em <code>tinyhumansai</code> polui branches do upstream e ignora code review. Quem clonou upstream direto precisa renomear remotes uma vez.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Nunca trabalhar em <code>main</code>; branchar de <code>upstream/main</code>; PR sempre contra <code>tinyhumansai/openhuman:main</code>.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">📦</span> <div><span class="font-medium">pnpm install</span><span class="text-neutral-500 text-sm ml-2">- Dependências do workspace</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A raiz é um pnpm workspace com <code>openhuman-repo</code> (privado) e o subworkspace <code>app/</code> que contém <code>openhuman-app</code>.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Rodar <code>npm install</code> ou <code>yarn</code> quebra a resolução. O <code>packageManager</code> impõe pnpm via Corepack.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Comandos rodam da raiz; <code>pnpm dev</code> delega para o workspace <code>app</code>; pre-push hooks do Husky rodam <code>pnpm rust:check</code>.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🧱</span> <div><span class="font-medium">Vendored CEF-aware tauri-cli</span><span class="text-neutral-500 text-sm ml-2">- Stock CLI quebra</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O runtime é CEF (Chromium Embedded Framework). Só a CLI vendorizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code> empacota Chromium em <code>Contents/Frameworks/</code>.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A <code>@tauri-apps/cli</code> oficial gera bundle quebrado: panic em <code>cef::library_loader::LibraryLoader::new</code>. <code>scripts/ensure-tauri-cli.sh</code> garante a CLI correta automaticamente.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>pnpm tauri:ensure</code> roda antes de cada dev/build. Se sobrescrita: <code>cargo install --locked --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code>.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🦀</span> <div><span class="font-medium">cargo check do core</span><span class="text-neutral-500 text-sm ml-2">- openhuman-core CLI</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Validar a lib <code>openhuman</code> e o binário <code>openhuman-core</code> compilam antes de subir a UI. O <code>Cargo.toml</code> raiz define o crate principal.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">O core é a fonte de verdade da lógica de negócio. Falhas aqui aparecem como crashes silenciosos no Tauri.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>cargo check --manifest-path Cargo.toml</code> e <code>cargo build --bin openhuman-core</code>. Tauri shell tem <code>Cargo.toml</code> separado em <code>app/src-tauri/</code>.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">✅</span> <div><span class="font-medium">Verificação do setup</span><span class="text-neutral-500 text-sm ml-2">- typecheck + lint + format</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Rodar <code>pnpm typecheck</code>, <code>pnpm lint</code> e <code>pnpm format:check</code> da raiz para confirmar que tudo compila e está formatado.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">São os mesmos checks do CI. Passar localmente evita PR vermelho.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">ESLint <code>--cache</code>; Prettier + cargo fmt; <code>typecheck</code> e <code>compile</code> são aliases (<code>tsc --noEmit</code> no workspace <code>app</code>).</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <a href="modulo-2-1.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-2-2" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-blue-400 font-bold">2.2</span> <span class="text-xs text-neutral-500">~40 min</span> </div> <h3 class="text-2xl font-bold mb-2">⚙️ Variáveis e configuração</h3> <p class="text-neutral-400 text-sm">Dois <code>.env</code>, um <code>config.ts</code>, um TOML do core e o token bearer que cola tudo.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🗂️</span> <div><span class="font-medium">Arquitetura de configuração</span><span class="text-neutral-500 text-sm ml-2">- Quem lê o quê</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Três camadas: <code>.env</code> raiz (Rust core + shell), <code>app/.env.local</code> (Vite/frontend) e TOML do core em <code>src/arckhe-openhuman/config/schema/</code>.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Misturar camadas é o erro #1 de onboarding. Variáveis <code>VITE_*</code> Não funcionam no Rust; <code>OPENHUMAN_*</code> Não chegam no browser.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Só vars <code>VITE_*</code> são expostas ao browser. O TOML é carregado por <code>src/arckhe-openhuman/config/schema/load.rs</code> com overrides por env.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">📄</span> <div><span class="font-medium">.env raiz e load-dotenv.sh</span><span class="text-neutral-500 text-sm ml-2">- Core Rust e Tauri shell</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Copiar <code>.env.example</code> para <code>.env</code> e carregar com <code>source scripts/load-dotenv.sh</code>. Tags <code>[required]</code> e <code>[optional]</code> indicam o que precisa preencher.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm"><code>pnpm dev:app</code> já roda <code>load-dotenv.sh</code>. Mas para rodar <code>openhuman-core</code> standalone ou cargo tests, você precisa exportar manualmente.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Variáveis cobrem backend URL, logging, proxy, storage, AI binary overrides. <code>BACKEND_URL</code> default é <code>https://api.tinyhumans.ai</code>.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🌐</span> <div><span class="font-medium">app/.env.local e VITE_*</span><span class="text-neutral-500 text-sm ml-2">- Frontend Vite</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Copiar <code>app/.env.example</code> para <code>app/.env.local</code>. Vars <code>VITE_*</code> definem RPC URL do core, backend, DSN do Sentry e helpers de dev.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">No desktop, o usuário final Não precisa setar essas vars — configura tudo na tela de login. Em dev você quer o <code>.env.local</code>.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Default RPC: <code>http://127.0.0.1:7788/rpc</code>. Precedência runtime: tela de login &gt; comando Tauri <code>core_rpc_url</code> &gt; <code>VITE_OPENHUMAN_CORE_RPC_URL</code> &gt; hardcoded.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">📑</span> <div><span class="font-medium">config.ts: single source no frontend</span><span class="text-neutral-500 text-sm ml-2">- Nunca import.meta.env</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>app/src/utils/config.ts</code> centraliza a leitura de variáveis <code>VITE_*</code> e re-exporta. Outros módulos consomem dessa única fonte.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Acessar <code>import.meta.env</code> em qualquer lugar fragmenta config. Mudanças quebram em pontos imprevisíveis.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Regra: <strong>nunca</strong> <code>import.meta.env</code> fora de <code>config.ts</code>. Refatorações tocam um arquivo só.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🔑</span> <div><span class="font-medium">Variáveis críticas do core</span><span class="text-neutral-500 text-sm ml-2">- TOKEN, WORKSPACE, REUSE</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>OPENHUMAN_CORE_TOKEN</code> (bearer por launch), <code>OPENHUMAN_WORKSPACE</code> (redireciona storage), <code>OPENHUMAN_CORE_REUSE_EXISTING=1</code> (anexa em core externo).</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Em desktop o Tauri seta o TOKEN automático. Em Docker/cloud você precisa gerar (<code>openssl rand -hex 32</code>) e injetar.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Standalone: token escrito em <code>{workspace}/core.token</code> (0o600). E2E cria workspace temp limpo automaticamente.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🧪</span> <div><span class="font-medium">Modo staging</span><span class="text-neutral-500 text-sm ml-2">- OPENHUMAN_APP_ENV</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>OPENHUMAN_APP_ENV=staging</code> aponta para backend staging e usa workspace <code>~/.openhuman-staging</code>.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Isola dados de produção e bate em <code>staging-api.tinyhumans.ai</code>. Essencial para testar features de backend.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Mirror Vite: <code>VITE_OPENHUMAN_APP_ENV=staging</code> e <code>VITE_BACKEND_URL=https://staging-api.tinyhumans.ai</code>.</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <a href="modulo-2-2.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div id="modulo-2-3" class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-blue-400 font-bold">2.3</span> <span class="text-xs text-neutral-500">~40 min</span> </div> <h3 class="text-2xl font-bold mb-2">🚀 Primeira execução</h3> <p class="text-neutral-400 text-sm">Boot da Tauri shell, debug runners bounded, mock API e quality checks.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">⚡</span> <div><span class="font-medium">dev vs dev:app</span><span class="text-neutral-500 text-sm ml-2">- Vite puro ou Tauri completo</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>pnpm dev</code> sobe só o Vite dev server. <code>pnpm dev:app</code> é o ciclo Tauri desktop completo com runtime CEF e core in-process.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sem Tauri você não tem o core Rust — invokes de RPC falham. Use <code>dev</code> para iteração de UI pura.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>dev:app</code> carrega env via <code>scripts/load-dotenv.sh</code> e chama <code>pnpm tauri:ensure</code> antes.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🔄</span> <div><span class="font-medium">Fluxo de boot</span><span class="text-neutral-500 text-sm ml-2">- Core in-process, sem sidecar</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Tauri spawna o core como tokio task em processo (<code>CoreProcessHandle</code>). RPC HTTP em <code>127.0.0.1:&lt;port&gt;/rpc</code> autenticado por bearer hex.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">PR #1061 removeu o sidecar binário. <code>pnpm core:stage</code> hoje é no-op (só echo).</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Cmd+Q derruba o core junto com a GUI. Para debug standalone: <code>./target/debug/openhuman-core serve</code>.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🐛</span> <div><span class="font-medium">Debug runners bounded</span><span class="text-neutral-500 text-sm ml-2">- pnpm debug unit/e2e/rust</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Wrappers em <code>scripts/debug/</code> que limitam stdout a tamanho amigável de agente e teiam o log completo em <code>target/debug-logs/</code>.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Vitest/WDIO/cargo direto despejam centenas de linhas. Os wrappers cortam ao essencial e gravam o resto.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>pnpm debug unit Foo</code>, <code>pnpm debug e2e smoke.spec.ts</code>, <code>pnpm debug rust</code>, <code>pnpm debug logs last --tail 100</code>.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🎭</span> <div><span class="font-medium">Mock API server</span><span class="text-neutral-500 text-sm ml-2">- Compartilhado por unit e Rust</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Mock backend em <code>scripts/mock-api-server.mjs</code> com admin endpoints (<code>/__admin/health</code>, <code>/__admin/reset</code>, <code>/__admin/behavior</code>).</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Permite rodar testes sem rede real e sem flakes de timing. Usado por Vitest E2E e Rust tests via <code>scripts/test-rust-with-mock.sh</code>.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Rodar manualmente: <code>pnpm mock:api</code>. Para testes Rust: <code>pnpm test:rust</code> ou <code>bash scripts/test-rust-with-mock.sh --test json_rpc_e2e</code>.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🧹</span> <div><span class="font-medium">Quality checks pré-commit</span><span class="text-neutral-500 text-sm ml-2">- typecheck, lint, format</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm"><code>pnpm typecheck</code> (alias <code>compile</code>), <code>pnpm lint</code>, <code>pnpm format</code> e <code>pnpm format:check</code> cobrem TS + Rust simultaneamente.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Husky pre-push roda <code>pnpm rust:check</code>. Coverage gate exige ≥80% nas linhas alteradas — checks locais previnem retrabalho.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>pnpm format</code> roda Prettier write + <code>cargo fmt</code>. <code>--no-verify</code> só para breakage não relacionado.</p></div> </div> </div> </div> <div class="topic-item"> <button onclick="toggleTopic(this)" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left"> <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🔧</span> <div><span class="font-medium">Troubleshooting do primeiro boot</span><span class="text-neutral-500 text-sm ml-2">- CEF panic, porta, token</span></div> </button> <div class="topic-explanation px-6 pb-4"> <div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-blue-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Erros mais comuns: CLI errada (panic CEF), porta 7788 ocupada, token bearer divergente entre core e frontend.</p></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">90% dos problemas de onboarding caem em 3 categorias. Saber identificar economiza horas.</p></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm"><code>scripts/print-core-token.sh</code> inspeciona o token ativo. Mudar porta com <code>OPENHUMAN_CORE_PORT</code>. CEF: reinstalar a vendored CLI.</p></div> </div> </div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <a href="modulo-2-3.html" class="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors">Ver Completo</a> </div> </div> <div class="flex flex-col sm:flex-row gap-4 mt-12"> <a href="../trilha1/index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Trilha 1: Fundamentos</a> <a href="../trilha3/index.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">Trilha 3: Arquitetura →</a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>OpenHuman Mastery — 2026</p> </div> </footer> <script> function toggleTopic(button) {
       const topicItem = button.closest('.topic-item');
       const explanation = topicItem.querySelector('.topic-explanation');
       const moduleCard = button.closest('.bg-dark-800');
@@ -583,8 +64,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

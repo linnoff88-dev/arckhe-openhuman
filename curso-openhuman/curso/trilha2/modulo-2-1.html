@@ -1,210 +1,38 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 2.1: Setup do ambiente | OpenHuman Mastery</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 2.1: Setup do ambiente | OpenHuman Mastery</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37, 99, 235, 0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .hover\:bg-blue-500\/30:hover { background-color: rgba(37, 99, 235, 0.18); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .hover\:text-rose-400:hover { color: #9f1239; }
-    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(225, 29, 72, 0.08); }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    /* code box */
-    .code-box { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalaçêo</span></a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Arquitetura</span></a>
-          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Domínios</span></a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Testes</span></a>
-          <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Avançado</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-blue-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-blue-400">Trilha 2</a>
-      <span>/</span>
-      <span class="text-blue-400">Módulo 2.1</span>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.1</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🛠️ Setup do ambiente</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">Pré-requisitos, fork, dependências e o detalhe que derruba 9 em cada 10 instalações: a CLI vendorizada do Tauri.</p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">45</div><div class="text-xs text-neutral-400">Minutos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prática</div><div class="text-xs text-neutral-400">Tipo</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- TÓPICO 1 - Pré-requisitos -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">📋 Pré-requisitos</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        OpenHuman é um <strong class="text-blue-400">monorepo híbrido</strong>: TypeScript no workspace <code>app/</code> e crate Rust <code>openhuman-core</code> na raiz. Antes de qualquer <code>pnpm install</code>, você precisa de três toolchains funcionando em paralelo.
-      </p>
-
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Stack mínima</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Node 20+</strong> (LTS recomendado) — runtime do Vite, ESLint, Vitest</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>pnpm</strong> via <code>corepack enable</code> — versêo fixada pelo campo <code>packageManager</code> do <code>package.json</code> raiz</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Rust stable</strong> via <code>rustup</code> — compila <code>openhuman-core</code> e o Tauri shell</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Git</strong> — fork-based workflow exige remotes <code>origin</code> e <code>upstream</code> distintos</span></li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <h4 class="font-bold text-blue-400 mb-2">🍎 macOS</h4>
-          <p class="text-sm text-neutral-300">Xcode Command Line Tools (<code>xcode-select --install</code>). Brew opcional para utilities.</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <h4 class="font-bold text-blue-400 mb-2">🐧 Linux</h4>
-          <p class="text-sm text-neutral-300">Pacotes de WebKit/GTK + build-essential. CEF runtime exige libs gráficas adicionais.</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <h4 class="font-bold text-blue-400 mb-2">🪟 Windows</h4>
-          <p class="text-sm text-neutral-300">Visual Studio Build Tools + WebView2 runtime (já vem no Windows 11).</p>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">Habilite Corepack <strong>antes</strong> de clonar: <code>corepack enable</code>. Assim o pnpm é instalado automaticamente na versêo correta na primeira vez que você roda qualquer comando no repo. Sem isso, você pode acabar com uma versêo divergente que quebra o lockfile.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Versêo do Node</h4><p class="text-sm text-neutral-300">Use <code>nvm</code> ou <code>fnm</code> para fixar 20.x. Mais novo costuma funcionar mas nêo é garantido.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Toolchain Rust</h4><p class="text-sm text-neutral-300">Estável (nêo nightly). <code>rustup component add rustfmt clippy</code> para format e lint.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Espaço em disco</h4><p class="text-sm text-neutral-300">Reserve ~10 GB. <code>target/</code> Rust e <code>node_modules/</code> crescem rápido.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">RAM</h4><p class="text-sm text-neutral-300">8 GB compila mas sofre. 16 GB+ é confortável para rodar dev:app + cargo check em paralelo.</p></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 2 - Fork e clone -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">🍴 Fork e clone do repositório</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        O fluxo é <strong class="text-blue-400">fork-based</strong>: <code>origin</code> aponta para o SEU fork (pra onde você empurra branches), e <code>upstream</code> aponta para <code>tinyhumansai/openhuman</code> (fetch-only). Esse layout é regra dura no <code>CONTRIBUTING.md</code>.
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Comandos exatos</h3>
-        <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># 1. Forkar tinyhumansai/openhuman no GitHub (UI)
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:bg-blue-500\/30:hover{background-color:rgba(37,99,235,.18)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-rose-400:hover{color:#9f1239}html:not(.dark) .hover\:bg-rose-500\/10:hover{background-color:rgba(225,29,72,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) .border-primary\/30{border-color:rgba(108,103,189,.35)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}.code-box{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Instalação</span></a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Arquitetura</span></a> <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Domínios</span></a> <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Testes</span></a> <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Avançado</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../../index.html" class="hover:text-blue-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-blue-400">Trilha 2</a> <span>/</span> <span class="text-blue-400">Módulo 2.1</span> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🛠️ Setup do ambiente</h1> <p class="text-lg text-neutral-400 max-w-3xl">Pré-requisitos, fork, dependências e o detalhe que derruba 9 em cada 10 instalações: a CLI vendorizada do Tauri.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">45</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prática</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">📋 Pré-requisitos</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> OpenHuman é um <strong class="text-blue-400">monorepo híbrido</strong>: TypeScript no workspace <code>app/</code> e crate Rust <code>openhuman-core</code> na raiz. Antes de qualquer <code>pnpm install</code>, você precisa de três toolchains funcionando em paralelo. </p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Stack mínima</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Node 20+</strong> (LTS recomendado) — runtime do Vite, ESLint, Vitest</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>pnpm</strong> via <code>corepack enable</code> — versão fixada pelo campo <code>packageManager</code> do <code>package.json</code> raiz</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Rust stable</strong> via <code>rustup</code> — compila <code>openhuman-core</code> e o Tauri shell</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Git</strong> — fork-based workflow exige remotes <code>origin</code> e <code>upstream</code> distintos</span></li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-blue-400 mb-2">🍎 macOS</h4> <p class="text-sm text-neutral-300">Xcode Command Line Tools (<code>xcode-select --install</code>). Brew opcional para utilities.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-blue-400 mb-2">🐧 Linux</h4> <p class="text-sm text-neutral-300">Pacotes de WebKit/GTK + build-essential. CEF runtime exige libs gráficas adicionais.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-blue-400 mb-2">🪟 Windows</h4> <p class="text-sm text-neutral-300">Visual Studio Build Tools + WebView2 runtime (já vem no Windows 11).</p> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300">Habilite Corepack <strong>antes</strong> de clonar: <code>corepack enable</code>. Assim o pnpm é instalado automaticamente na versão correta na primeira vez que você roda qualquer comando no repo. Sem isso, você pode acabar com uma versão divergente que quebra o lockfile.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Versão do Node</h4><p class="text-sm text-neutral-300">Use <code>nvm</code> ou <code>fnm</code> para fixar 20.x. Mais novo costuma funcionar mas não é garantido.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Toolchain Rust</h4><p class="text-sm text-neutral-300">Estável (não nightly). <code>rustup component add rustfmt clippy</code> para format e lint.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Espaço em disco</h4><p class="text-sm text-neutral-300">Reserve ~10 GB. <code>target/</code> Rust e <code>node_modules/</code> crescem rápido.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">RAM</h4><p class="text-sm text-neutral-300">8 GB compila mas sofre. 16 GB+ é confortável para rodar dev:app + cargo check em paralelo.</p></div> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🍴 Fork e clone do repositório</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O fluxo é <strong class="text-blue-400">fork-based</strong>: <code>origin</code> aponta para o SEU fork (pra onde você empurra branches), e <code>upstream</code> aponta para <code>tinyhumansai/openhuman</code> (fetch-only). Esse layout é regra dura no <code>CONTRIBUTING.md</code>. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Comandos exatos</h3> <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># 1. Forkar tinyhumansai/openhuman no GitHub (UI)
 # 2. Clonar o SEU fork:
 git clone git@github.com:&lt;your-username&gt;/openhuman.git
 cd openhuman
@@ -216,128 +44,13 @@ git fetch upstream
 # 4. Verificar
 git remote -v
 # origin    git@github.com:&lt;your-username&gt;/openhuman.git  (fetch/push)
-# upstream  git@github.com:tinyhumansai/openhuman.git     (fetch/push)</code></pre>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔄</span> Já clonou upstream direto? Conserte uma vez:</h3>
-        <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code>git remote rename origin upstream
+# upstream  git@github.com:tinyhumansai/openhuman.git     (fetch/push)</code></pre> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔄</span> Já clonou upstream direto? Conserte uma vez:</h3> <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code>git remote rename origin upstream
 git remote add origin git@github.com:&lt;your-username&gt;/openhuman.git
-git fetch upstream</code></pre>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Branchar de <code>upstream/main</code>: <code>git checkout -b feat/x upstream/main</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Push para <code>origin</code> (seu fork)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>PR contra <code>tinyhumansai/openhuman:main</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Manter <code>main</code> local limpo, atualizado por fast-forward</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Push direto em <code>upstream</code> (polui branches do repo oficial)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Commitar em <code>main</code> (CLAUDE.md proíbe explicitamente)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Trocar a URL de <code>origin</code> para upstream</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Usar <code>git push --force</code> em <code>main</code></span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">SSH vs HTTPS</h4><p class="text-sm text-neutral-300">SSH evita prompts de credencial. Gere chave com <code>ssh-keygen -t ed25519</code> e adicione no GitHub.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Sync com upstream</h4><p class="text-sm text-neutral-300"><code>git fetch upstream &amp;&amp; git rebase upstream/main</code> antes de abrir PR para evitar conflitos.</p></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 3 - pnpm install -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">📦 pnpm install: instalando dependências</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Da raiz, <code>pnpm install</code> resolve o workspace inteiro de uma vez — TypeScript, ESLint, Vite, Vitest, Tauri JS APIs e tudo no workspace <code>app/</code>. <strong class="text-blue-400">Use pnpm</strong>: npm e yarn quebram a resoluçêo.
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Comando</h3>
-        <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># Da raiz do repo
+git fetch upstream</code></pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Branchar de <code>upstream/main</code>: <code>git checkout -b feat/x upstream/main</code></span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Push para <code>origin</code> (seu fork)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>PR contra <code>tinyhumansai/openhuman:main</code></span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Manter <code>main</code> local limpo, atualizado por fast-forward</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O que Não fazer</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Push direto em <code>upstream</code> (polui branches do repo oficial)</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Commitar em <code>main</code> (CLAUDE.md proíbe explicitamente)</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Trocar a URL de <code>origin</code> para upstream</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Usar <code>git push --force</code> em <code>main</code></span></li> </ul> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">SSH vs HTTPS</h4><p class="text-sm text-neutral-300">SSH evita prompts de credencial. Gere chave com <code>ssh-keygen -t ed25519</code> e adicione no GitHub.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Sync com upstream</h4><p class="text-sm text-neutral-300"><code>git fetch upstream &amp;&amp; git rebase upstream/main</code> antes de abrir PR para evitar conflitos.</p></div> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">📦 pnpm install: instalando dependências</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Da raiz, <code>pnpm install</code> resolve o workspace inteiro de uma vez — TypeScript, ESLint, Vite, Vitest, Tauri JS APIs e tudo no workspace <code>app/</code>. <strong class="text-blue-400">Use pnpm</strong>: npm e yarn quebram a resolução. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Comando</h3> <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># Da raiz do repo
 pnpm install
 
 # Verificar workspace foi reconhecido
-pnpm -r ls --depth -1</code></pre>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Anatomia do workspace</h3>
-        <ul class="space-y-2 text-neutral-300 text-sm">
-          <li><strong>openhuman-repo</strong> — pacote raiz privado, define scripts agregados e <code>packageManager</code></li>
-          <li><strong>openhuman-app</strong> — workspace <code>app/</code>, React + Vite + Tauri (v0.53.45)</li>
-          <li><strong>packages/tauri-plugin-ptt</strong> — Push-to-Talk plugin (Swift + Rust, iOS-only)</li>
-        </ul>
-      </div>
-
-      <div class="space-y-6 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">1</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Resoluçêo de lockfile</h4>
-            <p class="text-sm text-neutral-400 mb-3">pnpm lê <code>pnpm-lock.yaml</code> e <code>pnpm-workspace.yaml</code>.</p>
-            <p class="text-neutral-300 text-sm">Workspace packages sêo symlinkados — alterações em um pacote sêo vistas pelos outros sem reinstall.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">2</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Husky hooks</h4>
-            <p class="text-sm text-neutral-400 mb-3">Setup automático pós-install.</p>
-            <p class="text-neutral-300 text-sm">Pre-push roda <code>pnpm rust:check</code> — falha se o Tauri shell nêo compila.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">3</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">tauri:ensure invocado</h4>
-            <p class="text-sm text-neutral-400 mb-3">Postinstall garante CLI correta.</p>
-            <p class="text-neutral-300 text-sm">Roda <code>scripts/ensure-tauri-cli.sh</code> — instala a CLI vendorizada se nêo estiver presente.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Comandos da raiz</h4><p class="text-sm text-neutral-300">Sempre rode da raiz — <code>pnpm dev</code> delega para <code>app</code> automaticamente.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Limpando estado</h4><p class="text-sm text-neutral-300">Em problemas: <code>pnpm store prune</code> + <code>rm -rf node_modules &amp;&amp; pnpm install</code>.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Cache do pnpm</h4><p class="text-sm text-neutral-300">Reuso global do <code>.pnpm-store</code> torna reinstalls quase instantâneos.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Workspaces aninhados</h4><p class="text-sm text-neutral-300"><code>pnpm --filter openhuman-app &lt;cmd&gt;</code> direciona comando para subworkspace.</p></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 4 - Vendored CLI -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">🧱 A CLI vendorizada do Tauri (e por que ela existe)</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        O runtime do OpenHuman é <strong class="text-blue-400">CEF</strong> (Chromium Embedded Framework), nêo o WebView nativo padrêo do Tauri. Só a CLI vendorizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code> sabe empacotar Chromium em <code>Contents/Frameworks/</code> do bundle final.
-      </p>
-
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atençêo: stock CLI quebra</h3>
-        <p class="text-neutral-300 mb-3">Usar <code>@tauri-apps/cli</code> oficial produz um bundle <strong>quebrado</strong> que crasha no boot com:</p>
-        <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-3 overflow-x-auto"><code>panic: cef::library_loader::LibraryLoader::new</code></pre>
-        <p class="text-neutral-300 mt-3 text-sm">O panic acontece porque o loader procura Chromium em <code>Contents/Frameworks/</code> e nêo encontra — a CLI stock nêo copia para lá.</p>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Como a vendored CLI entra automaticamente</h3>
-        <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># pnpm dev:app e qualquer cargo tauri script chamam:
+pnpm -r ls --depth -1</code></pre> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Anatomia do workspace</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong>openhuman-repo</strong> — pacote raiz privado, define scripts agregados e <code>packageManager</code></li> <li><strong>openhuman-app</strong> — workspace <code>app/</code>, React + Vite + Tauri (v0.53.45)</li> <li><strong>packages/tauri-plugin-ptt</strong> — Push-to-Talk plugin (Swift + Rust, iOS-only)</li> </ul> </div> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Resolução de lockfile</h4> <p class="text-sm text-neutral-400 mb-3">pnpm lê <code>pnpm-lock.yaml</code> e <code>pnpm-workspace.yaml</code>.</p> <p class="text-neutral-300 text-sm">Workspace packages são symlinkados — alterações em um pacote são vistas pelos outros sem reinstall.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Husky hooks</h4> <p class="text-sm text-neutral-400 mb-3">Setup automático pós-install.</p> <p class="text-neutral-300 text-sm">Pre-push roda <code>pnpm rust:check</code> — falha se o Tauri shell não compila.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">tauri:ensure invocado</h4> <p class="text-sm text-neutral-400 mb-3">Postinstall garante CLI correta.</p> <p class="text-neutral-300 text-sm">Roda <code>scripts/ensure-tauri-cli.sh</code> — instala a CLI vendorizada se não estiver presente.</p> </div> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Comandos da raiz</h4><p class="text-sm text-neutral-300">Sempre rode da raiz — <code>pnpm dev</code> delega para <code>app</code> automaticamente.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Limpando estado</h4><p class="text-sm text-neutral-300">Em problemas: <code>pnpm store prune</code> + <code>rm -rf node_modules &amp;&amp; pnpm install</code>.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Cache do pnpm</h4><p class="text-sm text-neutral-300">Reuso global do <code>.pnpm-store</code> torna reinstalls quase instantâneos.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Workspaces aninhados</h4><p class="text-sm text-neutral-300"><code>pnpm --filter openhuman-app &lt;cmd&gt;</code> direciona comando para subworkspace.</p></div> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🧱 A CLI vendorizada do Tauri (e por que ela existe)</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O runtime do OpenHuman é <strong class="text-blue-400">CEF</strong> (Chromium Embedded Framework), não o WebView nativo padrão do Tauri. Só a CLI vendorizada em <code>app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code> sabe empacotar Chromium em <code>Contents/Frameworks/</code> do bundle final. </p> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção: stock CLI quebra</h3> <p class="text-neutral-300 mb-3">Usar <code>@tauri-apps/cli</code> oficial produz um bundle <strong>quebrado</strong> que crasha no boot com:</p> <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-3 overflow-x-auto"><code>panic: cef::library_loader::LibraryLoader::new</code></pre> <p class="text-neutral-300 mt-3 text-sm">O panic acontece porque o loader procura Chromium em <code>Contents/Frameworks/</code> e não encontra — a CLI stock não copia para lá.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Como a vendored CLI entra automaticamente</h3> <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># pnpm dev:app e qualquer cargo tauri script chamam:
 pnpm tauri:ensure
 
 # Que executa:
@@ -345,172 +58,18 @@ scripts/ensure-tauri-cli.sh
 
 # Se sobrescrita, reinstalar manualmente:
 cargo install --locked \
-  --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code></pre>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">Se algum colega instalou <code>cargo install tauri-cli</code> ou usou <code>cargo install --force</code> em outro projeto, ele pode ter sobrescrito a vendored. O sintoma é <code>pnpm dev:app</code> abrir uma janela em branco que crasha em alguns segundos. <strong>Soluçêo:</strong> rodar o comando de install <code>--path</code> acima.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Sinais de CLI correta</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Janela abre e renderiza UI</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>cargo tauri --version</code> reporta versêo CEF-aware</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Bundle <code>.app</code> tem <code>Frameworks/</code> populado</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Sinais de CLI errada</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Panic em <code>LibraryLoader::new</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Bundle sem <code>Contents/Frameworks/</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Janela abre em branco e fecha</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">iOS é diferente</h4><p class="text-sm text-neutral-300"><code>pnpm tauri:ios:dev</code> usa <code>@tauri-apps/cli@^2</code> stock via <code>npx</code> — iOS nêo usa CEF.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Localizaçêo vendor</h4><p class="text-sm text-neutral-300"><code>app/src-tauri/vendor/tauri-cef/</code> é um fork interno do Tauri com patches CEF.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Por que CEF?</h4><p class="text-sm text-neutral-300">Embedded providers (WhatsApp, Slack, etc.) precisam de Chromium consistente cross-platform.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Lock file</h4><p class="text-sm text-neutral-300"><code>--locked</code> é importante — sem ele <code>cargo install</code> pode pegar versões diferentes de deps.</p></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 5 - cargo check -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">🦀 cargo check do core</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Antes de subir a UI, valide que o <strong class="text-blue-400">crate Rust</strong> compila. Sêo dois <code>Cargo.toml</code>: o da raiz (core) e o do shell Tauri em <code>app/src-tauri/</code>. Cada um precisa do seu check.
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Comandos</h3>
-        <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># Core lib + binário openhuman-core
+  --path app/src-tauri/vendor/tauri-cef/crates/tauri-cli</code></pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300">Se algum colega instalou <code>cargo install tauri-cli</code> ou usou <code>cargo install --force</code> em outro projeto, ele pode ter sobrescrito a vendored. O sintoma é <code>pnpm dev:app</code> abrir uma janela em branco que crasha em alguns segundos. <strong>Solução:</strong> rodar o comando de install <code>--path</code> acima.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Sinais de CLI correta</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Janela abre e renderiza UI</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><code>cargo tauri --version</code> reporta versão CEF-aware</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Bundle <code>.app</code> tem <code>Frameworks/</code> populado</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Sinais de CLI errada</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Panic em <code>LibraryLoader::new</code></span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Bundle sem <code>Contents/Frameworks/</code></span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Janela abre em branco e fecha</span></li> </ul> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">iOS é diferente</h4><p class="text-sm text-neutral-300"><code>pnpm tauri:ios:dev</code> usa <code>@tauri-apps/cli@^2</code> stock via <code>npx</code> — iOS não usa CEF.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Localização vendor</h4><p class="text-sm text-neutral-300"><code>app/src-tauri/vendor/tauri-cef/</code> é um fork interno do Tauri com patches CEF.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Por que CEF?</h4><p class="text-sm text-neutral-300">Embedded providers (WhatsApp, Slack, etc.) precisam de Chromium consistente cross-platform.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Lock file</h4><p class="text-sm text-neutral-300"><code>--locked</code> é importante — sem ele <code>cargo install</code> pode pegar versões diferentes de deps.</p></div> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🦀 cargo check do core</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Antes de subir a UI, valide que o <strong class="text-blue-400">crate Rust</strong> compila. São dois <code>Cargo.toml</code>: o da raiz (core) e o do shell Tauri em <code>app/src-tauri/</code>. Cada um precisa do seu check. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Comandos</h3> <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># Core lib + binário openhuman-core
 cargo check --manifest-path Cargo.toml
 cargo build --manifest-path Cargo.toml --bin openhuman-core
 
 # Tauri shell
 cargo check --manifest-path app/src-tauri/Cargo.toml
 # Atalho equivalente:
-pnpm rust:check</code></pre>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📦</span> Binários auxiliares</h3>
-        <p class="text-neutral-300 text-sm mb-3">O <code>Cargo.toml</code> raiz também define helpers em <code>src/bin/</code>:</p>
-        <ul class="space-y-2 text-neutral-300 text-sm">
-          <li><code>slack-backfill</code> — script para popular histórico Slack</li>
-          <li><code>gmail-backfill-3d</code> — backfill de 3 dias de email</li>
-        </ul>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">⏱️</span> Primeira compilaçêo demora</h3>
-        <p class="text-neutral-300">A primeira <code>cargo build</code> pode levar 5-15 minutos porque baixa e compila ~400 crates. Builds incrementais subsequentes sêo na casa de segundos. Nêo cancele achando que travou.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">check vs build</h4><p class="text-sm text-neutral-300"><code>check</code> só verifica tipos (rápido). <code>build</code> gera o binário linkado.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">target/ compartilhado</h4><p class="text-sm text-neutral-300">Core e shell compartilham deps. Limpar <code>target/</code> recompila tudo.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Release vs debug</h4><p class="text-sm text-neutral-300">Dev usa debug. <code>--release</code> é ~10× mais lento para compilar mas roda muito mais rápido.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Falhas comuns</h4><p class="text-sm text-neutral-300">Faltam libs de sistema (libssl, libwebkit) — instale pelo gerenciador da sua distro.</p></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 6 - Verificaçêo -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">✅ Verificaçêo final do setup</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Quatro comandos confirmam que tudo está pronto. Sêo os <strong class="text-blue-400">mesmos checks do CI</strong> — passar localmente significa que seu PR nêo vai vermelhar por gosto.
-      </p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Check final</h3>
-        <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># Da raiz
+pnpm rust:check</code></pre> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📦</span> Binários auxiliares</h3> <p class="text-neutral-300 text-sm mb-3">O <code>Cargo.toml</code> raiz também define helpers em <code>src/bin/</code>:</p> <ul class="space-y-2 text-neutral-300 text-sm"> <li><code>slack-backfill</code> — script para popular histórico Slack</li> <li><code>gmail-backfill-3d</code> — backfill de 3 dias de email</li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">⏱️</span> Primeira compilação demora</h3> <p class="text-neutral-300">A primeira <code>cargo build</code> pode levar 5-15 minutos porque baixa e compila ~400 crates. Builds incrementais subsequentes são na casa de segundos. Não cancele achando que travou.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">check vs build</h4><p class="text-sm text-neutral-300"><code>check</code> só verifica tipos (rápido). <code>build</code> gera o binário linkado.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">target/ compartilhado</h4><p class="text-sm text-neutral-300">Core e shell compartilham deps. Limpar <code>target/</code> recompila tudo.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Release vs debug</h4><p class="text-sm text-neutral-300">Dev usa debug. <code>--release</code> é ~10× mais lento para compilar mas roda muito mais rápido.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Falhas comuns</h4><p class="text-sm text-neutral-300">Faltam libs de sistema (libssl, libwebkit) — instale pelo gerenciador da sua distro.</p></div> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">✅ Verificação final do setup</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Quatro comandos confirmam que tudo está pronto. São os <strong class="text-blue-400">mesmos checks do CI</strong> — passar localmente significa que seu PR não vai vermelhar por gosto. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⌨️</span> Check final</h3> <pre class="code-box text-sm text-neutral-300 bg-dark-900 rounded-lg p-4 overflow-x-auto"><code># Da raiz
 pnpm typecheck     # tsc --noEmit (alias: pnpm compile)
 pnpm lint          # ESLint --cache
 pnpm format:check  # Prettier check + cargo fmt --check
-pnpm rust:check    # cargo check do Tauri shell</code></pre>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Tudo verde significa</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>TS compila sem erro de tipo</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>ESLint nêo tem violações</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Código formatado (Prettier + rustfmt)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tauri shell Rust compila</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Nêo force push se</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Algum check acima falha</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você nêo rodou format antes</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Husky pre-push reporta erro</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Auto-format antes de commit</h3>
-        <p class="text-neutral-300">Rode <code>pnpm format</code> (sem o <code>:check</code>) periodicamente — ele escreve as correções. Nêo precisa pensar em estilo de código no review.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">typecheck = compile</h4><p class="text-sm text-neutral-300">Sêo aliases no <code>package.json</code> do workspace <code>app</code>. Mesmo comando, dois nomes históricos.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">ESLint --cache</h4><p class="text-sm text-neutral-300">Cache em <code>.eslintcache</code> torna runs subsequentes quase instantâneos.</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">--no-verify</h4><p class="text-sm text-neutral-300">Só use quando o hook falha em código que você NêO tocou (breakage pré-existente).</p></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Coverage gate</h4><p class="text-sm text-neutral-300">CI exige ≥80% de cobertura nas linhas alteradas — testes desde já.</p></div>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📚</span> Resumo do módulo</h2>
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Stack mínima:</strong> <span class="text-neutral-400">Node 20+, pnpm via Corepack, Rust estável, Git com SSH</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Fork-based workflow:</strong> <span class="text-neutral-400"><code>origin</code> = seu fork, <code>upstream</code> = tinyhumansai/openhuman fetch-only</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">pnpm da raiz:</strong> <span class="text-neutral-400">resolve workspace inteiro; npm/yarn quebram resoluçêo</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">CLI vendorizada CEF:</strong> <span class="text-neutral-400">stock cli quebra com panic CEF; <code>pnpm tauri:ensure</code> mantém certa</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Dois Cargo.toml:</strong> <span class="text-neutral-400">core (raiz) e shell (<code>app/src-tauri/</code>)</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Quatro checks finais:</strong> <span class="text-neutral-400">typecheck, lint, format:check, rust:check</span></div></div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3>
-          <p class="text-neutral-300">2.2 - Variáveis e configuraçêo: <code>.env</code> raiz, <code>app/.env.local</code> e o TOML do core</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a>
-          <a href="modulo-2-2.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">Próximo Módulo →</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>OpenHuman Mastery — 2026</p>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+pnpm rust:check    # cargo check do Tauri shell</code></pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Tudo verde significa</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>TS compila sem erro de tipo</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>ESLint não tem violações</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Código formatado (Prettier + rustfmt)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tauri shell Rust compila</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Não force push se</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Algum check acima falha</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você não rodou format antes</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Husky pre-push reporta erro</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Auto-format antes de commit</h3> <p class="text-neutral-300">Rode <code>pnpm format</code> (sem o <code>:check</code>) periodicamente — ele escreve as correções. Não precisa pensar em estilo de código no review.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">typecheck = compile</h4><p class="text-sm text-neutral-300">São aliases no <code>package.json</code> do workspace <code>app</code>. Mesmo comando, dois nomes históricos.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">ESLint --cache</h4><p class="text-sm text-neutral-300">Cache em <code>.eslintcache</code> torna runs subsequentes quase instantâneos.</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">--no-verify</h4><p class="text-sm text-neutral-300">Só use quando o hook falha em código que você Não tocou (breakage pré-existente).</p></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"><h4 class="font-semibold text-blue-400 mb-2">Coverage gate</h4><p class="text-sm text-neutral-300">CI exige ≥80% de cobertura nas linhas alteradas — testes desde já.</p></div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📚</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Stack mínima:</strong> <span class="text-neutral-400">Node 20+, pnpm via Corepack, Rust estável, Git com SSH</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Fork-based workflow:</strong> <span class="text-neutral-400"><code>origin</code> = seu fork, <code>upstream</code> = tinyhumansai/openhuman fetch-only</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">pnpm da raiz:</strong> <span class="text-neutral-400">resolve workspace inteiro; npm/yarn quebram resolução</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">CLI vendorizada CEF:</strong> <span class="text-neutral-400">stock cli quebra com panic CEF; <code>pnpm tauri:ensure</code> mantém certa</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Dois Cargo.toml:</strong> <span class="text-neutral-400">core (raiz) e shell (<code>app/src-tauri/</code>)</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Quatro checks finais:</strong> <span class="text-neutral-400">typecheck, lint, format:check, rust:check</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3> <p class="text-neutral-300">2.2 - Variáveis e configuração: <code>.env</code> raiz, <code>app/.env.local</code> e o TOML do core</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a> <a href="modulo-2-2.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>OpenHuman Mastery — 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -525,7 +84,45 @@ pnpm rust:check    # cargo check do Tauri shell</code></pre>
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

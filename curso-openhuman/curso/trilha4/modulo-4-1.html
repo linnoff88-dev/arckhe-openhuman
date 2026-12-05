@@ -1,181 +1,42 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4.1 RPC e event bus | OpenHuman Mastery</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-amber-400 { color: #6C67BD; }
-    html:not(.dark) .bg-amber-500\/20 { background-color: rgba(217,119,6,0.12); }
-    html:not(.dark) .bg-amber-500\/10 { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .border-amber-500\/30 { border-color: rgba(217,119,6,0.25); }
-    html:not(.dark) .hover\:bg-amber-500\/30:hover { background-color: rgba(217,119,6,0.18); }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .bg-amber-600 { background-color: #b45309; }
-    html:not(.dark) .hover\:bg-amber-500:hover { background-color: #d97706; }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-    .dark .border-dark-600 { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Domínios</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicas Avançadas</span></a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Operaçêo</span></a>
-          <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Maestria</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-amber-400">Início</a><span>/</span>
-      <a href="index.html" class="hover:text-amber-400">Trilha 4</a><span>/</span>
-      <span class="text-amber-400">Módulo 4.1</span>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.1</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🔌 RPC e event bus</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">A coluna vertebral do core. Como cada domínio expõe métodos ao mundo, fala com o renderer sem CORS, e coordena trabalho interno sem virar bola de neve.</p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">50</div><div class="text-xs text-neutral-400">Minutos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Core</div><div class="text-xs text-neutral-400">Tipo</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- TÓPICO 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">🧩 Controller pattern</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Toda funcionalidade do OpenHuman que precisa ser chamada de fora — do React, do CLI, de testes — passa por <strong class="text-amber-400">controllers</strong>. A regra é simples e única: cada domínio em <code>src/arckhe-openhuman/&lt;dom&gt;/</code> declara handlers em <code>rpc.rs</code> e expõe metadados em <code>schemas.rs</code>, registrados num registry central wired em <code>src/core/all.rs</code>.</p>
-
-      <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">⚡</span> Por que registry, nêo match gigante</h3>
-        <p class="text-neutral-300 mb-4">Antigamente <code>src/core/jsonrpc.rs</code> tinha um <code>match method { ... }</code> com todos os domínios. Crescia O(n) por feature, gerava merge conflicts, e impedia geraçêo automática de tipos. O controller registry trocou isso por <em>data-driven dispatch</em>.</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>Adicionar método: tocar 2 arquivos do domínio, zero linha no transport.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>CLI e JSON-RPC compartilham 100% do dispatch — sem desync.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>Schemas servem para validaçêo, autocomplete e documentaçêo.</span></li>
-        </ul>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Estrutura de um domínio</h3>
-        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-amber-400">src/arckhe-openhuman/cron/</span>
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>4.1 RPC e event bus | OpenHuman Mastery</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.font-mono,code,pre{font-family:'JetBrains Mono',monospace}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-amber-400{color:#6c67bd}html:not(.dark) .bg-amber-500\/20{background-color:rgba(217,119,6,.12)}html:not(.dark) .bg-amber-500\/10{background-color:rgba(217,119,6,.08)}html:not(.dark) .border-amber-500\/30{border-color:rgba(217,119,6,.25)}html:not(.dark) .hover\:bg-amber-500\/30:hover{background-color:rgba(217,119,6,.18)}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .bg-amber-600{background-color:#b45309}html:not(.dark) .hover\:bg-amber-500:hover{background-color:#d97706}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">OpenHuman Mastery</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Arquitetura</span></a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Domínios</span></a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Técnicas Avançadas</span></a> <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Operação</span></a> <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Maestria</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../../index.html" class="hover:text-amber-400">Início</a><span>/</span> <a href="index.html" class="hover:text-amber-400">Trilha 4</a><span>/</span> <span class="text-amber-400">Módulo 4.1</span> </div> </nav> <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🔌 RPC e event bus</h1> <p class="text-lg text-neutral-400 max-w-3xl">A coluna vertebral do core. Como cada domínio expõe métodos ao mundo, fala com o renderer sem CORS, e coordena trabalho interno sem virar bola de neve.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">50</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Avançado</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-amber-400">Core</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🧩 Controller pattern</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Toda funcionalidade do OpenHuman que precisa ser chamada de fora — do React, do CLI, de testes — passa por <strong class="text-amber-400">controllers</strong>. A regra é simples e única: cada domínio em <code>src/arckhe-openhuman/&lt;dom&gt;/</code> declara handlers em <code>rpc.rs</code> e expõe metadados em <code>schemas.rs</code>, registrados num registry central wired em <code>src/core/all.rs</code>.</p> <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"><span class="mr-2">⚡</span> Por que registry, não match gigante</h3> <p class="text-neutral-300 mb-4">Antigamente <code>src/core/jsonrpc.rs</code> tinha um <code>match method { ... }</code> com todos os domínios. Crescia O(n) por feature, gerava merge conflicts, e impedia geração automática de tipos. O controller registry trocou isso por <em>data-driven dispatch</em>.</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>Adicionar método: tocar 2 arquivos do domínio, zero linha no transport.</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>CLI e JSON-RPC compartilham 100% do dispatch — sem desync.</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span>Schemas servem para validação, autocomplete e documentação.</span></li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3 text-neutral-100">Estrutura de um domínio</h3> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-amber-400">src/arckhe-openhuman/cron/</span>
 ├── mod.rs           <span class="text-neutral-500">// export-only</span>
 ├── ops.rs           <span class="text-neutral-500">// lógica de negócio</span>
 ├── store.rs         <span class="text-neutral-500">// persistência</span>
 ├── types.rs         <span class="text-neutral-500">// tipos do domínio</span>
 ├── rpc.rs           <span class="text-neutral-500">// handlers async pub fn ...</span>
 ├── schemas.rs       <span class="text-neutral-500">// ControllerSchema + registro</span>
-└── bus.rs           <span class="text-neutral-500">// EventHandler impl</span></pre>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Domínio dono do dado</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">mod.rs leve</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Sem ramos em transport</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Wire em src/core/all.rs</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">📦 RpcOutcome&lt;T&gt;</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">É o <strong class="text-amber-400">Result do core</strong>. Tipo de retorno padronizado para todos os controllers: carrega o valor de sucesso OU um erro estruturado serializável. Sem ele, cada handler inventa formato próprio e o coreRpcClient do frontend vira um if/else infinito.</p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">O contrato</h3>
-        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">pub <span class="text-amber-400">enum</span> RpcOutcome&lt;T&gt; {
+└── bus.rs           <span class="text-neutral-500">// EventHandler impl</span></pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Domínio dono do dado</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">mod.rs leve</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Sem ramos em transport</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Wire em src/core/all.rs</div></div> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">📦 RpcOutcome&lt;T&gt;</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">É o <strong class="text-amber-400">Result do core</strong>. Tipo de retorno padronizado para todos os controllers: carrega o valor de sucesso OU um erro estruturado serializável. Sem ele, cada handler inventa formato próprio e o coreRpcClient do frontend vira um if/else infinito.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3 text-neutral-100">O contrato</h3> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">pub <span class="text-amber-400">enum</span> RpcOutcome&lt;T&gt; {
     Ok(T),
     Err(RpcError),
 }
@@ -186,47 +47,7 @@ pub async fn create_job(params: CreateJobParams) -> RpcOutcome&lt;Job&gt; {
         Ok(job)  => RpcOutcome::Ok(job),
         Err(e)   => RpcOutcome::Err(RpcError::storage(e)),
     }
-}</pre>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Retornar <code>RpcOutcome::Err</code> com mensagem útil para o usuário</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mapear <code>?</code> do Rust para <code>RpcError</code> via <code>From</code></span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Logar o erro original (verbose) antes de devolver versêo sanitizada</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>panic!()</code> dentro de handler — derruba o tokio task</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Devolver <code>Result&lt;Value, String&gt;</code> ad-hoc</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Vazar stack trace ou secret em <code>RpcError.message</code></span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Ok/Err uniforme</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Serializável JSON</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Erro tipado</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Propagaçêo até o renderer</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 3 -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">📋 Schemas e registro</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O <code>schemas.rs</code> de cada domínio é onde os metadados viram código. <code>ControllerSchema</code> descreve nome, descriçêo e campos do método; <code>RegisteredController</code> junta schema com handler. O resultado: o transport nêo precisa saber NADA sobre o domínio.</p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Esqueleto do schemas.rs</h3>
-        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">pub fn all_controller_schemas() -> Vec&lt;ControllerSchema&gt; {
+}</pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Retornar <code>RpcOutcome::Err</code> com mensagem útil para o usuário</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mapear <code>?</code> do Rust para <code>RpcError</code> via <code>From</code></span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Logar o erro original (verbose) antes de devolver versão sanitizada</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O que Não fazer</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><code>panic!()</code> dentro de handler — derruba o tokio task</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Devolver <code>Result&lt;Value, String&gt;</code> ad-hoc</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Vazar stack trace ou secret em <code>RpcError.message</code></span></li> </ul> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Ok/Err uniforme</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Serializável JSON</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Erro tipado</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Propagação até o renderer</div></div> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">📋 Schemas e registro</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">O <code>schemas.rs</code> de cada domínio é onde os metadados viram código. <code>ControllerSchema</code> descreve nome, descrição e campos do método; <code>RegisteredController</code> junta schema com handler. O resultado: o transport não precisa saber NADA sobre o domínio.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3 text-neutral-100">Esqueleto do schemas.rs</h3> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto">pub fn all_controller_schemas() -> Vec&lt;ControllerSchema&gt; {
     vec![
         ControllerSchema {
             name: <span class="text-amber-400">"openhuman.cron_create_job"</span>.into(),
@@ -246,34 +67,7 @@ pub fn all_registered_controllers() -> Vec&lt;RegisteredController&gt; {
 
 fn handle_create_job(params: Map&lt;String, Value&gt;) -> ControllerFuture {
     Box::pin(async move { rpc::create_job(serde_json::from_value(params.into())?).await.into() })
-}</pre>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">Naming convention é rígida: <code>openhuman.&lt;namespace&gt;_&lt;function&gt;</code>. Underscore separa namespace de funçêo; ponto separa app de método. Errar isso quebra <code>autocomplete</code> e a busca em <code>about_app</code>.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">ControllerSchema declarativo</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">FieldSchema required/optional</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">ControllerFuture = Pin&lt;Box&gt;</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Wire em src/core/all.rs</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 4 -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">🌉 core_rpc_relay — por que invoke e nêo fetch</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O core escuta em <code>http://127.0.0.1:&lt;port&gt;/rpc</code> com bearer auth. Você poderia usar <code>fetch()</code> direto do React — e vai funcionar em dev. Mas em produçêo, com headers customizados (Authorization), o browser dispara <strong class="text-red-400">CORS preflight (OPTIONS)</strong> antes da chamada real. Isso quebra silenciosamente.</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ fetch direto (ERRADO)</h4>
-          <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">fetch(<span class="text-red-400">'http://127.0.0.1:9001/rpc'</span>, {
+}</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300">Naming convention é rígida: <code>openhuman.&lt;namespace&gt;_&lt;function&gt;</code>. Underscore separa namespace de função; ponto separa app de método. Errar isso quebra <code>autocomplete</code> e a busca em <code>about_app</code>.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">ControllerSchema declarativo</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">FieldSchema required/optional</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">ControllerFuture = Pin&lt;Box&gt;</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Wire em src/core/all.rs</div></div> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🌉 core_rpc_relay — por que invoke e não fetch</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">O core escuta em <code>http://127.0.0.1:&lt;port&gt;/rpc</code> com bearer auth. Você poderia usar <code>fetch()</code> direto do React — e vai funcionar em dev. Mas em produção, com headers customizados (Authorization), o browser dispara <strong class="text-red-400">CORS preflight (OPTIONS)</strong> antes da chamada real. Isso quebra silenciosamente.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ fetch direto (ERRADO)</h4> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">fetch(<span class="text-red-400">'http://127.0.0.1:9001/rpc'</span>, {
   method: 'POST',
   headers: {
     <span class="text-red-400">'Authorization'</span>: `Bearer ${token}`,
@@ -281,110 +75,21 @@ fn handle_create_job(params: Map&lt;String, Value&gt;) -> ControllerFuture {
   },
   body: JSON.stringify(payload),
 });
-<span class="text-neutral-500">// → OPTIONS preflight → CORS error</span></pre>
-        </div>
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ invoke (CORRETO)</h4>
-          <pre class="font-mono text-xs text-neutral-300 overflow-x-auto"><span class="text-emerald-400">import</span> { invoke } from '@tauri-apps/api/core';
+<span class="text-neutral-500">// → OPTIONS preflight → CORS error</span></pre> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ invoke (CORRETO)</h4> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto"><span class="text-emerald-400">import</span> { invoke } from '@tauri-apps/api/core';
 
 const result = await invoke(<span class="text-emerald-400">'core_rpc_relay'</span>, {
   method: 'openhuman.cron_create_job',
   params: { name, cron },
 });
-<span class="text-neutral-500">// → IPC nativo → core, sem CORS</span></pre>
-        </div>
-      </div>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Por que IPC nativo é melhor</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Token <code>OPENHUMAN_CORE_TOKEN</code> nunca aparece em devtools network panel.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Tauri injeta a porta do core em runtime — frontend nêo precisa adivinhar.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Sem preflight, sem CORS, sem MIME games.</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span><code>coreRpcClient</code> embrulha tudo isso — você nunca chama <code>core_rpc_relay</code> direto.</span></li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">invoke contorna CORS</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">core_rpc_token expõe bearer</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Porta dinâmica por launch</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">coreRpcClient é o wrapper</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 5 -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">📡 Event bus — broadcast tipado</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">RPC é 1-pra-1, request/response. Mas muito do core é <strong class="text-amber-400">reativo</strong>: o cron disparou, agora todo mundo que se interessa precisa saber. Para isso existe o event bus singleton em <code>src/core/event_bus/</code> — pub/sub tipado sobre <code>tokio::broadcast</code>.</p>
-
-      <div class="space-y-6 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">1</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold text-white mb-1">Define o evento</h4>
-            <p class="text-sm text-neutral-400 mb-2">src/core/event_bus/events.rs</p>
-            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">pub <span class="text-amber-400">enum</span> DomainEvent {
+<span class="text-neutral-500">// → IPC nativo → core, sem CORS</span></pre> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3 text-neutral-100">Por que IPC nativo é melhor</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Token <code>OPENHUMAN_CORE_TOKEN</code> nunca aparece em devtools network panel.</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Tauri injeta a porta do core em runtime — frontend não precisa adivinhar.</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span>Sem preflight, sem CORS, sem MIME games.</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">→</span><span><code>coreRpcClient</code> embrulha tudo isso — você nunca chama <code>core_rpc_relay</code> direto.</span></li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">invoke contorna CORS</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">core_rpc_token expõe bearer</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Porta dinâmica por launch</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">coreRpcClient é o wrapper</div></div> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">📡 Event bus — broadcast tipado</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">RPC é 1-pra-1, request/response. Mas muito do core é <strong class="text-amber-400">reativo</strong>: o cron disparou, agora todo mundo que se interessa precisa saber. Para isso existe o event bus singleton em <code>src/core/event_bus/</code> — pub/sub tipado sobre <code>tokio::broadcast</code>.</p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Define o evento</h4> <p class="text-sm text-neutral-400 mb-2">src/core/event_bus/events.rs</p> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">pub <span class="text-amber-400">enum</span> DomainEvent {
     CronFired { job_id: String, ts: i64 },
     <span class="text-neutral-500">// ...</span>
-}</pre>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">2</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold text-white mb-1">Publica de qualquer lugar</h4>
-            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">publish_global(DomainEvent::CronFired { job_id, ts }).await;</pre>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">3</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold text-white mb-1">Subscriber implementa EventHandler</h4>
-            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto"><span class="text-amber-400">impl</span> EventHandler <span class="text-amber-400">for</span> WebhookRequestSubscriber {
+}</pre> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Publica de qualquer lugar</h4> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">publish_global(DomainEvent::CronFired { job_id, ts }).await;</pre> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Subscriber implementa EventHandler</h4> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto"><span class="text-amber-400">impl</span> EventHandler <span class="text-amber-400">for</span> WebhookRequestSubscriber {
     fn name(&self) -> &str { <span class="text-amber-400">"webhooks::request"</span> }
     fn domains(&self) -> Option&lt;&[Domain]&gt; { Some(&[Domain::Cron]) }
     async fn handle(&self, ev: &DomainEvent) { <span class="text-neutral-500">/* ... */</span> }
-}</pre>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">4</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-            <h4 class="font-semibold text-white mb-1">Registra no startup, guarda o handle</h4>
-            <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">let _sub: SubscriptionHandle = subscribe_global(handler).await;
-<span class="text-neutral-500">// drop = cancela. RAII.</span></pre>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Filtre por domínio</h3>
-        <p class="text-neutral-300">Implementar <code>domains()</code> evita que seu handler seja invocado para TODO evento do sistema. Crons em Memory, mensagens em Channel — o bus despacha milhares por segundo; sem filtro, você processa lixo.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">DomainEvent #[non_exhaustive]</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">tokio::broadcast por baixo</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">SubscriptionHandle RAII</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">domain() filter obrigatório</div></div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 6 -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">🎯 NativeRegistry — request/response tipado interno</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Tem casos em que dois módulos precisam conversar <strong class="text-amber-400">1-pra-1, in-process, com handles vivos</strong>: passar um <code>mpsc::Sender</code>, um <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>, um <code>oneshot::Sender</code>. JSON-RPC nêo serve — esses tipos nêo sêo <code>Serialize</code>. Para isso existe o <code>NativeRegistry</code>.</p>
-
-      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3 text-neutral-100">Padrêo de uso</h3>
-        <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-neutral-500">// 1. Define request/response no domínio. Send + 'static, NêO Serialize.</span>
+}</pre> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center"><span class="text-amber-400 font-bold">4</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Registra no startup, guarda o handle</h4> <pre class="font-mono text-xs text-neutral-300 overflow-x-auto">let _sub: SubscriptionHandle = subscribe_global(handler).await;
+<span class="text-neutral-500">// drop = cancela. RAII.</span></pre> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Filtre por domínio</h3> <p class="text-neutral-300">Implementar <code>domains()</code> evita que seu handler seja invocado para TODO evento do sistema. Crons em Memory, mensagens em Channel — o bus despacha milhares por segundo; sem filtro, você processa lixo.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">DomainEvent #[non_exhaustive]</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">tokio::broadcast por baixo</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">SubscriptionHandle RAII</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">domain() filter obrigatório</div></div> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🎯 NativeRegistry — request/response tipado interno</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed">Tem casos em que dois módulos precisam conversar <strong class="text-amber-400">1-pra-1, in-process, com handles vivos</strong>: passar um <code>mpsc::Sender</code>, um <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>, um <code>oneshot::Sender</code>. JSON-RPC não serve — esses tipos não são <code>Serialize</code>. Para isso existe o <code>NativeRegistry</code>.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-3 text-neutral-100">Padrão de uso</h3> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><span class="text-neutral-500">// 1. Define request/response no domínio. Send + 'static, Não Serialize.</span>
 pub <span class="text-amber-400">struct</span> StartScannerReq {
     pub account_id: String,
     pub events_tx: mpsc::Sender&lt;ScanEvent&gt;,
@@ -401,72 +106,7 @@ register_native_global(
 <span class="text-amber-400">let</span> resp: StartScannerResp = request_native_global(
     <span class="text-amber-400">"webview_accounts.start_scanner"</span>,
     StartScannerReq { account_id, events_tx },
-).await?;</pre>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Use NativeRegistry quando</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Precisa passar canais Tokio entre domínios</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Trabalho é estritamente interno (nêo exposto ao renderer)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quer testes plugáveis (sobrescrever método)</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ NêO use quando</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quer expor ao TypeScript — use controller registry</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Muitos subscribers escutando — use event bus broadcast</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quer durabilidade ou retry — nêo tem fila persistente</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🧪</span> Tip: override em testes</h3>
-        <p class="text-neutral-300">Re-registrar o mesmo método via <code>register_native_global</code> substitui o handler antigo. É como você mocka dependências de um domínio em testes sem mexer no código de produçêo. Para isolamento total, construa um <code>NativeRegistry::new()</code> fresco.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Zero serializaçêo</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Send + 'static</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Keyed por method string</div></div>
-        <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">NativeRequestError</div></div>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2>
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Controller pattern</strong><span class="text-neutral-400"> — rpc.rs + schemas.rs por domínio, wire em src/core/all.rs.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">RpcOutcome&lt;T&gt;</strong><span class="text-neutral-400"> — Ok/Err uniforme, sempre serializável.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Schemas declarativos</strong><span class="text-neutral-400"> — transport nêo toca em domínio.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">core_rpc_relay</strong><span class="text-neutral-400"> — invoke contorna CORS preflight.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Event bus</strong><span class="text-neutral-400"> — pub/sub tipado, broadcast desacoplado.</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">NativeRegistry</strong><span class="text-neutral-400"> — 1-pra-1 interno com canais e Arcs.</span></div></div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-amber-400 mb-2">Próximo módulo:</h3>
-          <p class="text-neutral-300">4.2 — 🖼️ CEF e webview accounts</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a>
-          <a href="modulo-4-2.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Próximo Módulo →</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>OpenHuman Mastery — 2026</p></div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+).await?;</pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Use NativeRegistry quando</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Precisa passar canais Tokio entre domínios</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Trabalho é estritamente interno (não exposto ao renderer)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Quer testes plugáveis (sobrescrever método)</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Não use quando</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quer expor ao TypeScript — use controller registry</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Muitos subscribers escutando — use event bus broadcast</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quer durabilidade ou retry — não tem fila persistente</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🧪</span> Tip: override em testes</h3> <p class="text-neutral-300">Re-registrar o mesmo método via <code>register_native_global</code> substitui o handler antigo. É como você mocka dependências de um domínio em testes sem mexer no código de produção. Para isolamento total, construa um <code>NativeRegistry::new()</code> fresco.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Zero serialização</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Send + 'static</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">Keyed por method string</div></div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"><div class="text-xs text-amber-400 font-semibold mb-1">Conceito-chave</div><div class="text-sm text-neutral-300">NativeRequestError</div></div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Controller pattern</strong><span class="text-neutral-400"> — rpc.rs + schemas.rs por domínio, wire em src/core/all.rs.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">RpcOutcome&lt;T&gt;</strong><span class="text-neutral-400"> — Ok/Err uniforme, sempre serializável.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Schemas declarativos</strong><span class="text-neutral-400"> — transport não toca em domínio.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">core_rpc_relay</strong><span class="text-neutral-400"> — invoke contorna CORS preflight.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Event bus</strong><span class="text-neutral-400"> — pub/sub tipado, broadcast desacoplado.</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">NativeRegistry</strong><span class="text-neutral-400"> — 1-pra-1 interno com canais e Arcs.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-amber-400 mb-2">Próximo módulo:</h3> <p class="text-neutral-300">4.2 — 🖼️ CEF e webview accounts</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha</a> <a href="modulo-4-2.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>OpenHuman Mastery — 2026</p></div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const dIcon = document.getElementById('theme-toggle-dark-icon');
     const lIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -477,7 +117,45 @@ register_native_global(
       dIcon.classList.toggle('hidden'); lIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
